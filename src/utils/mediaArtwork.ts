@@ -22,10 +22,10 @@ let activeOwner: MediaSessionOwner | null = null;
 let currentHandlers: MediaActionSet | null = null;
 let handlersRegistered = false;
 let nativeListenerRegistered = false;
-let lastActiveMeta: { title: string; artist: string; album: string } = {
+let lastActiveMeta: { title: string; artist: string; album: string; coverUrl?: string } = {
   title: 'ALL IN ONE APP',
-  artist: 'Offline Music · ALL IN ONE APP',
-  album: 'ALL IN ONE APP',
+  artist: 'Offline Music',
+  album: 'made by ❤️ DIPANSHU',
 };
 
 export function getActiveMediaOwner(): MediaSessionOwner | null {
@@ -167,24 +167,23 @@ export function setMediaSessionForOwner(
   currentHandlers = handlers;
 
   const cleanArtist = (meta.artist || 'Offline Music').trim();
-  const artistWithApp = cleanArtist.toLowerCase().includes('all in one')
-    ? cleanArtist
-    : `${cleanArtist} · ALL IN ONE APP`;
-  const cleanTitle = meta.title || 'ALL IN ONE APP';
-  const cleanAlbum = meta.album ? `${meta.album} · ALL IN ONE APP` : 'ALL IN ONE APP';
+  const cleanTitle = (meta.title || 'ALL IN ONE APP').trim();
+  const cleanAlbum = (meta.album || 'ALL IN ONE APP').trim();
 
   lastActiveMeta = {
     title: cleanTitle,
-    artist: artistWithApp,
+    artist: cleanArtist,
     album: cleanAlbum,
+    coverUrl: meta.coverUrl,
   };
 
   ensureGlobalMediaHandlers();
   syncNativeMusicNotification(
     cleanTitle,
-    artistWithApp,
+    cleanArtist,
     cleanAlbum,
-    playbackState === 'playing'
+    playbackState === 'playing',
+    meta.coverUrl
   );
 
   if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
@@ -194,8 +193,8 @@ export function setMediaSessionForOwner(
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: cleanTitle,
-        artist: artistWithApp,
-        album: cleanAlbum,
+        artist: cleanArtist,
+        album: `${cleanAlbum} · made by ❤️ DIPANSHU`,
         artwork: buildMediaArtwork(meta.coverUrl),
       });
       navigator.mediaSession.playbackState = playbackState;
@@ -227,7 +226,8 @@ export function updateMediaSessionPlaybackState(
       lastActiveMeta.title,
       lastActiveMeta.artist,
       lastActiveMeta.album,
-      playbackState === 'playing'
+      playbackState === 'playing',
+      lastActiveMeta.coverUrl
     );
   }
   if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;

@@ -195,11 +195,9 @@ export const MyMusicNowPlayingModal: React.FC = () => {
                     {currentTrack.artist}
                   </p>
                   <p className="mt-1 text-xs text-[#646A63] dark:text-[#9BA399]">
-                    Offline Track
-                    <span aria-hidden="true"> · </span>
                     {mediaSessionSupported
-                      ? 'Background & Lock Screen Controls Active'
-                      : 'Background Playback Active'}
+                      ? 'ALL IN ONE APP · made by ❤️ DIPANSHU'
+                      : 'Offline Playback · made by ❤️ DIPANSHU'}
                   </p>
                 </div>
               </div>

@@ -7,7 +7,10 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { extractAudioMetadata, isSupportedAudioFile } from '../services/audioMetadata';
+import {
+  prepareAudioFileForImport,
+  resolveStoredAudioBlob,
+} from '../services/audioMetadata';
 import { dbService } from '../services/db';
 import { SongMetadata, SongRecord } from '../types/app';
 import {
@@ -54,7 +57,16 @@ interface AudioPlayerContextValue {
   cycleRepeat: () => void;
   toggleFavorite: (songId: string) => Promise<void>;
   deleteSong: (songId: string) => Promise<void>;
+  stopPlayback: () => void;
   stopAndReset: () => void;
+  mixEnabled: boolean;
+  bassLevel: number;
+  trebleLevel: number;
+  setMixEnabled: (enabled: boolean) => void;
+  toggleMixEnabled: () => void;
+  setBassLevel: (db: number) => void;
+  setTrebleLevel: (db: number) => void;
+  resetMixLevels: () => void;
 }
 
 const AudioPlayerContext = createContext<AudioPlayerContextValue | null>(null);
@@ -84,12 +96,50 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [isImporting, setIsImporting] = useState(false);
   const [audioError, setAudioError] = useState<string | null>(null);
 
+  const [mixEnabled, setMixEnabledState] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem('aio_audio_mix_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return Boolean(parsed.enabled);
+      }
+    } catch {}
+    return false;
+  });
+  const [bassLevel, setBassLevelState] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('aio_audio_mix_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed.bass === 'number') return Math.min(12, Math.max(-12, parsed.bass));
+      }
+    } catch {}
+    return 0;
+  });
+  const [trebleLevel, setTrebleLevelState] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('aio_audio_mix_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed.treble === 'number') return Math.min(12, Math.max(-12, parsed.treble));
+      }
+    } catch {}
+    return 0;
+  });
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const sourceNodeRef = useRef<MediaElementAudioSourceNode | null>(null);
+  const bassFilterRef = useRef<BiquadFilterNode | null>(null);
+  const trebleFilterRef = useRef<BiquadFilterNode | null>(null);
   const activeObjectUrlRef = useRef<string | null>(null);
   const songsRef = useRef<SongMetadata[]>([]);
   const currentSongIdRef = useRef<string | null>(null);
   const repeatModeRef = useRef<RepeatMode>('off');
   const isShuffleRef = useRef<boolean>(false);
+  const mixEnabledRef = useRef<boolean>(mixEnabled);
+  const bassLevelRef = useRef<number>(bassLevel);
+  const trebleLevelRef = useRef<number>(trebleLevel);
   const playRequestIdRef = useRef(0);
   const lastPositionSyncRef = useRef(0);
   const durationRef = useRef(0);
@@ -98,6 +148,9 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   currentSongIdRef.current = currentSongId;
   repeatModeRef.current = repeatMode;
   isShuffleRef.current = isShuffle;
+  mixEnabledRef.current = mixEnabled;
+  bassLevelRef.current = bassLevel;
+  trebleLevelRef.current = trebleLevel;
   durationRef.current = duration;
 
   const currentSong = useMemo(
@@ -125,6 +178,116 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       activeObjectUrlRef.current = null;
     }
   };
+
+  const applyMixToGraph = useCallback(
+    (enabled: boolean, bass: number, treble: number) => {
+      const ctx = audioCtxRef.current;
+      const bassNode = bassFilterRef.current;
+      const trebleNode = trebleFilterRef.current;
+      if (!ctx || !bassNode || !trebleNode) return;
+      const targetBass = enabled ? bass : 0;
+      const targetTreble = enabled ? treble : 0;
+      try {
+        bassNode.gain.setTargetAtTime(targetBass, ctx.currentTime, 0.02);
+        trebleNode.gain.setTargetAtTime(targetTreble, ctx.currentTime, 0.02);
+      } catch {
+        bassNode.gain.value = targetBass;
+        trebleNode.gain.value = targetTreble;
+      }
+    },
+    []
+  );
+
+  const ensureAudioGraph = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || typeof window === 'undefined') return;
+
+    if (!audioCtxRef.current) {
+      const Ctx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctx) return;
+
+      try {
+        const ctx = new Ctx();
+        const source = ctx.createMediaElementSource(audio);
+        const bassFilter = ctx.createBiquadFilter();
+        bassFilter.type = 'lowshelf';
+        bassFilter.frequency.value = 115;
+
+        const trebleFilter = ctx.createBiquadFilter();
+        trebleFilter.type = 'highshelf';
+        trebleFilter.frequency.value = 4200;
+
+        source.connect(bassFilter);
+        bassFilter.connect(trebleFilter);
+        trebleFilter.connect(ctx.destination);
+
+        audioCtxRef.current = ctx;
+        sourceNodeRef.current = source;
+        bassFilterRef.current = bassFilter;
+        trebleFilterRef.current = trebleFilter;
+      } catch {
+        return;
+      }
+    }
+
+    if (audioCtxRef.current && audioCtxRef.current.state === 'suspended') {
+      void audioCtxRef.current.resume().catch(() => {});
+    }
+
+    applyMixToGraph(mixEnabledRef.current, bassLevelRef.current, trebleLevelRef.current);
+  }, [applyMixToGraph]);
+
+  const saveMixStorage = (enabled: boolean, bass: number, treble: number) => {
+    try {
+      localStorage.setItem('aio_audio_mix_v1', JSON.stringify({ enabled, bass, treble }));
+    } catch {}
+  };
+
+  const setMixEnabled = useCallback(
+    (enabled: boolean) => {
+      setMixEnabledState(enabled);
+      saveMixStorage(enabled, bassLevelRef.current, trebleLevelRef.current);
+      ensureAudioGraph();
+      applyMixToGraph(enabled, bassLevelRef.current, trebleLevelRef.current);
+    },
+    [ensureAudioGraph, applyMixToGraph]
+  );
+
+  const toggleMixEnabled = useCallback(() => {
+    setMixEnabled(!mixEnabledRef.current);
+  }, [setMixEnabled]);
+
+  const setBassLevel = useCallback(
+    (db: number) => {
+      const clamped = Math.min(12, Math.max(-12, Math.round(db)));
+      setBassLevelState(clamped);
+      saveMixStorage(mixEnabledRef.current, clamped, trebleLevelRef.current);
+      ensureAudioGraph();
+      applyMixToGraph(mixEnabledRef.current, clamped, trebleLevelRef.current);
+    },
+    [ensureAudioGraph, applyMixToGraph]
+  );
+
+  const setTrebleLevel = useCallback(
+    (db: number) => {
+      const clamped = Math.min(12, Math.max(-12, Math.round(db)));
+      setTrebleLevelState(clamped);
+      saveMixStorage(mixEnabledRef.current, bassLevelRef.current, clamped);
+      ensureAudioGraph();
+      applyMixToGraph(mixEnabledRef.current, bassLevelRef.current, clamped);
+    },
+    [ensureAudioGraph, applyMixToGraph]
+  );
+
+  const resetMixLevels = useCallback(() => {
+    setMixEnabledState(false);
+    setBassLevelState(0);
+    setTrebleLevelState(0);
+    saveMixStorage(false, 0, 0);
+    applyMixToGraph(false, 0, 0);
+  }, [applyMixToGraph]);
 
   const seekTo = useCallback((time: number) => {
     const audio = audioRef.current;
@@ -204,7 +367,7 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     [seekTo]
   );
 
-  const stopAndReset = useCallback(() => {
+  const stopPlayback = useCallback(() => {
     playRequestIdRef.current += 1;
     currentSongIdRef.current = null;
     const audio = audioRef.current;
@@ -220,9 +383,13 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setCurrentTime(0);
     setDuration(0);
     setIsNowPlayingOpen(false);
+  }, []);
+
+  const stopAndReset = useCallback(() => {
+    stopPlayback();
     setAudioError(null);
     setSongs([]);
-  }, []);
+  }, [stopPlayback]);
 
   const playSong = useCallback(
     async (songId: string, openFullScreen = false) => {
@@ -240,11 +407,18 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         }
 
         revokeActiveUrl();
-        const url = URL.createObjectURL(record.blob);
+        const playableBlob = await resolveStoredAudioBlob(
+          record.blob,
+          record.fileName,
+          record.mimeType
+        );
+        if (reqId !== playRequestIdRef.current) return;
+        const url = URL.createObjectURL(playableBlob);
         activeObjectUrlRef.current = url;
 
         audio.src = url;
         audio.load();
+        ensureAudioGraph();
 
         currentSongIdRef.current = songId;
         setCurrentSongId(songId);
@@ -405,6 +579,7 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     audio.volume = volume;
     audio.setAttribute('playsinline', 'true');
     audioRef.current = audio;
+    ensureAudioGraph();
 
     const handleTimeUpdate = () => {
       const nowTime = audio.currentTime || 0;
@@ -532,24 +707,25 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       try {
         for (const file of files) {
-          if (!isSupportedAudioFile(file)) {
-            skippedFiles.push(file.name);
-            continue;
-          }
           try {
-            const meta = await extractAudioMetadata(file);
+            const prepared = await prepareAudioFileForImport(file);
+            if (!prepared.supported) {
+              skippedFiles.push(file.name);
+              continue;
+            }
+            const { metadata, blob, mimeType } = prepared;
             const id = `song_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
             const record: SongRecord = {
               id,
-              title: meta.title,
-              artist: meta.artist,
-              album: meta.album,
-              duration: meta.duration,
-              mimeType: file.type || 'audio/mpeg',
+              title: metadata.title,
+              artist: metadata.artist,
+              album: metadata.album,
+              duration: metadata.duration,
+              mimeType,
               fileName: file.name,
-              size: file.size,
-              artworkDataUrl: meta.artworkDataUrl,
-              blob: file,
+              size: blob.size || file.size,
+              artworkDataUrl: metadata.artworkDataUrl,
+              blob,
               isFavorite: false,
               addedAt: Date.now(),
             };
@@ -572,10 +748,10 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
         if (skippedFiles.length > 0 && importedCount === 0) {
           setAudioError(
-            `Unsupported audio format: ${skippedFiles.join(', ')}. Try MP3, WAV, M4A, AAC, or OGG.`
+            `Unsupported or unreadable audio file: ${skippedFiles.join(', ')}. Please pick an audio or media track (MP3, M4A, MP4, WAV, AAC, OGG, OPUS, FLAC, or WEBM).`
           );
         } else if (skippedFiles.length > 0) {
-          setAudioError(`Skipped unsupported file(s): ${skippedFiles.join(', ')}`);
+          setAudioError(`Skipped non-audio file(s): ${skippedFiles.join(', ')}`);
         }
       } finally {
         setIsImporting(false);
@@ -646,7 +822,16 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       cycleRepeat,
       toggleFavorite,
       deleteSong,
+      stopPlayback,
       stopAndReset,
+      mixEnabled,
+      bassLevel,
+      trebleLevel,
+      setMixEnabled,
+      toggleMixEnabled,
+      setBassLevel,
+      setTrebleLevel,
+      resetMixLevels,
     }),
     [
       songs,
@@ -671,7 +856,16 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       cycleRepeat,
       toggleFavorite,
       deleteSong,
+      stopPlayback,
       stopAndReset,
+      mixEnabled,
+      bassLevel,
+      trebleLevel,
+      setMixEnabled,
+      toggleMixEnabled,
+      setBassLevel,
+      setTrebleLevel,
+      resetMixLevels,
     ]
   );
 

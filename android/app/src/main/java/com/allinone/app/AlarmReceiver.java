@@ -52,16 +52,36 @@ public class AlarmReceiver extends BroadcastReceiver {
         nm.createNotificationChannel(channel);
     }
 
+    public static Bitmap roundBitmapCorners(Bitmap source, int size, float radius) {
+        if (source == null) return null;
+        try {
+            Bitmap output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(output);
+            android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            android.graphics.RectF rect = new android.graphics.RectF(0, 0, size, size);
+            android.graphics.Path path = new android.graphics.Path();
+            path.addRoundRect(rect, radius, radius, android.graphics.Path.Direction.CW);
+            canvas.clipPath(path);
+            paint.setColor(0xFF111311);
+            canvas.drawRect(rect, paint);
+            Bitmap scaled = Bitmap.createScaledBitmap(source, size, size, true);
+            canvas.drawBitmap(scaled, 0f, 0f, paint);
+            return output;
+        } catch (Exception ignored) {
+            return source;
+        }
+    }
+
     public static Bitmap loadAppLargeIcon(Context context) {
         try {
             Drawable drawable = ContextCompat.getDrawable(context, R.mipmap.ic_launcher);
             if (drawable == null) return null;
-            int size = 192;
+            int size = 256;
             Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(bitmap);
             drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
             drawable.draw(canvas);
-            return bitmap;
+            return roundBitmapCorners(bitmap, size, 48f);
         } catch (Exception ignored) {
             return null;
         }

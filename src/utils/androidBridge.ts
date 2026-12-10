@@ -18,6 +18,13 @@ interface AndroidNativeJavascriptInterface {
     album: string,
     isPlaying: boolean
   ) => void;
+  updateMusicNotificationWithArt?: (
+    title: string,
+    artist: string,
+    album: string,
+    isPlaying: boolean,
+    coverDataUrl: string
+  ) => void;
   clearMusicNotification?: () => void;
   showDeviceNotification?: (title: string, body: string, tag: string) => void;
   scheduleNativeAlarm?: (
@@ -116,12 +123,22 @@ export function syncNativeMusicNotification(
   title: string,
   artist: string,
   album: string,
-  isPlaying: boolean
+  isPlaying: boolean,
+  coverDataUrl?: string
 ) {
   const bridge = getBridge();
-  if (!bridge?.updateMusicNotification) return;
+  if (!bridge) return;
   try {
-    bridge.updateMusicNotification(title, artist, album, isPlaying);
+    if (
+      coverDataUrl &&
+      coverDataUrl.startsWith('data:image') &&
+      coverDataUrl.length < 350_000 &&
+      bridge.updateMusicNotificationWithArt
+    ) {
+      bridge.updateMusicNotificationWithArt(title, artist, album, isPlaying, coverDataUrl);
+      return;
+    }
+    bridge.updateMusicNotification?.(title, artist, album, isPlaying);
   } catch {
     // Ignore native bridge transient error
   }

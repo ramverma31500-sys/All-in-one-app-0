@@ -18,6 +18,7 @@ import { ArtworkThumb } from '../components/common/ArtworkThumb';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
 import { useAudioPlayer } from '../contexts/AudioPlayerContext';
 import { SongMetadata } from '../types/app';
+import { isAndroidNativeBridgeAvailable } from '../utils/androidBridge';
 import { formatBytes, formatDuration } from '../utils/formatters';
 
 type MusicTab = 'library' | 'recent' | 'favourites';
@@ -98,12 +99,16 @@ export const MusicPlayerPage: React.FC<MusicPlayerPageProps> = () => {
 
   return (
     <div className="space-y-5">
-      {/* Hidden File Picker */}
+      {/* Hidden File Picker — native Android uses * / * so Downloads like videoplayback without extensions are selectable */}
       <input
         ref={fileInputRef}
         type="file"
         multiple
-        accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.webm"
+        accept={
+          isAndroidNativeBridgeAvailable()
+            ? '*/*'
+            : 'audio/*,video/*,application/ogg,.mp3,.wav,.m4a,.mp4,.aac,.ogg,.oga,.opus,.flac,.webm,.3gp,.amr,.wma,.mkv,.mka'
+        }
         onChange={handleFileChange}
         className="hidden"
       />
@@ -242,7 +247,7 @@ export const MusicPlayerPage: React.FC<MusicPlayerPageProps> = () => {
             Your Offline Library is Empty
           </h2>
           <p className="mt-1.5 text-sm text-[#646A63] dark:text-[#9BA399] max-w-sm mx-auto">
-            Select MP3, WAV, M4A, AAC, or OGG files from your device. Songs are saved locally in IndexedDB and work completely offline.
+            Select any music or audio file (MP3, M4A, MP4, WAV, AAC, OGG, OPUS, FLAC, WEBM) from your device. Songs are saved locally and play completely offline.
           </p>
           <button
             type="button"

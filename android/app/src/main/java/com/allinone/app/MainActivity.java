@@ -14,6 +14,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.media.MediaMetadata;
 import android.media.MediaScannerConnection;
 import android.media.session.MediaSession;
@@ -333,25 +334,68 @@ public class MainActivity extends BridgeActivity {
         );
     }
 
+    private Bitmap decodeNotificationArtwork(String coverDataUrl) {
+        if (coverDataUrl != null && coverDataUrl.startsWith("data:image")) {
+            try {
+                int commaIdx = coverDataUrl.indexOf(',');
+                if (commaIdx != -1) {
+                    String b64 = coverDataUrl.substring(commaIdx + 1);
+                    byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+                    Bitmap raw = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                    if (raw != null) {
+                        return AlarmReceiver.roundBitmapCorners(raw, 256, 44f);
+                    }
+                }
+            } catch (Exception ignored) {
+                // Fall back to app icon below
+            }
+        }
+        return AlarmReceiver.loadAppLargeIcon(this);
+    }
+
     private void showOrUpdateMusicNotification(
         String title,
         String artist,
         String album,
-        boolean isPlaying
+        boolean isPlaying,
+        String coverDataUrl
     ) {
         currentIsPlaying = isPlaying;
         if (notificationManager == null || !hasNotificationPermission()) return;
 
         try {
-            Bitmap appIcon = AlarmReceiver.loadAppLargeIcon(this);
+            String cleanTitle = (title != null && !title.trim().isEmpty())
+                ? title.trim()
+                : "ALL IN ONE APP";
+            String cleanArtist = (artist != null && !artist.trim().isEmpty())
+                ? artist.trim()
+                : "Offline Music";
+            String cleanAlbum = (album != null && !album.trim().isEmpty())
+                ? album.trim()
+                : "ALL IN ONE APP";
+            String signatureText = "made by \u2764\ufe0f DIPANSHU";
+            String albumWithCredit = cleanAlbum.contains("DIPANSHU")
+                ? cleanAlbum
+                : (cleanAlbum.equalsIgnoreCase("ALL IN ONE APP")
+                    ? signatureText
+                    : cleanAlbum + " \u00b7 " + signatureText);
+
+            Bitmap artBitmap = decodeNotificationArtwork(coverDataUrl);
 
             if (mediaSession != null) {
                 MediaMetadata.Builder metaBuilder = new MediaMetadata.Builder()
-                    .putString(MediaMetadata.METADATA_KEY_TITLE, title)
-                    .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
-                    .putString(MediaMetadata.METADATA_KEY_ALBUM, album);
-                if (appIcon != null) {
-                    metaBuilder.putBitmap(MediaMetadata.METADATA_KEY_ART, appIcon);
+                    .putString(MediaMetadata.METADATA_KEY_TITLE, cleanTitle)
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST, cleanArtist)
+                    .putString(MediaMetadata.METADATA_KEY_ALBUM, albumWithCredit)
+                    .putString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE, cleanTitle)
+                    .putString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE, cleanArtist)
+                    .putString(
+                        MediaMetadata.METADATA_KEY_DISPLAY_DESCRIPTION,
+                        "ALL IN ONE APP \u00b7 " + signatureText
+                    );
+                if (artBitmap != null) {
+                    metaBuilder.putBitmap(MediaMetadata.METADATA_KEY_ART, artBitmap);
+                    metaBuilder.putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, artBitmap);
                 }
                 mediaSession.setMetadata(metaBuilder.build());
 
@@ -389,20 +433,25 @@ public class MainActivity extends BridgeActivity {
 
             builder
                 .setSmallIcon(R.drawable.ic_stat_app)
-                .setContentTitle(title)
-                .setContentText(artist)
-                .setSubText("ALL IN ONE APP")
+                .setContentTitle(cleanTitle)
+                .setContentText(cleanArtist)
+                .setSubText(signatureText)
                 .setContentIntent(contentIntent)
                 .setOnlyAlertOnce(true)
                 .setOngoing(isPlaying)
+                .setShowWhen(false)
                 .setVisibility(Notification.VISIBILITY_PUBLIC);
 
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                builder.setColor(0xFF141812);
+                builder.setColorized(true);
+            } else {
+                builder.setColor(0xFF9CE23F);
                 builder.setPriority(Notification.PRIORITY_DEFAULT);
             }
 
-            if (appIcon != null) {
-                builder.setLargeIcon(appIcon);
+            if (artBitmap != null) {
+                builder.setLargeIcon(artBitmap);
             }
 
             builder.addAction(
@@ -426,6 +475,13 @@ public class MainActivity extends BridgeActivity {
                     android.R.drawable.ic_media_next,
                     "Next",
                     makeActionPendingIntent(ACTION_MEDIA_NEXT, 103)
+                ).build()
+            );
+            builder.addAction(
+                new Notification.Action.Builder(
+                    android.R.drawable.ic_menu_close_clear_cancel,
+                    "Stop",
+                    makeActionPendingIntent(ACTION_MEDIA_STOP, 104)
                 ).build()
             );
 
@@ -731,10 +787,28 @@ public class MainActivity extends BridgeActivity {
             final boolean isPlaying
         ) {
             runOnUiThread(() -> showOrUpdateMusicNotification(
-                title != null && !title.isEmpty() ? title : "ALL IN ONE APP",
-                artist != null && !artist.isEmpty() ? artist : "Offline Music",
-                album != null && !album.isEmpty() ? album : "ALL IN ONE APP",
-                isPlaying
+                title,
+                artist,
+                album,
+                isPlaying,
+                null
+            ));
+        }
+
+        @JavascriptInterface
+        public void updateMusicNotificationWithArt(
+            final String title,
+            final String artist,
+            final String album,
+            final boolean isPlaying,
+            final String coverDataUrl
+        ) {
+            runOnUiThread(() -> showOrUpdateMusicNotification(
+                title,
+                artist,
+                album,
+                isPlaying,
+                coverDataUrl
             ));
         }
 

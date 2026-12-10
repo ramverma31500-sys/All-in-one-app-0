@@ -9,6 +9,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { AppUpdateModal } from './components/common/AppUpdateModal';
 import { ScreenLightOverlay } from './components/common/ScreenLightOverlay';
 import { NotificationEntryPrompt } from './components/common/NotificationEntryPrompt';
+import { SplashScreen } from './components/common/SplashScreen';
 import { AppHeader } from './components/layout/AppHeader';
 import { BottomNav } from './components/layout/BottomNav';
 import { QuickActionsSheet, QuickActionType } from './components/layout/QuickActionsSheet';
@@ -124,8 +125,10 @@ function getInitialRoute(): AppRoute {
 }
 
 const AppContent: React.FC = () => {
+  const [showSplash, setShowSplash] = useState(true);
   const [prefs, setPrefs] = useState<UserPreferences>(() => preferencesService.getPreferences());
   const [activeRoute, setActiveRoute] = useState<AppRoute>(getInitialRoute);
+  const [routeStack, setRouteStack] = useState<AppRoute[]>([getInitialRoute()]);
   const [notes, setNotes] = useState<NoteRecord[]>([]);
   const [quickSheetOpen, setQuickSheetOpen] = useState(false);
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
@@ -141,13 +144,87 @@ const AppContent: React.FC = () => {
 
   const resolvedTheme = useTheme(prefs.themeMode, prefs.themeAccent, prefs.themeSoftness);
   const flashlight = useFlashlight();
-  const { currentSong, stopAndReset } = useAudioPlayer();
+  const { currentSong, isNowPlayingOpen, setIsNowPlayingOpen, stopAndReset } = useAudioPlayer();
   const {
     currentTrack: myMusicTrack,
     isActiveMiniPlayer: isMyMusicMiniActive,
     stopMyMusic,
   } = useMyMusic();
   const { clearAllTimeToolsData } = useTimeTools();
+
+  const handleNavigate = useCallback((route: AppRoute) => {
+    setActiveRoute((curr) => {
+      if (curr === route) return curr;
+      setRouteStack((prev) => {
+        const existingIdx = prev.lastIndexOf(route);
+        if (existingIdx !== -1) {
+          return prev.slice(0, existingIdx + 1);
+        }
+        return [...prev, route];
+      });
+      return route;
+    });
+  }, []);
+
+  const handleBackNavigation = useCallback((): boolean => {
+    if (isNowPlayingOpen) {
+      setIsNowPlayingOpen(false);
+      return true;
+    }
+    if (quickSheetOpen) {
+      setQuickSheetOpen(false);
+      return true;
+    }
+    if (routeStack.length > 1) {
+      const nextStack = routeStack.slice(0, -1);
+      const target = nextStack[nextStack.length - 1];
+      setRouteStack(nextStack);
+      setActiveRoute(target);
+      return true;
+    }
+    return false;
+  }, [isNowPlayingOpen, quickSheetOpen, routeStack, setIsNowPlayingOpen]);
+
+  useEffect(() => {
+    const handlePopState = (e: PopStateEvent) => {
+      e.preventDefault();
+      handleBackNavigation();
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [handleBackNavigation]);
+
+  useEffect(() => {
+    let active = true;
+    let handle: { remove: () => void } | null = null;
+
+    import('@capacitor/app').then(({ App: CapApp }) => {
+      if (!active) return;
+      CapApp.addListener('backButton', ({ canGoBack }) => {
+        const handled = handleBackNavigation();
+        if (!handled) {
+          if (canGoBack && window.history.length > 1) {
+            window.history.back();
+          } else {
+            CapApp.exitApp();
+          }
+        }
+      }).then((res) => {
+        if (active) {
+          handle = res;
+        } else {
+          res.remove();
+        }
+      });
+    }).catch(() => {});
+
+    return () => {
+      active = false;
+      if (handle && typeof handle.remove === 'function') {
+        handle.remove();
+      }
+    };
+  }, [handleBackNavigation]);
 
   const runOnlineUpdateCheck = useCallback(
     async (force = false) => {
@@ -174,7 +251,6 @@ const AppContent: React.FC = () => {
     [installedVersion.isNativeOrBuiltApk]
   );
 
-  // Check for APK updates ONLY when internet is ON; clear immediately when offline
   useEffect(() => {
     if (!isOnline) {
       setPendingUpdate(null);
@@ -183,7 +259,6 @@ const AppContent: React.FC = () => {
     void runOnlineUpdateCheck(true);
   }, [isOnline, runOnlineUpdateCheck]);
 
-  // Re-check when returning to the app while online
   useEffect(() => {
     if (!installedVersion.isNativeOrBuiltApk) return;
     const handleVisibilityChange = () => {
@@ -227,7 +302,6 @@ const AppContent: React.FC = () => {
     refreshNotes();
   }, [refreshNotes]);
 
-  // Ask for phone notification permission only if user hasn't gone through permissions setup yet
   useEffect(() => {
     if (!prefs.onboardingCompleted || !prefs.permissionsCompleted || !prefs.userName) return;
     if (hasSeenEntryNotifPrompt()) return;
@@ -259,7 +333,7 @@ const AppContent: React.FC = () => {
   const handleNameSaved = async (name: string) => {
     preferencesService.setUserName(name);
     setPrefs((p) => ({ ...p, userName: name }));
-    setActiveRoute('home');
+    handleNavigate('home');
     await dbService.logActivity({
       type: 'profile',
       title: `Profile set up for ${name}`,
@@ -337,7 +411,7 @@ const AppContent: React.FC = () => {
 
   const handleQuickAction = (_action: QuickActionType, targetRoute: AppRoute) => {
     setQuickSheetOpen(false);
-    setActiveRoute(targetRoute);
+    handleNavigate(targetRoute);
   };
 
   const handleClearAllAppData = async () => {
@@ -365,7 +439,7 @@ const AppContent: React.FC = () => {
     preferencesService.clearAllPreferences();
     setNotes([]);
     setPrefs(preferencesService.getPreferences());
-    setActiveRoute('home');
+    handleNavigate('home');
   };
 
   const handleResetOnboarding = () => {
@@ -402,10 +476,13 @@ const AppContent: React.FC = () => {
     });
   };
 
-  // Scroll to top smoothly when switching top-level views
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [activeRoute]);
+
+  if (showSplash) {
+    return <SplashScreen onFinished={() => setShowSplash(false)} />;
+  }
 
   if (isUpdateBlocked && pendingUpdate) {
     return (
@@ -437,7 +514,7 @@ const AppContent: React.FC = () => {
   const hasAnyMiniPlayer =
     (Boolean(currentSong) && !isMyMusicMiniActive) ||
     (Boolean(myMusicTrack) && isMyMusicMiniActive);
-  const bottomPadding = hasAnyMiniPlayer ? 'pb-40' : 'pb-28';
+  const bottomPadding = hasAnyMiniPlayer ? 'pb-52 sm:pb-48' : 'pb-32';
 
   return (
     <div className="min-h-screen w-full bg-[#F4F5F2] dark:bg-[#0C0E0C] text-[#111311] dark:text-[#F4F6F3] transition-colors duration-200">
@@ -447,7 +524,7 @@ const AppContent: React.FC = () => {
         avatarDataUrl={prefs.avatarDataUrl}
         flashlightMode={flashlight.mode}
         onToggleFlashlight={handleToggleFlashlight}
-        onNavigate={setActiveRoute}
+        onNavigate={handleNavigate}
       />
 
       <main className={`mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 ${bottomPadding}`}>
@@ -470,16 +547,16 @@ const AppContent: React.FC = () => {
                 userName={prefs.userName}
                 clockFormat={prefs.clockFormat}
                 notes={notes}
-                onNavigate={setActiveRoute}
+                onNavigate={handleNavigate}
                 onSelectNote={(noteId) => {
                   setSelectedNoteId(noteId);
-                  setActiveRoute('notes');
+                  handleNavigate('notes');
                 }}
               />
             )}
 
             {activeRoute === 'dashboard' && (
-              <DashboardPage notes={notes} onNavigate={setActiveRoute} />
+              <DashboardPage notes={notes} onNavigate={handleNavigate} />
             )}
 
             {activeRoute === 'notes' && (
@@ -516,29 +593,29 @@ const AppContent: React.FC = () => {
             {activeRoute === 'time-tools' && (
               <TimeToolsPage
                 clockFormat={prefs.clockFormat}
-                onNavigate={setActiveRoute}
+                onNavigate={handleNavigate}
               />
             )}
 
             {activeRoute === 'time-stopwatch' && (
-              <StopwatchPage onBack={() => setActiveRoute('time-tools')} />
+              <StopwatchPage onBack={() => handleNavigate('time-tools')} />
             )}
 
             {activeRoute === 'time-timer' && (
-              <TimerPage onBack={() => setActiveRoute('time-tools')} />
+              <TimerPage onBack={() => handleNavigate('time-tools')} />
             )}
 
             {activeRoute === 'time-alarm' && (
               <AlarmClockPage
                 clockFormat={prefs.clockFormat}
-                onBack={() => setActiveRoute('time-tools')}
+                onBack={() => handleNavigate('time-tools')}
               />
             )}
 
             {activeRoute === 'time-world-clock' && (
               <WorldClockPage
                 clockFormat={prefs.clockFormat}
-                onBack={() => setActiveRoute('time-tools')}
+                onBack={() => handleNavigate('time-tools')}
               />
             )}
 
@@ -571,7 +648,7 @@ const AppContent: React.FC = () => {
             {activeRoute === 'vault' && (
               <VaultPage
                 userName={prefs.userName}
-                onExitVault={() => setActiveRoute('home')}
+                onExitVault={() => handleNavigate('home')}
               />
             )}
 
@@ -587,7 +664,7 @@ const AppContent: React.FC = () => {
                 onChangeThemeMode={handleChangeThemeMode}
                 onChangeThemeAccent={handleChangeThemeAccent}
                 onChangeThemeSoftness={handleChangeThemeSoftness}
-                onNavigate={setActiveRoute}
+                onNavigate={handleNavigate}
               />
             )}
 
@@ -603,36 +680,36 @@ const AppContent: React.FC = () => {
                 onChangeThemeMode={handleChangeThemeMode}
                 onChangeThemeAccent={handleChangeThemeAccent}
                 onChangeThemeSoftness={handleChangeThemeSoftness}
-                onBack={() => setActiveRoute('profile')}
+                onBack={() => handleNavigate('profile')}
               />
             )}
 
             {activeRoute === 'about' && (
-              <AboutAppPage onBack={() => setActiveRoute('profile')} />
+              <AboutAppPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'version' && (
-              <AppVersionPage onBack={() => setActiveRoute('profile')} />
+              <AppVersionPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'faq' && (
-              <FaqPage onBack={() => setActiveRoute('profile')} />
+              <FaqPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'guide' && (
               <HowToUsePage
                 guideCompleted={prefs.guideCompleted}
                 onToggleGuideCompleted={handleToggleGuideCompleted}
-                onBack={() => setActiveRoute('profile')}
+                onBack={() => handleNavigate('profile')}
               />
             )}
 
             {activeRoute === 'privacy' && (
-              <PrivacyPolicyPage onBack={() => setActiveRoute('profile')} />
+              <PrivacyPolicyPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'terms' && (
-              <TermsPage onBack={() => setActiveRoute('profile')} />
+              <TermsPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'storage' && (
@@ -640,20 +717,20 @@ const AppContent: React.FC = () => {
                 notes={notes}
                 onDeleteNotesBatch={handleDeleteNotesBatch}
                 onClearAllAppData={handleClearAllAppData}
-                onBack={() => setActiveRoute('profile')}
+                onBack={() => handleNavigate('profile')}
               />
             )}
 
             {activeRoute === 'download-app' && (
-              <DownloadAppPage onBack={() => setActiveRoute('profile')} />
+              <DownloadAppPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'share' && (
-              <ShareAppPage onBack={() => setActiveRoute('profile')} />
+              <ShareAppPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'rate' && (
-              <RateAppPage onBack={() => setActiveRoute('profile')} />
+              <RateAppPage onBack={() => handleNavigate('profile')} />
             )}
 
             {activeRoute === 'reset-app' && (
@@ -661,7 +738,7 @@ const AppContent: React.FC = () => {
                 onResetSettings={handleResetSettings}
                 onResetOnboarding={handleResetOnboarding}
                 onClearAllAppData={handleClearAllAppData}
-                onBack={() => setActiveRoute('profile')}
+                onBack={() => handleNavigate('profile')}
               />
             )}
 
@@ -676,13 +753,20 @@ const AppContent: React.FC = () => {
                 onChangeThemeSoftness={handleChangeThemeSoftness}
                 onChangeClockFormat={handleChangeClockFormat}
                 onResetSettings={handleResetSettings}
-                onOpenResetApp={() => setActiveRoute('reset-app')}
-                onBack={() => setActiveRoute('home')}
+                onOpenResetApp={() => handleNavigate('reset-app')}
+                onBack={() => handleNavigate('home')}
               />
             )}
             </ErrorBoundary>
           </motion.div>
         </AnimatePresence>
+
+        {/* Global Footer Branding on every page */}
+        <footer className="w-full pt-10 pb-4 text-center border-t border-black/[0.04] dark:border-white/[0.06] mt-10">
+          <p className="text-xs sm:text-sm font-extrabold tracking-wide text-[#646A63] dark:text-[#9BA399]">
+            ALL IN ONE APP · MADE BY ❤️ DIPANSHU
+          </p>
+        </footer>
       </main>
 
       {/* Persistent Mini Music Players */}
@@ -697,7 +781,7 @@ const AppContent: React.FC = () => {
       <BottomNav
         activeRoute={activeRoute}
         quickActionsOpen={quickSheetOpen}
-        onNavigate={setActiveRoute}
+        onNavigate={handleNavigate}
         onToggleQuickActions={() => setQuickSheetOpen((prev) => !prev)}
       />
 

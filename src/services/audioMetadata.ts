@@ -6,12 +6,190 @@ export interface ExtractedAudioMetadata {
   artworkDataUrl?: string;
 }
 
-const SUPPORTED_EXTENSIONS = new Set(['mp3', 'wav', 'm4a', 'aac', 'ogg', 'oga', 'webm', 'flac']);
+export interface PreparedAudioImport {
+  supported: boolean;
+  mimeType: string;
+  blob: Blob;
+  metadata: ExtractedAudioMetadata;
+}
+
+const EXTENSION_TO_MIME: Record<string, string> = {
+  mp3: 'audio/mpeg',
+  wav: 'audio/wav',
+  m4a: 'audio/mp4',
+  mp4: 'audio/mp4',
+  aac: 'audio/aac',
+  ogg: 'audio/ogg',
+  oga: 'audio/ogg',
+  opus: 'audio/opus',
+  webm: 'audio/webm',
+  flac: 'audio/flac',
+  '3gp': 'audio/3gpp',
+  '3gpp': 'audio/3gpp',
+  amr: 'audio/amr',
+  wma: 'audio/x-ms-wma',
+  mka: 'audio/x-matroska',
+  mkv: 'video/x-matroska',
+  mid: 'audio/midi',
+  midi: 'audio/midi',
+  caf: 'audio/x-caf',
+  aiff: 'audio/aiff',
+  aif: 'audio/aiff',
+  mov: 'video/quicktime',
+};
+
+const SUPPORTED_EXTENSIONS = new Set(Object.keys(EXTENSION_TO_MIME));
+
+const NON_MEDIA_EXTENSIONS = new Set([
+  'jpg',
+  'jpeg',
+  'png',
+  'gif',
+  'webp',
+  'bmp',
+  'svg',
+  'heic',
+  'pdf',
+  'txt',
+  'md',
+  'json',
+  'xml',
+  'html',
+  'css',
+  'js',
+  'ts',
+  'zip',
+  'rar',
+  '7z',
+  'apk',
+  'exe',
+  'doc',
+  'docx',
+  'xls',
+  'xlsx',
+  'ppt',
+  'pptx',
+  'csv',
+]);
+
+const SUPPORTED_VIDEO_MIMES = new Set([
+  'video/mp4',
+  'video/webm',
+  'video/3gpp',
+  'video/ogg',
+  'video/quicktime',
+  'video/x-matroska',
+  'application/ogg',
+]);
+
+export function sniffAudioMimeFromBytes(bytes: Uint8Array): string | null {
+  if (bytes.length < 4) return null;
+
+  // ID3v2 ("ID3") -> MP3
+  if (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
+    return 'audio/mpeg';
+  }
+  // RIFF....WAVE -> WAV
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x41 &&
+    bytes[10] === 0x56 &&
+    bytes[11] === 0x45
+  ) {
+    return 'audio/wav';
+  }
+  // OggS -> OGG / Opus
+  if (bytes[0] === 0x4f && bytes[1] === 0x67 && bytes[2] === 0x67 && bytes[3] === 0x53) {
+    return 'audio/ogg';
+  }
+  // fLaC -> FLAC
+  if (bytes[0] === 0x66 && bytes[1] === 0x4c && bytes[2] === 0x61 && bytes[3] === 0x43) {
+    return 'audio/flac';
+  }
+  // MP4 / M4A / 3GP ("ftyp" at offset 4)
+  if (
+    bytes.length >= 8 &&
+    bytes[4] === 0x66 &&
+    bytes[5] === 0x74 &&
+    bytes[6] === 0x79 &&
+    bytes[7] === 0x70
+  ) {
+    return 'audio/mp4';
+  }
+  // EBML (WebM / MKA / MKV)
+  if (bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3) {
+    return 'audio/webm';
+  }
+  // #!AMR
+  if (
+    bytes.length >= 5 &&
+    bytes[0] === 0x23 &&
+    bytes[1] === 0x21 &&
+    bytes[2] === 0x41 &&
+    bytes[3] === 0x4d &&
+    bytes[4] === 0x52
+  ) {
+    return 'audio/amr';
+  }
+  // MThd -> MIDI
+  if (bytes[0] === 0x4d && bytes[1] === 0x54 && bytes[2] === 0x68 && bytes[3] === 0x64) {
+    return 'audio/midi';
+  }
+  // ADTS AAC or raw MP3 frame sync (0xFF 0xE0 mask)
+  if (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0) {
+    return (bytes[1] & 0x06) === 0x00 ? 'audio/aac' : 'audio/mpeg';
+  }
+
+  return null;
+}
+
+export async function resolveStoredAudioBlob(
+  blob: Blob,
+  fileName = '',
+  fallbackMime = ''
+): Promise<Blob> {
+  if (
+    blob.type &&
+    blob.type !== 'application/octet-stream' &&
+    (blob.type.startsWith('audio/') || SUPPORTED_VIDEO_MIMES.has(blob.type))
+  ) {
+    return blob;
+  }
+
+  try {
+    const head = new Uint8Array(await blob.slice(0, 64).arrayBuffer());
+    const sniffed = sniffAudioMimeFromBytes(head);
+    if (sniffed) {
+      return new Blob([blob], { type: sniffed });
+    }
+  } catch {
+    // Ignore slice read failures
+  }
+
+  const ext = fileName.includes('.') ? fileName.split('.').pop()?.toLowerCase() || '' : '';
+  const fromExt = ext ? EXTENSION_TO_MIME[ext] : undefined;
+  const resolved =
+    fromExt ||
+    (fallbackMime && fallbackMime !== 'application/octet-stream' ? fallbackMime : 'audio/mp4');
+  return new Blob([blob], { type: resolved });
+}
 
 export function isSupportedAudioFile(file: File): boolean {
-  const ext = file.name.split('.').pop()?.toLowerCase() || '';
+  const ext = file.name.includes('.') ? file.name.split('.').pop()?.toLowerCase() || '' : '';
+  if (NON_MEDIA_EXTENSIONS.has(ext)) return false;
   if (file.type.startsWith('audio/')) return true;
-  return SUPPORTED_EXTENSIONS.has(ext);
+  if (SUPPORTED_VIDEO_MIMES.has(file.type.toLowerCase())) return true;
+  if (SUPPORTED_EXTENSIONS.has(ext)) return true;
+  // Allow extensionless or generic Android content:// files to proceed to byte-sniffing & playable probe
+  if (!ext || file.type === '' || file.type === 'application/octet-stream') {
+    return file.size > 0;
+  }
+  return false;
 }
 
 function cleanFileName(fileName: string): { title: string; artist: string } {
@@ -25,7 +203,7 @@ function cleanFileName(fileName: string): { title: string; artist: string } {
   }
   return {
     title: base || 'Untitled Track',
-    artist: 'Local Audio',
+    artist: 'Offline Music',
   };
 }
 
@@ -73,7 +251,6 @@ export function parseID3v2(buffer: ArrayBuffer): Partial<ExtractedAudioMetadata>
     (bytes[9] & 0x7f);
 
   let offset = 10;
-  // Skip extended header if present
   if ((flags & 0x40) !== 0 && offset + 4 <= bytes.length) {
     const extSize = view.getUint32(offset, false);
     offset += version === 4 ? extSize : extSize + 4;
@@ -116,7 +293,6 @@ export function parseID3v2(buffer: ArrayBuffer): Partial<ExtractedAudioMetadata>
       const al = decodeTextFrame(frameData);
       if (al) result.album = al;
     } else if (frameId === 'APIC' && !result.artworkDataUrl) {
-      // Parse APIC frame: [encoding][mime\0][picType][desc\0][imageBytes]
       const encoding = frameData[0];
       let p = 1;
       let mime = '';
@@ -124,9 +300,8 @@ export function parseID3v2(buffer: ArrayBuffer): Partial<ExtractedAudioMetadata>
         mime += String.fromCharCode(frameData[p]);
         p++;
       }
-      p += 1; // null terminator
-      p += 1; // picture type byte
-      // Skip description
+      p += 1;
+      p += 1;
       if (encoding === 1 || encoding === 2) {
         while (p + 1 < frameData.length && !(frameData[p] === 0 && frameData[p + 1] === 0)) {
           p += 2;
@@ -153,55 +328,140 @@ export function parseID3v2(buffer: ArrayBuffer): Partial<ExtractedAudioMetadata>
   return result;
 }
 
-function getAudioDuration(file: File): Promise<number> {
+function probeMediaElement(
+  blob: Blob,
+  tagName: 'audio' | 'video'
+): Promise<{ playable: boolean; duration: number }> {
   return new Promise((resolve) => {
-    const audio = document.createElement('audio');
-    const objectUrl = URL.createObjectURL(file);
+    const el = document.createElement(tagName);
+    const objectUrl = URL.createObjectURL(blob);
     let settled = false;
 
-    const finish = (dur: number) => {
+    const finish = (playable: boolean, dur: number) => {
       if (settled) return;
       settled = true;
       URL.revokeObjectURL(objectUrl);
-      audio.src = '';
-      resolve(Number.isFinite(dur) && dur > 0 ? dur : 0);
+      el.removeAttribute('src');
+      el.load();
+      resolve({
+        playable,
+        duration: Number.isFinite(dur) && dur > 0 ? dur : 0,
+      });
     };
 
-    const timer = window.setTimeout(() => finish(0), 4000);
+    const timer = window.setTimeout(() => finish(false, 0), 3500);
 
-    audio.preload = 'metadata';
-    audio.onloadedmetadata = () => {
+    el.preload = 'metadata';
+    el.muted = true;
+    el.onloadedmetadata = () => {
       window.clearTimeout(timer);
-      finish(audio.duration);
+      finish(true, el.duration);
     };
-    audio.onerror = () => {
+    el.oncanplay = () => {
       window.clearTimeout(timer);
-      finish(0);
+      finish(true, el.duration);
     };
-    audio.src = objectUrl;
+    el.onerror = () => {
+      window.clearTimeout(timer);
+      finish(false, 0);
+    };
+    el.src = objectUrl;
   });
 }
 
-export async function extractAudioMetadata(file: File): Promise<ExtractedAudioMetadata> {
-  const fallback = cleanFileName(file.name);
-  let id3: Partial<ExtractedAudioMetadata> = {};
+async function getMediaProbeResult(blob: Blob): Promise<{ playable: boolean; duration: number }> {
+  const audioProbe = await probeMediaElement(blob, 'audio');
+  if (audioProbe.playable) return audioProbe;
+  return probeMediaElement(blob, 'video');
+}
 
-  try {
-    // Read first 1.5MB max for ID3v2 + embedded artwork
-    const headSlice = file.slice(0, Math.min(file.size, 1536 * 1024));
-    const buffer = await headSlice.arrayBuffer();
-    id3 = parseID3v2(buffer);
-  } catch {
-    // Gracefully ignore tag parsing failure
+export async function prepareAudioFileForImport(file: File): Promise<PreparedAudioImport> {
+  const ext = file.name.includes('.') ? file.name.split('.').pop()?.toLowerCase() || '' : '';
+  if (file.size <= 0 || NON_MEDIA_EXTENSIONS.has(ext)) {
+    return {
+      supported: false,
+      mimeType: file.type || 'application/octet-stream',
+      blob: file,
+      metadata: { title: file.name, artist: 'Offline Music', album: 'Offline Library', duration: 0 },
+    };
   }
 
-  const duration = await getAudioDuration(file);
+  let headBuffer: ArrayBuffer | null = null;
+  let id3: Partial<ExtractedAudioMetadata> = {};
+  let sniffedMime: string | null = null;
 
+  try {
+    const headSlice = file.slice(0, Math.min(file.size, 1536 * 1024));
+    headBuffer = await headSlice.arrayBuffer();
+    sniffedMime = sniffAudioMimeFromBytes(new Uint8Array(headBuffer, 0, Math.min(headBuffer.byteLength, 64)));
+    id3 = parseID3v2(headBuffer);
+  } catch {
+    // Gracefully ignore tag/header read failures
+  }
+
+  const extMime = ext ? EXTENSION_TO_MIME[ext] : undefined;
+  const declaredMime =
+    file.type && file.type !== 'application/octet-stream' ? file.type.toLowerCase() : '';
+  const hasKnownType =
+    Boolean(sniffedMime) ||
+    Boolean(extMime) ||
+    declaredMime.startsWith('audio/') ||
+    SUPPORTED_VIDEO_MIMES.has(declaredMime);
+
+  let resolvedMime =
+    sniffedMime ||
+    (declaredMime.startsWith('audio/') || SUPPORTED_VIDEO_MIMES.has(declaredMime)
+      ? declaredMime
+      : extMime) ||
+    'audio/mp4';
+
+  // Materialize a clean in-memory Blob so Android content:// URI expiry never breaks IndexedDB storage/playback
+  let standaloneBlob: Blob = file;
+  try {
+    const fullBuffer = await file.arrayBuffer();
+    standaloneBlob = new Blob([fullBuffer], { type: resolvedMime });
+  } catch {
+    standaloneBlob =
+      file.type === resolvedMime ? file : new Blob([file], { type: resolvedMime });
+  }
+
+  const probe = await getMediaProbeResult(standaloneBlob);
+  if (!hasKnownType && !probe.playable) {
+    return {
+      supported: false,
+      mimeType: resolvedMime,
+      blob: standaloneBlob,
+      metadata: {
+        title: file.name,
+        artist: 'Offline Music',
+        album: 'Offline Library',
+        duration: 0,
+      },
+    };
+  }
+
+  if (resolvedMime === 'video/mp4') resolvedMime = 'audio/mp4';
+  if (resolvedMime === 'video/webm') resolvedMime = 'audio/webm';
+
+  const fallback = cleanFileName(file.name);
   return {
-    title: id3.title || fallback.title,
-    artist: id3.artist || fallback.artist,
-    album: id3.album || 'Offline Library',
-    duration,
-    artworkDataUrl: id3.artworkDataUrl,
+    supported: true,
+    mimeType: resolvedMime,
+    blob:
+      standaloneBlob.type === resolvedMime
+        ? standaloneBlob
+        : new Blob([standaloneBlob], { type: resolvedMime }),
+    metadata: {
+      title: id3.title || fallback.title,
+      artist: id3.artist || fallback.artist,
+      album: id3.album || 'Offline Library',
+      duration: probe.duration,
+      artworkDataUrl: id3.artworkDataUrl,
+    },
   };
+}
+
+export async function extractAudioMetadata(file: File): Promise<ExtractedAudioMetadata> {
+  const prepared = await prepareAudioFileForImport(file);
+  return prepared.metadata;
 }
