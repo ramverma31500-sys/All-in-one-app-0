@@ -134,6 +134,12 @@ define(['./workbox-ac16b6cd'], (function (workbox) { 'use strict';
     "url": "assets/html2canvas-BMDYKlpq.js",
     "revision": null
   }, {
+    "url": "assets/aistudio/k_0f0d4f8a.png",
+    "revision": null
+  }, {
+    "url": "assets/aistudio/j_3cad6f18.png",
+    "revision": null
+  }, {
     "url": "assets/aistudio/_9___Instagram_f87665e7.jpg",
     "revision": null
   }, {
