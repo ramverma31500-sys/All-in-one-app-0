@@ -137,6 +137,15 @@ define(['./workbox-ac16b6cd'], (function (workbox) { 'use strict';
     "url": "assets/aistudio/_9___Instagram_f87665e7.jpg",
     "revision": null
   }, {
+    "url": "assets/aistudio/Annotation_2026-12-10_155941_5dc572bc.png",
+    "revision": null
+  }, {
+    "url": "assets/aistudio/Annotation_2026-12-10_155822_e56916b8.png",
+    "revision": null
+  }, {
+    "url": "assets/aistudio/Annotation_2026-12-10_154319_49404721.png",
+    "revision": null
+  }, {
     "url": "icon.svg",
     "revision": "24227c17e1d2d1f6af92e18eed78eebb"
   }, {
