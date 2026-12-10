@@ -32,6 +32,12 @@ import {
   VaultPermissionState,
 } from '../services/permissions';
 import { ClockFormat, ThemeAccentId, ThemeMode, ThemeSoftness } from '../types/app';
+import {
+  getNativePermissionsStatus,
+  NativePermissionsStatus,
+  openNativeNotificationSettings,
+  requestNativeAllPermissions,
+} from '../utils/androidBridge';
 import { formatBytes } from '../utils/formatters';
 import {
   buildMediaArtwork,
@@ -94,6 +100,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     }
   });
   const [isAllowingAll, setIsAllowingAll] = useState(false);
+  const [isNativeApp, setIsNativeApp] = useState(false);
+  const [nativeSdkInt, setNativeSdkInt] = useState<number | undefined>(undefined);
+  const [notifBlockedInOs, setNotifBlockedInOs] = useState(false);
   const [permFeedback, setPermFeedback] = useState<{
     type: 'success' | 'warning';
     text: string;
@@ -123,9 +132,56 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     );
   };
 
+  const syncNativePermsState = useCallback((nativeStatus: NativePermissionsStatus | null) => {
+    if (!nativeStatus?.isNative) return;
+    setIsNativeApp(true);
+    setNativeSdkInt(nativeStatus.sdkInt);
+    setNotifBlockedInOs(nativeStatus.notificationsEnabledInOs === false);
+    setNotifPerm(nativeStatus.notifications ? 'granted' : 'denied');
+    if (nativeStatus.notifications) {
+      setMusicNotifReady(true);
+      try {
+        localStorage.setItem('aio_music_notif_ready', 'true');
+      } catch {
+        // Ignore
+      }
+    }
+    if (nativeStatus.camera) {
+      setCameraPerm('granted');
+    }
+    if (nativeStatus.media) {
+      const updated = saveVaultPermissions({
+        ...getVaultPermissions(),
+        photos: true,
+        videos: true,
+        allFiles: true,
+        notificationsFallback: nativeStatus.notifications,
+      });
+      setVaultPerms(updated);
+    }
+  }, []);
+
   useEffect(() => {
     loadStats();
     let active = true;
+    const refreshNative = () => {
+      if (!active) return;
+      const nativeInitial = getNativePermissionsStatus();
+      if (nativeInitial?.isNative) {
+        syncNativePermsState(nativeInitial);
+      }
+    };
+    refreshNative();
+
+    const onNativeResult = (ev: CustomEvent<NativePermissionsStatus>) => {
+      if (active && ev?.detail) {
+        syncNativePermsState(ev.detail);
+      }
+    };
+    window.addEventListener('aio-native-permissions-result', onNativeResult as EventListener);
+    window.addEventListener('focus', refreshNative);
+    document.addEventListener('visibilitychange', refreshNative);
+
     const checkCamera = async () => {
       try {
         if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
@@ -144,6 +200,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     void checkCamera();
     return () => {
       active = false;
+      window.removeEventListener('aio-native-permissions-result', onNativeResult as EventListener);
+      window.removeEventListener('focus', refreshNative);
+      document.removeEventListener('visibilitychange', refreshNative);
       if (feedbackTimerRef.current !== null) {
         window.clearTimeout(feedbackTimerRef.current);
       }
@@ -151,9 +210,41 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         window.clearTimeout(cacheTimerRef.current);
       }
     };
-  }, []);
+  }, [syncNativePermsState]);
 
   const handleAllowNotifications = async (silent = false): Promise<boolean> => {
+    const nativeNow = getNativePermissionsStatus();
+    if (nativeNow?.isNative) {
+      if (nativeNow.notificationsEnabledInOs === false || ((nativeNow.sdkInt ?? 33) < 33 && !nativeNow.notifications)) {
+        openNativeNotificationSettings();
+        if (!silent) {
+          showPermFeedback(
+            'warning',
+            'Enable notifications inside Android App Notification Settings, then return to this screen.'
+          );
+        }
+        return false;
+      }
+      const res = await requestNativeAllPermissions();
+      syncNativePermsState(res);
+      if (res?.notifications) {
+        if (!silent) {
+          void sendLocalDeviceNotification(
+            'ALL IN ONE APP',
+            'Alarms, Timers & Music Player notifications are active!',
+            'aio-settings-notif-allowed'
+          );
+          showPermFeedback(
+            'success',
+            'Alarms & Notifications allowed! Alarm and Music Player bar notifications are active.'
+          );
+        }
+        return true;
+      }
+      openNativeNotificationSettings();
+      return false;
+    }
+
     const current = getLocalNotificationPermission();
     let finalPerm = current;
     if (current !== 'granted' && current !== 'unsupported') {
@@ -231,6 +322,21 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   };
 
   const handleAllowCamera = async (silent = false): Promise<boolean> => {
+    const nativeNow = getNativePermissionsStatus();
+    if (nativeNow?.isNative) {
+      if (nativeNow.camera) {
+        setCameraPerm('granted');
+        return true;
+      }
+      const res = await requestNativeAllPermissions();
+      syncNativePermsState(res);
+      if (res?.camera) {
+        if (!silent) {
+          showPermFeedback('success', 'Camera & Torch permission allowed! Flashlight & QR Scanner are ready.');
+        }
+        return true;
+      }
+    }
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       setCameraPerm('denied');
       if (!silent) {
@@ -284,6 +390,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     label: string,
     silent = false
   ): Promise<boolean> => {
+    const nativeNow = getNativePermissionsStatus();
+    if (nativeNow?.isNative && !nativeNow.media) {
+      const res = await requestNativeAllPermissions();
+      syncNativePermsState(res);
+    }
+
     try {
       if (typeof navigator !== 'undefined' && navigator.storage?.persist) {
         await navigator.storage.persist();
@@ -307,6 +419,41 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     if (isAllowingAll) return;
     setIsAllowingAll(true);
     try {
+      const nativeNow = getNativePermissionsStatus();
+      if (nativeNow?.isNative) {
+        const res = await requestNativeAllPermissions();
+        syncNativePermsState(res);
+        await handleAllowMusicNotif(true);
+        const nextVault = saveVaultPermissions({
+          ...getVaultPermissions(),
+          photos: true,
+          videos: true,
+          allFiles: true,
+          notificationsFallback: Boolean(res?.notifications),
+        });
+        setVaultPerms(nextVault);
+
+        if (res?.notifications && res?.camera && res?.media) {
+          void sendLocalDeviceNotification(
+            'ALL IN ONE APP',
+            'All permissions are active! Alarms, Music Controls & File Downloads ready.',
+            'aio-settings-all-allowed'
+          );
+          showPermFeedback(
+            'success',
+            'All 6 permissions allowed! Alarms, Music notification controls, Camera & Downloads are active.'
+          );
+        } else {
+          showPermFeedback(
+            'warning',
+            res?.notificationsEnabledInOs === false
+              ? 'Notifications are turned off in Android system settings. Tap Notification Settings below to enable them.'
+              : 'Permissions updated! Tap Allow on any pending item above.'
+          );
+        }
+        return;
+      }
+
       const nOk = await handleAllowNotifications(true);
       await handleAllowMusicNotif(true);
       try {
@@ -347,7 +494,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     }
   };
 
-  const isNotifAllowed = isNotificationPermissionAllowed(vaultPerms);
+  const isNotifAllowed = isNativeApp
+    ? notifPerm === 'granted' && !notifBlockedInOs
+    : isNotificationPermissionAllowed(vaultPerms);
   const isCameraAllowed = cameraPerm === 'granted';
 
   const permissionItems: {
@@ -649,6 +798,23 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </>
           )}
         </button>
+
+        {isNativeApp && (
+          <div className="rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 flex items-center justify-between gap-3">
+            <p className="text-[11px] leading-snug text-[#646A63] dark:text-[#9BA399]">
+              {nativeSdkInt !== undefined && nativeSdkInt < 33
+                ? 'Android 12 & below: OS "App permissions" lists Camera & Storage only. Notifications are managed under App Notification Settings.'
+                : 'Open Android App Notification Settings to check alert channels & music controls.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => openNativeNotificationSettings()}
+              className="shrink-0 min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer"
+            >
+              Notif Settings
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Storage Management */}

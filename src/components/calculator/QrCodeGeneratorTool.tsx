@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, Download, QrCode, RotateCcw } from 'lucide-react';
+import { downloadFileWithNativeFallback } from '../../utils/androidBridge';
 
 type ErrorCorrectionLevel = 'L' | 'M' | 'Q' | 'H';
 
@@ -127,27 +128,16 @@ export const QrCodeGeneratorTool: React.FC = () => {
 
   const handleDownloadPng = () => {
     if (!previewDataUrl) return;
-    const link = document.createElement('a');
-    link.href = previewDataUrl;
-    link.download = buildFileName('png');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    showTempStatus(`Saved ${buildFileName('png')}`);
+    const fileName = buildFileName('png');
+    void downloadFileWithNativeFallback(previewDataUrl, fileName, 'image/png');
+    showTempStatus(`Saved ${fileName}`);
   };
 
   const handleDownloadSvg = () => {
     if (!svgMarkup) return;
     const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
     const fileName = buildFileName('svg');
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    void downloadFileWithNativeFallback(blob, fileName, 'image/svg+xml');
     showTempStatus(`Saved ${fileName}`);
   };
 

@@ -13,6 +13,7 @@ import {
   Lock,
   ShieldCheck,
 } from 'lucide-react';
+import { downloadFileWithNativeFallback } from '../../utils/androidBridge';
 
 interface VaultSetupViewProps {
   biometricSupported: boolean;
@@ -169,14 +170,7 @@ export const VaultSetupView: React.FC<VaultSetupViewProps> = ({
       'Losing both your Vault PIN and this Recovery Key makes encrypted files permanently inaccessible.',
     ].join('\n');
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'private-vault-recovery-key.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(() => URL.revokeObjectURL(url), 2500);
+    void downloadFileWithNativeFallback(blob, 'private-vault-recovery-key.txt', 'text/plain');
   };
 
   return (

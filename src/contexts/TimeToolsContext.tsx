@@ -1,6 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { DEFAULT_WORLD_CITY_IDS } from '../data/worldCities';
 import {
+  cancelNativeAlarm,
+  isAndroidNativeBridgeAvailable,
+  scheduleNativeAlarm,
+} from '../utils/androidBridge';
+import {
   AlertToneId,
   sendLocalDeviceNotification,
   stopDeviceVibration,
@@ -186,6 +191,7 @@ export const TimeToolsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [ringingAlert, setRingingAlert] = useState<RingingAlert | null>(null);
   const dataRef = useRef(data);
   dataRef.current = data;
+  const scheduledNativeAlarmIdsRef = useRef<Set<string>>(new Set());
 
   // Save to localStorage whenever data changes
   useEffect(() => {
@@ -195,6 +201,69 @@ export const TimeToolsProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       // Ignore storage quota errors
     }
   }, [data]);
+
+  // Sync active alarms and running timer with native Android AlarmManager (for background/lock-screen alerts)
+  useEffect(() => {
+    if (!isAndroidNativeBridgeAvailable()) return;
+
+    const nowMs = Date.now();
+    const desired = new Map<string, { triggerAtMs: number; title: string; body: string }>();
+
+    for (const alarm of data.alarms) {
+      if (!alarm.enabled) continue;
+      let triggerAtMs: number | null = null;
+      if (alarm.snoozedUntil !== null && alarm.snoozedUntil > nowMs) {
+        triggerAtMs = alarm.snoozedUntil;
+      } else {
+        for (let offset = 0; offset <= 7; offset += 1) {
+          const candidate = new Date(nowMs);
+          candidate.setDate(candidate.getDate() + offset);
+          candidate.setHours(alarm.hour, alarm.minute, 0, 0);
+          const candidateMs = candidate.getTime();
+          if (candidateMs <= nowMs) continue;
+          const minuteKey = `${candidate.getFullYear()}-${candidate.getMonth()}-${candidate.getDate()}-${candidate.getHours()}:${candidate.getMinutes()}`;
+          if (alarm.lastTriggeredKey === minuteKey) continue;
+          if (alarm.repeatDays.length === 0 || alarm.repeatDays.includes(candidate.getDay())) {
+            triggerAtMs = candidateMs;
+            break;
+          }
+        }
+      }
+
+      if (triggerAtMs !== null) {
+        const hh = alarm.hour.toString().padStart(2, '0');
+        const mm = alarm.minute.toString().padStart(2, '0');
+        desired.set(`alarm-${alarm.id}`, {
+          triggerAtMs,
+          title: alarm.label.trim() || 'ALL IN ONE APP Alarm',
+          body:
+            alarm.snoozedUntil !== null && alarm.snoozedUntil > nowMs
+              ? `Snoozed alarm (${hh}:${mm})`
+              : `Scheduled alarm for ${hh}:${mm}`,
+        });
+      }
+    }
+
+    if (data.timer.status === 'running' && data.timer.endAt !== null && data.timer.endAt > nowMs) {
+      desired.set('timer-countdown', {
+        triggerAtMs: data.timer.endAt,
+        title: 'Timer Finished',
+        body: 'Your countdown timer has ended.',
+      });
+    }
+
+    for (const prevId of scheduledNativeAlarmIdsRef.current) {
+      if (!desired.has(prevId)) {
+        cancelNativeAlarm(prevId);
+      }
+    }
+
+    for (const [id, entry] of desired.entries()) {
+      scheduleNativeAlarm(id, entry.triggerAtMs, entry.title, entry.body);
+    }
+
+    scheduledNativeAlarmIdsRef.current = new Set(desired.keys());
+  }, [data.alarms, data.timer]);
 
   const stopAlertOutputs = useCallback(() => {
     timeAudio.stopLoop();

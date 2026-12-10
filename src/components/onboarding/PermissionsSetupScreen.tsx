@@ -17,6 +17,7 @@ import {
 import {
   getNativePermissionsStatus,
   NativePermissionsStatus,
+  openNativeNotificationSettings,
   requestNativeAllPermissions,
 } from '../../utils/androidBridge';
 import {
@@ -68,8 +69,16 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     };
   }, []);
 
+  const [isNativeApp, setIsNativeApp] = useState(false);
+  const [nativeSdkInt, setNativeSdkInt] = useState<number | undefined>(undefined);
+  const [notifBlockedInOs, setNotifBlockedInOs] = useState(false);
+
   const syncFromNativeStatus = useCallback((nativeStatus: NativePermissionsStatus | null) => {
     if (!nativeStatus?.isNative) return;
+    setIsNativeApp(true);
+    setNativeSdkInt(nativeStatus.sdkInt);
+    setNotifBlockedInOs(nativeStatus.notificationsEnabledInOs === false);
+
     if (nativeStatus.notifications) {
       setNotifStatus('granted');
       setMusicNotifStatus('granted');
@@ -78,7 +87,10 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
       } catch {
         // Ignore
       }
+    } else if (nativeStatus.notificationsEnabledInOs === false) {
+      setNotifStatus('denied');
     }
+
     if (nativeStatus.camera) {
       setCameraStatus('granted');
     }
@@ -95,20 +107,29 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     }
   }, []);
 
-  // Query native Android & browser permissions passively on mount
+  // Query native Android & browser permissions passively on mount and app resume
   useEffect(() => {
     let active = true;
-    const nativeInitial = getNativePermissionsStatus();
-    if (nativeInitial?.isNative) {
-      syncFromNativeStatus(nativeInitial);
-    }
+    const refreshNative = () => {
+      if (!active) return;
+      const nativeInitial = getNativePermissionsStatus();
+      if (nativeInitial?.isNative) {
+        syncFromNativeStatus(nativeInitial);
+      }
+    };
+    refreshNative();
 
     const onNativeResult = (ev: CustomEvent<NativePermissionsStatus>) => {
       if (active && ev?.detail) {
         syncFromNativeStatus(ev.detail);
       }
     };
+    const onResume = () => {
+      refreshNative();
+    };
     window.addEventListener('aio-native-permissions-result', onNativeResult as EventListener);
+    window.addEventListener('focus', onResume);
+    document.addEventListener('visibilitychange', onResume);
 
     const checkCamera = async () => {
       try {
@@ -128,10 +149,28 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     return () => {
       active = false;
       window.removeEventListener('aio-native-permissions-result', onNativeResult as EventListener);
+      window.removeEventListener('focus', onResume);
+      document.removeEventListener('visibilitychange', onResume);
     };
   }, [syncFromNativeStatus]);
 
   const requestNotifications = useCallback(async (): Promise<PermStatus> => {
+    const nativeNow = getNativePermissionsStatus();
+    if (nativeNow?.isNative) {
+      if (nativeNow.notifications) {
+        setNotifStatus('granted');
+        setMusicNotifStatus('granted');
+        return 'granted';
+      }
+      if (nativeNow.notificationsEnabledInOs === false || (nativeNow.sdkInt ?? 33) < 33) {
+        openNativeNotificationSettings();
+        return 'denied';
+      }
+      const after = await requestNativeAllPermissions();
+      syncFromNativeStatus(after);
+      return after?.notifications ? 'granted' : 'denied';
+    }
+
     const current = getLocalNotificationPermission();
     let next: PermStatus = 'pending';
 
@@ -160,7 +199,7 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
       );
     }
     return next;
-  }, []);
+  }, [syncFromNativeStatus]);
 
   const requestMusicNotif = useCallback(async (): Promise<PermStatus> => {
     try {
@@ -477,6 +516,25 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
               )}
             </div>
           </div>
+
+          {isNativeApp && (
+            <div className="mt-4 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] px-3.5 py-3 flex items-center justify-between gap-3">
+              <p className="text-[11px] leading-snug text-[#646A63] dark:text-[#9BA399]">
+                {notifBlockedInOs
+                  ? 'Android notifications are currently disabled in system settings.'
+                  : nativeSdkInt !== undefined && nativeSdkInt < 33
+                    ? 'On Android 12 & below, OS App Permissions lists Camera & Storage. Notifications live in App Notification Settings.'
+                    : 'Manage Android notification channels & alert sound anytime.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => openNativeNotificationSettings()}
+                className="shrink-0 rounded-xl bg-white dark:bg-[#151815] px-2.5 py-1.5 text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer"
+              >
+                {notifBlockedInOs ? 'Enable' : 'Notif Settings'}
+              </button>
+            </div>
+          )}
 
           {statusMessage && (
             <div

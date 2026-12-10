@@ -1,5 +1,6 @@
 import type { jsPDF as JsPdfType } from 'jspdf';
 import { SavedPdfRecord } from '../types/app';
+import { downloadFileWithNativeFallback } from '../utils/androidBridge';
 
 export interface PdfImageInput {
   id: string;
@@ -67,15 +68,7 @@ export function deletePdfRecordFromStorage(id: string): SavedPdfRecord[] {
 
 export function triggerPdfDownload(blob: Blob, filename: string): void {
   const safeName = filename.endsWith('.pdf') ? filename : `${filename}.pdf`;
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = safeName;
-  anchor.style.display = 'none';
-  document.body.appendChild(anchor);
-  anchor.click();
-  document.body.removeChild(anchor);
-  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  void downloadFileWithNativeFallback(blob, safeName, 'application/pdf');
 }
 
 function loadImageElement(src: string): Promise<HTMLImageElement> {

@@ -11,6 +11,12 @@
 -keepclassmembers class com.allinone.app.MainActivity$AndroidNativeBridge {
    public *;
 }
+-keep class com.allinone.app.AndroidNativePlugin {
+   *;
+}
+-keep class com.allinone.app.AlarmReceiver {
+   *;
+}
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.

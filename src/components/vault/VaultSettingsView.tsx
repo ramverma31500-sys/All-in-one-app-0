@@ -16,6 +16,7 @@ import {
   Timer,
   Trash2,
 } from 'lucide-react';
+import { downloadFileWithNativeFallback } from '../../utils/androidBridge';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import {
   AutoLockOption,
@@ -483,14 +484,11 @@ export const VaultSettingsView: React.FC<VaultSettingsViewProps> = ({
                     type="button"
                     onClick={() => {
                       const blob = new Blob([revealedRecoveryKey], { type: 'text/plain' });
-                      const url = URL.createObjectURL(blob);
-                      const a = document.createElement('a');
-                      a.href = url;
-                      a.download = 'private-vault-recovery-key.txt';
-                      document.body.appendChild(a);
-                      a.click();
-                      document.body.removeChild(a);
-                      window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+                      void downloadFileWithNativeFallback(
+                        blob,
+                        'private-vault-recovery-key.txt',
+                        'text/plain'
+                      );
                     }}
                     className="min-h-[38px] px-3.5 rounded-xl bg-white/[0.08] text-xs font-bold inline-flex items-center gap-1.5"
                   >

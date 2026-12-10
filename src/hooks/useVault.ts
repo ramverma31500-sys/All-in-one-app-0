@@ -18,6 +18,10 @@ import {
 } from '../services/vaultCrypto';
 import { inferVaultCategory, stripEncryptedPayload, vaultDbService } from '../services/vaultDb';
 import {
+  downloadFileWithNativeFallback,
+  isAndroidNativeBridgeAvailable,
+} from '../utils/androidBridge';
+import {
   AutoLockOption,
   IntruderAttemptRecord,
   VaultCategory,
@@ -690,7 +694,11 @@ export function useVault(userName: string) {
             }>;
           };
 
-          if (fileIds.length === 1 && typeof pickerWindow.showSaveFilePicker === 'function') {
+          if (
+            !isAndroidNativeBridgeAvailable() &&
+            fileIds.length === 1 &&
+            typeof pickerWindow.showSaveFilePicker === 'function'
+          ) {
             try {
               const handle = await pickerWindow.showSaveFilePicker({
                 suggestedName: record.name,
@@ -709,14 +717,11 @@ export function useVault(userName: string) {
             }
           }
 
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = record.name;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+          await downloadFileWithNativeFallback(
+            blob,
+            record.name,
+            record.mimeType || 'application/octet-stream'
+          );
           restored += 1;
         } catch (err) {
           failed.push({

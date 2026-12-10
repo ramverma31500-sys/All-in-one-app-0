@@ -1,31 +1,42 @@
 package com.allinone.app;
 
 import android.Manifest;
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.media.MediaMetadata;
+import android.media.MediaScannerConnection;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.provider.Settings;
+import android.util.Base64;
 import android.view.View;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
+import android.webkit.URLUtil;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import com.getcapacitor.BridgeActivity;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONObject;
@@ -33,8 +44,7 @@ import org.json.JSONObject;
 public class MainActivity extends BridgeActivity {
     private static final int REQ_ALL_PERMISSIONS = 4001;
     private static final int MUSIC_NOTIFICATION_ID = 7001;
-    private static final String MUSIC_CHANNEL_ID = "aio_music_playback";
-    private static final String ALERT_CHANNEL_ID = "aio_alerts";
+    private static final String MUSIC_CHANNEL_ID = "aio_music_playback_v2";
 
     private static final String ACTION_MEDIA_PREV = "com.allinone.app.MEDIA_PREV";
     private static final String ACTION_MEDIA_TOGGLE = "com.allinone.app.MEDIA_TOGGLE";
@@ -44,6 +54,7 @@ public class MainActivity extends BridgeActivity {
     private MediaSession mediaSession;
     private NotificationManager notificationManager;
     private boolean mediaReceiverRegistered = false;
+    private boolean bridgeAttached = false;
     private boolean currentIsPlaying = false;
 
     private final BroadcastReceiver mediaControlReceiver = new BroadcastReceiver() {
@@ -66,45 +77,74 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
         notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         createNotificationChannels();
         initMediaSession();
         registerMediaReceiver();
 
+        // Register plugin BEFORE super.onCreate so AndroidNative attaches BEFORE WebView loads index.html
+        registerPlugin(AndroidNativePlugin.class);
+        super.onCreate(savedInstanceState);
+
         if (this.bridge != null && this.bridge.getWebView() != null) {
-            WebView webView = this.bridge.getWebView();
-            webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-            WebSettings webSettings = webView.getSettings();
-            webSettings.setMediaPlaybackRequiresUserGesture(false);
-            webSettings.setDomStorageEnabled(true);
-            webSettings.setDatabaseEnabled(true);
-            webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
-            webSettings.setUseWideViewPort(true);
-            webSettings.setLoadWithOverviewMode(true);
-            webSettings.setBuiltInZoomControls(false);
-            webSettings.setDisplayZoomControls(false);
-            webView.addJavascriptInterface(new AndroidNativeBridge(), "AndroidNative");
-            webView.setDownloadListener(new DownloadListener() {
-                @Override
-                public void onDownloadStart(
-                    String url,
-                    String userAgent,
-                    String contentDisposition,
-                    String mimetype,
-                    long contentLength
-                ) {
-                    if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
-                        try {
-                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                            startActivity(intent);
-                        } catch (Exception ignored) {
-                            // Ignore if no browser/downloader activity available
-                        }
-                    }
-                }
-            });
+            attachWebViewBridge(this.bridge.getWebView());
         }
+    }
+
+    public void attachWebViewBridge(WebView webView) {
+        if (webView == null || bridgeAttached) return;
+        bridgeAttached = true;
+
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        WebSettings webSettings = webView.getSettings();
+        webSettings.setMediaPlaybackRequiresUserGesture(false);
+        webSettings.setDomStorageEnabled(true);
+        webSettings.setDatabaseEnabled(true);
+        webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        webSettings.setUseWideViewPort(true);
+        webSettings.setLoadWithOverviewMode(true);
+        webSettings.setBuiltInZoomControls(false);
+        webSettings.setDisplayZoomControls(false);
+
+        webView.addJavascriptInterface(new AndroidNativeBridge(), "AndroidNative");
+        webView.setDownloadListener(new DownloadListener() {
+            @Override
+            public void onDownloadStart(
+                String url,
+                String userAgent,
+                String contentDisposition,
+                String mimetype,
+                long contentLength
+            ) {
+                if (url == null) return;
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                        startActivity(intent);
+                    } catch (Exception ignored) {
+                        // Ignore if no browser/downloader activity available
+                    }
+                    return;
+                }
+                if (url.startsWith("blob:") || url.startsWith("data:")) {
+                    String guessedName = URLUtil.guessFileName(url, contentDisposition, mimetype);
+                    if (guessedName == null || guessedName.isEmpty()) {
+                        guessedName = "all_in_one_file";
+                    }
+                    String safeMime = mimetype != null && !mimetype.isEmpty()
+                        ? mimetype
+                        : "application/octet-stream";
+                    String js = "(function(){try{fetch("
+                        + JSONObject.quote(url)
+                        + ").then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onloadend=function(){if(window.AndroidNative&&typeof fr.result==='string'){window.AndroidNative.saveBase64File("
+                        + JSONObject.quote(guessedName)
+                        + ","
+                        + JSONObject.quote(safeMime)
+                        + ",fr.result);}};fr.readAsDataURL(b);});}catch(e){}})();";
+                    webView.evaluateJavascript(js, null);
+                }
+            }
+        });
     }
 
     @Override
@@ -130,26 +170,22 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void createNotificationChannels() {
-        if (notificationManager == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        if (notificationManager == null) return;
+        AlarmReceiver.ensureAlertChannel(this, notificationManager);
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
 
         NotificationChannel musicChannel = new NotificationChannel(
             MUSIC_CHANNEL_ID,
             "Music Player Controls",
-            NotificationManager.IMPORTANCE_LOW
+            NotificationManager.IMPORTANCE_DEFAULT
         );
         musicChannel.setDescription("Shows active song title, app icon, and play/pause controls.");
+        musicChannel.setSound(null, null);
+        musicChannel.enableVibration(false);
         musicChannel.setShowBadge(false);
         musicChannel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         notificationManager.createNotificationChannel(musicChannel);
-
-        NotificationChannel alertChannel = new NotificationChannel(
-            ALERT_CHANNEL_ID,
-            "Alarms & App Alerts",
-            NotificationManager.IMPORTANCE_HIGH
-        );
-        alertChannel.setDescription("Alarm clock, countdown timers, and app reminders.");
-        alertChannel.enableVibration(true);
-        notificationManager.createNotificationChannel(alertChannel);
     }
 
     private void initMediaSession() {
@@ -213,7 +249,16 @@ public class MainActivity extends BridgeActivity {
         });
     }
 
+    private boolean areNotificationsEnabledInOs() {
+        if (notificationManager == null) return true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            return notificationManager.areNotificationsEnabled();
+        }
+        return true;
+    }
+
     private boolean hasNotificationPermission() {
+        if (!areNotificationsEnabledInOs()) return false;
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true;
         return ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
             == PackageManager.PERMISSION_GRANTED;
@@ -243,9 +288,11 @@ public class MainActivity extends BridgeActivity {
             boolean media = hasMediaPermission();
             obj.put("isNative", true);
             obj.put("notifications", notif);
+            obj.put("notificationsEnabledInOs", areNotificationsEnabledInOs());
             obj.put("camera", camera);
             obj.put("media", media);
             obj.put("allGranted", notif && camera && media);
+            obj.put("sdkInt", Build.VERSION.SDK_INT);
         } catch (Exception ignored) {
             // Ignore JSON build error
         }
@@ -296,7 +343,7 @@ public class MainActivity extends BridgeActivity {
         if (notificationManager == null || !hasNotificationPermission()) return;
 
         try {
-            Bitmap appIcon = BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher);
+            Bitmap appIcon = AlarmReceiver.loadAppLargeIcon(this);
 
             if (mediaSession != null) {
                 MediaMetadata.Builder metaBuilder = new MediaMetadata.Builder()
@@ -341,11 +388,7 @@ public class MainActivity extends BridgeActivity {
                 : new Notification.Builder(this);
 
             builder
-                .setSmallIcon(
-                    isPlaying
-                        ? android.R.drawable.ic_media_play
-                        : android.R.drawable.ic_media_pause
-                )
+                .setSmallIcon(R.drawable.ic_stat_app)
                 .setContentTitle(title)
                 .setContentText(artist)
                 .setSubText("ALL IN ONE APP")
@@ -353,6 +396,10 @@ public class MainActivity extends BridgeActivity {
                 .setOnlyAlertOnce(true)
                 .setOngoing(isPlaying)
                 .setVisibility(Notification.VISIBILITY_PUBLIC);
+
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                builder.setPriority(Notification.PRIORITY_DEFAULT);
+            }
 
             if (appIcon != null) {
                 builder.setLargeIcon(appIcon);
@@ -412,6 +459,7 @@ public class MainActivity extends BridgeActivity {
 
     private void showNativeAlertNotification(String title, String body, String tag) {
         if (notificationManager == null || !hasNotificationPermission()) return;
+        AlarmReceiver.ensureAlertChannel(this, notificationManager);
         try {
             Intent launchIntent = new Intent(this, MainActivity.class);
             launchIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -423,24 +471,157 @@ public class MainActivity extends BridgeActivity {
             );
 
             Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                ? new Notification.Builder(this, ALERT_CHANNEL_ID)
+                ? new Notification.Builder(this, AlarmReceiver.ALERT_CHANNEL_ID)
                 : new Notification.Builder(this);
 
-            Bitmap appIcon = BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher);
+            Bitmap appIcon = AlarmReceiver.loadAppLargeIcon(this);
             builder
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setSmallIcon(R.drawable.ic_stat_app)
                 .setContentTitle(title)
                 .setContentText(body)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setAutoCancel(true)
                 .setContentIntent(contentIntent);
+
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                builder.setPriority(Notification.PRIORITY_HIGH);
+            }
             if (appIcon != null) {
                 builder.setLargeIcon(appIcon);
             }
 
-            int notifId = tag != null ? Math.abs(tag.hashCode()) + 8000 : 8001;
+            int notifId = tag != null ? Math.abs(tag.hashCode()) % 10000 + 8000 : 8001;
             notificationManager.notify(notifId, builder.build());
         } catch (Exception ignored) {
             // Ignore
+        }
+    }
+
+    private void scheduleNativeAlarmInternal(
+        String alarmId,
+        long triggerAtMs,
+        String title,
+        String body
+    ) {
+        if (alarmId == null || alarmId.isEmpty() || triggerAtMs <= System.currentTimeMillis()) {
+            return;
+        }
+        AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+
+        Intent intent = new Intent(this, AlarmReceiver.class);
+        intent.putExtra(AlarmReceiver.EXTRA_ALARM_ID, alarmId);
+        intent.putExtra(AlarmReceiver.EXTRA_ALARM_TITLE, title);
+        intent.putExtra(AlarmReceiver.EXTRA_ALARM_BODY, body);
+
+        int reqCode = Math.abs(alarmId.hashCode()) % 50000 + 10000;
+        PendingIntent pi = PendingIntent.getBroadcast(
+            this,
+            reqCode,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        try {
+            boolean canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms();
+            if (canExact) {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi);
+            } else {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi);
+            }
+        } catch (SecurityException se) {
+            try {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi);
+            } catch (Exception ignored) {
+                // Ignore
+            }
+        } catch (Exception ignored) {
+            // Ignore
+        }
+    }
+
+    private void cancelNativeAlarmInternal(String alarmId) {
+        if (alarmId == null || alarmId.isEmpty()) return;
+        AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        Intent intent = new Intent(this, AlarmReceiver.class);
+        int reqCode = Math.abs(alarmId.hashCode()) % 50000 + 10000;
+        PendingIntent pi = PendingIntent.getBroadcast(
+            this,
+            reqCode,
+            intent,
+            PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+        );
+        if (pi != null) {
+            am.cancel(pi);
+            pi.cancel();
+        }
+    }
+
+    private boolean saveBase64FileToDownloads(
+        String filename,
+        String mimeType,
+        String base64OrDataUrl
+    ) {
+        if (base64OrDataUrl == null || base64OrDataUrl.isEmpty()) return false;
+        try {
+            String cleanBase64 = base64OrDataUrl;
+            int commaIdx = cleanBase64.indexOf(',');
+            if (cleanBase64.startsWith("data:") && commaIdx != -1) {
+                cleanBase64 = cleanBase64.substring(commaIdx + 1);
+            }
+            byte[] bytes = Base64.decode(cleanBase64, Base64.DEFAULT);
+            String safeName = (filename == null || filename.trim().isEmpty())
+                ? "all_in_one_" + System.currentTimeMillis()
+                : filename.replaceAll("[^a-zA-Z0-9._-]", "_");
+            String safeMime = (mimeType == null || mimeType.trim().isEmpty())
+                ? "application/octet-stream"
+                : mimeType;
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                ContentResolver resolver = getContentResolver();
+                ContentValues values = new ContentValues();
+                values.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+                values.put(MediaStore.Downloads.MIME_TYPE, safeMime);
+                values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                values.put(MediaStore.Downloads.IS_PENDING, 1);
+
+                Uri uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                if (uri == null) return false;
+                try (OutputStream out = resolver.openOutputStream(uri)) {
+                    if (out == null) return false;
+                    out.write(bytes);
+                }
+                values.clear();
+                values.put(MediaStore.Downloads.IS_PENDING, 0);
+                resolver.update(uri, values, null, null);
+            } else {
+                File dir = Environment.getExternalStoragePublicDirectory(
+                    Environment.DIRECTORY_DOWNLOADS
+                );
+                if (dir != null && !dir.exists()) {
+                    dir.mkdirs();
+                }
+                File outFile = new File(dir, safeName);
+                try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                    fos.write(bytes);
+                }
+                MediaScannerConnection.scanFile(
+                    this,
+                    new String[] { outFile.getAbsolutePath() },
+                    new String[] { safeMime },
+                    null
+                );
+            }
+
+            showNativeAlertNotification(
+                "File Saved to Downloads",
+                safeName + " saved on your device.",
+                "aio-file-" + safeName
+            );
+            return true;
+        } catch (Exception ignored) {
+            return false;
         }
     }
 
@@ -456,7 +637,10 @@ public class MainActivity extends BridgeActivity {
                 List<String> needed = new ArrayList<>();
                 if (
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                        && !hasNotificationPermission()
+                        && ContextCompat.checkSelfPermission(
+                            MainActivity.this,
+                            Manifest.permission.POST_NOTIFICATIONS
+                        ) != PackageManager.PERMISSION_GRANTED
                 ) {
                     needed.add(Manifest.permission.POST_NOTIFICATIONS);
                 }
@@ -480,13 +664,32 @@ public class MainActivity extends BridgeActivity {
                     ) {
                         needed.add(Manifest.permission.READ_MEDIA_IMAGES);
                     }
-                } else if (
-                    ContextCompat.checkSelfPermission(
-                        MainActivity.this,
-                        Manifest.permission.READ_EXTERNAL_STORAGE
-                    ) != PackageManager.PERMISSION_GRANTED
-                ) {
-                    needed.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+                    if (
+                        ContextCompat.checkSelfPermission(
+                            MainActivity.this,
+                            Manifest.permission.READ_MEDIA_VIDEO
+                        ) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        needed.add(Manifest.permission.READ_MEDIA_VIDEO);
+                    }
+                } else {
+                    if (
+                        ContextCompat.checkSelfPermission(
+                            MainActivity.this,
+                            Manifest.permission.READ_EXTERNAL_STORAGE
+                        ) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        needed.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+                    }
+                    if (
+                        Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                            && ContextCompat.checkSelfPermission(
+                                MainActivity.this,
+                                Manifest.permission.WRITE_EXTERNAL_STORAGE
+                            ) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        needed.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+                    }
                 }
 
                 if (needed.isEmpty()) {
@@ -497,6 +700,25 @@ public class MainActivity extends BridgeActivity {
                         needed.toArray(new String[0]),
                         REQ_ALL_PERMISSIONS
                     );
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openAppNotificationSettings() {
+            runOnUiThread(() -> {
+                try {
+                    Intent intent;
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                    } else {
+                        intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                            .setData(Uri.fromParts("package", getPackageName(), null));
+                    }
+                    startActivity(intent);
+                } catch (Exception ignored) {
+                    // Ignore
                 }
             });
         }
@@ -532,6 +754,35 @@ public class MainActivity extends BridgeActivity {
                 body != null ? body : "",
                 tag != null ? tag : "aio-alert"
             ));
+        }
+
+        @JavascriptInterface
+        public void scheduleNativeAlarm(
+            final String alarmId,
+            final long triggerAtMs,
+            final String title,
+            final String body
+        ) {
+            runOnUiThread(() -> scheduleNativeAlarmInternal(
+                alarmId,
+                triggerAtMs,
+                title != null ? title : "ALL IN ONE APP Alarm",
+                body != null ? body : "Tap to open your alarm."
+            ));
+        }
+
+        @JavascriptInterface
+        public void cancelNativeAlarm(final String alarmId) {
+            runOnUiThread(() -> cancelNativeAlarmInternal(alarmId));
+        }
+
+        @JavascriptInterface
+        public boolean saveBase64File(
+            final String filename,
+            final String mimeType,
+            final String base64OrDataUrl
+        ) {
+            return saveBase64FileToDownloads(filename, mimeType, base64OrDataUrl);
         }
     }
 }
