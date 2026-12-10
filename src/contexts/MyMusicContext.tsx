@@ -20,12 +20,24 @@ import {
   isAudioCachedOffline,
 } from '../services/offlineMusicCache';
 import {
+  clearNativeMusicNotification,
+} from '../utils/androidBridge';
+import {
   preloadAppLogoDataUrl,
   releaseMediaSessionOwner,
   setMediaSessionForOwner,
   updateMediaSessionPlaybackState,
   updateMediaSessionPosition,
 } from '../utils/mediaArtwork';
+
+function isNativeAppRuntime(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window as unknown as {
+    Capacitor?: { isNativePlatform?: () => boolean };
+    AndroidNative?: unknown;
+  };
+  return Boolean(w.Capacitor?.isNativePlatform?.() || w.AndroidNative);
+}
 
 export type MyMusicRepeatMode = 'off' | 'all' | 'one';
 
@@ -416,6 +428,12 @@ export const MyMusicProvider: React.FC<{ children: React.ReactNode }> = ({ child
       });
       tracksRef.current = immediate;
 
+      if (isNativeAppRuntime()) {
+        // Bundled songs live directly inside APK assets; mark cached immediately with zero RAM/I/O overhead
+        setCachedTrackIds(new Set(immediate.map((t) => t.id)));
+        return;
+      }
+
       void refreshCachedStatus(immediate);
 
       // Defer heavy offline prefetch & ID3 hydration briefly so app UI launches instantaneously without hang
@@ -449,16 +467,21 @@ export const MyMusicProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   useEffect(() => {
     isMountedRef.current = true;
-    void preloadAppLogoDataUrl();
+    if (!isNativeAppRuntime()) {
+      void preloadAppLogoDataUrl();
+    }
     void reloadLibrary();
     const handleOnline = () => {
-      void cacheAllTracksOffline();
+      if (!isNativeAppRuntime()) {
+        void cacheAllTracksOffline();
+      }
     };
     window.addEventListener('online', handleOnline);
     const blobUrlMap = preResolvedBlobUrlsRef.current;
     return () => {
       isMountedRef.current = false;
       window.removeEventListener('online', handleOnline);
+      clearNativeMusicNotification();
       blobUrlMap.forEach((url) => URL.revokeObjectURL(url));
       blobUrlMap.clear();
     };
@@ -590,20 +613,22 @@ export const MyMusicProvider: React.FC<{ children: React.ReactNode }> = ({ child
           audio.src = preResolvedBlobUrl;
         } else {
           audio.src = target.audioUrl;
-          if (typeof navigator === 'undefined' || navigator.onLine !== false) {
-            void cacheAudioFileOffline(target.audioUrl).then((ok) => {
-              if (ok && isMountedRef.current) {
-                setCachedTrackIds((prev) => {
-                  if (prev.has(trackId)) return prev;
-                  const next = new Set(prev);
-                  next.add(trackId);
-                  return next;
-                });
-                void warmCachedBlobUrl(target.audioUrl);
-              }
-            });
-          } else {
-            void warmCachedBlobUrl(target.audioUrl);
+          if (!isNativeAppRuntime()) {
+            if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+              void cacheAudioFileOffline(target.audioUrl).then((ok) => {
+                if (ok && isMountedRef.current) {
+                  setCachedTrackIds((prev) => {
+                    if (prev.has(trackId)) return prev;
+                    const next = new Set(prev);
+                    next.add(trackId);
+                    return next;
+                  });
+                  void warmCachedBlobUrl(target.audioUrl);
+                }
+              });
+            } else {
+              void warmCachedBlobUrl(target.audioUrl);
+            }
           }
         }
         audio.load();

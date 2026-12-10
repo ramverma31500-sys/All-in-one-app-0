@@ -192,6 +192,102 @@ export default defineConfig(() => {
         '@': path.resolve(import.meta.dirname, '.'),
       },
     },
+    build: {
+      chunkSizeWarningLimit: 500,
+      rolldownOptions: {
+        output: {
+          manualChunks: (id: string) => {
+            const normalizedId = id.replace(/\\/g, '/');
+            if (normalizedId.includes('/node_modules/')) {
+              if (/\/node_modules\/(react|react-dom|react-is|scheduler)\//.test(normalizedId)) {
+                return 'vendor-react';
+              }
+              if (
+                /\/node_modules\/(recharts|victory-vendor|d3-|@reduxjs|redux|react-redux|immer|es-toolkit|reselect)/.test(
+                  normalizedId
+                )
+              ) {
+                return 'vendor-charts';
+              }
+              if (normalizedId.includes('/node_modules/jspdf/')) {
+                return 'vendor-jspdf';
+              }
+              if (normalizedId.includes('/node_modules/html2canvas/')) {
+                return 'vendor-html2canvas';
+              }
+              if (
+                /\/node_modules\/(canvg|fflate|pako|dompurify|rgbcolor|stackblur-canvas)\//.test(
+                  normalizedId
+                )
+              ) {
+                return 'vendor-pdf-helpers';
+              }
+              if (
+                /\/node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//.test(
+                  normalizedId
+                )
+              ) {
+                return 'vendor-motion';
+              }
+              if (normalizedId.includes('/node_modules/lucide-react/')) {
+                return 'vendor-icons';
+              }
+              if (/\/node_modules\/(qrcode|jsqr)\//.test(normalizedId)) {
+                return 'vendor-qr';
+              }
+              if (normalizedId.includes('/node_modules/@capacitor/')) {
+                return 'vendor-capacitor';
+              }
+              return 'vendor-misc';
+            }
+            if (normalizedId.includes('/src/data/indianStates')) {
+              return 'data-states';
+            }
+            if (normalizedId.includes('/src/components/timber/PassiveEnvelopeDiagram')) {
+              return 'feature-timber-diagram';
+            }
+            if (
+              normalizedId.includes('/src/components/timber/TimberProjectGallery') ||
+              normalizedId.includes('/src/data/timberGalleryProjects')
+            ) {
+              return 'feature-timber-gallery';
+            }
+            if (normalizedId.includes('/src/pages/TimberCalculatorPage')) {
+              return 'feature-timber';
+            }
+            if (
+              normalizedId.includes('/src/pages/ILovePdfPage') ||
+              normalizedId.includes('/src/pages/QrCodePage') ||
+              normalizedId.includes('/src/pages/AllCalculatorPage')
+            ) {
+              return 'feature-tools';
+            }
+            if (
+              normalizedId.includes('/src/pages/VaultPage') ||
+              normalizedId.includes('/src/pages/TypingPage') ||
+              normalizedId.includes('/src/pages/NotesPage')
+            ) {
+              return 'feature-productivity';
+            }
+            if (
+              normalizedId.includes('/src/pages/MusicPlayerPage') ||
+              normalizedId.includes('/src/pages/MyMusicPage') ||
+              normalizedId.includes('/src/components/music/')
+            ) {
+              return 'feature-music';
+            }
+            if (
+              normalizedId.includes('/src/pages/profile/') ||
+              normalizedId.includes('/src/pages/ProfilePage') ||
+              normalizedId.includes('/src/pages/SettingsPage')
+            ) {
+              return 'feature-profile';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.

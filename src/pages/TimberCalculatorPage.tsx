@@ -25,10 +25,19 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { PassiveEnvelopeDiagram } from '../components/timber/PassiveEnvelopeDiagram';
-import { TimberProjectGallery } from '../components/timber/TimberProjectGallery';
 import { TimberBuildProject } from '../data/timberGalleryProjects';
 import { dbService } from '../services/db';
+
+const PassiveEnvelopeDiagram = React.lazy(() =>
+  import('../components/timber/PassiveEnvelopeDiagram').then((m) => ({
+    default: m.PassiveEnvelopeDiagram,
+  }))
+);
+const TimberProjectGallery = React.lazy(() =>
+  import('../components/timber/TimberProjectGallery').then((m) => ({
+    default: m.TimberProjectGallery,
+  }))
+);
 
 type RegionId =
   | 'pacific-nw'
@@ -426,15 +435,31 @@ export const TimberCalculatorPage: React.FC<TimberCalculatorPageProps> = ({
       </div>
 
       {activeView === 'gallery' ? (
-        <TimberProjectGallery
-          onLoadProjectIntoCalculator={handleLoadProjectIntoCalculator}
-          onOpenEnvelopeDiagram={() => {
-            setActiveView('diagram');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        />
+        <React.Suspense
+          fallback={
+            <div className="rounded-3xl bg-white dark:bg-[#151815] p-8 text-center text-sm font-semibold text-[#646A63] dark:text-[#9BA399]">
+              Loading project gallery...
+            </div>
+          }
+        >
+          <TimberProjectGallery
+            onLoadProjectIntoCalculator={handleLoadProjectIntoCalculator}
+            onOpenEnvelopeDiagram={() => {
+              setActiveView('diagram');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        </React.Suspense>
       ) : activeView === 'diagram' ? (
-        <PassiveEnvelopeDiagram />
+        <React.Suspense
+          fallback={
+            <div className="rounded-3xl bg-white dark:bg-[#151815] p-8 text-center text-sm font-semibold text-[#646A63] dark:text-[#9BA399]">
+              Loading passive envelope diagram...
+            </div>
+          }
+        >
+          <PassiveEnvelopeDiagram />
+        </React.Suspense>
       ) : (
         <>
           {/* Intro & Methodology Context */}

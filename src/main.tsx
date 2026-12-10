@@ -5,7 +5,14 @@ import './hooks/usePWAInstall';
 import App from './App.tsx';
 import './index.css';
 
-// Remove any host-injected "Powered by Netlify" floating badge/drawer outside #root
+const isNativeAppRuntime =
+  typeof window !== 'undefined' &&
+  Boolean(
+    (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() ||
+      (window as unknown as { AndroidNative?: unknown }).AndroidNative
+  );
+
+// Remove any host-injected "Powered by Netlify" floating badge/drawer outside #root on web hosts
 function stripInjectedHostOverlays() {
   const root = document.getElementById('root');
   if (!document.body) return;
@@ -19,17 +26,17 @@ function stripInjectedHostOverlays() {
     const cls = typeof el.className === 'string' ? el.className.toLowerCase() : '';
     const href = (el.getAttribute('href') || '').toLowerCase();
     const src = (el.getAttribute('src') || '').toLowerCase();
-    const text = (el.textContent || '').toLowerCase();
-    const shadowText = (el.shadowRoot?.textContent || '').toLowerCase();
-
-    return (
+    if (
       id.includes('netlify') ||
       cls.includes('netlify') ||
       href.includes('netlify.com') ||
-      src.includes('netlify') ||
-      text.includes('powered by netlify') ||
-      shadowText.includes('powered by netlify')
-    );
+      src.includes('netlify')
+    ) {
+      return true;
+    }
+
+    const text = (el.textContent || '').toLowerCase();
+    return text.includes('powered by netlify');
   };
 
   document.querySelectorAll('body > *').forEach((child) => {
@@ -39,7 +46,7 @@ function stripInjectedHostOverlays() {
   });
 }
 
-if (typeof document !== 'undefined' && document.body) {
+if (!isNativeAppRuntime && typeof document !== 'undefined' && document.body) {
   stripInjectedHostOverlays();
   let scheduled = false;
   const observer = new MutationObserver((mutations) => {
@@ -54,17 +61,27 @@ if (typeof document !== 'undefined' && document.body) {
   observer.observe(document.body, { childList: true, subtree: false });
 }
 
-// Register offline Service Worker without wiping IndexedDB or LocalStorage user data
-registerSW({
-  immediate: true,
-  onOfflineReady() {
-    // App assets cached for offline launch
-  },
-});
+if (isNativeAppRuntime) {
+  // Native Capacitor APK already bundles all web assets locally on disk.
+  // Skipping & unregistering the PWA Service Worker eliminates startup I/O lag on phones and tablets.
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+    void navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+      .catch(() => {});
+  }
+} else {
+  // Register offline Service Worker for web/PWA installations without wiping IndexedDB or LocalStorage
+  registerSW({
+    immediate: true,
+    onOfflineReady() {
+      // App assets cached for offline launch
+    },
+  });
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>
 );
-

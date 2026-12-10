@@ -20,6 +20,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { DeveloperCredit } from '../../components/common/DeveloperCredit';
+import { getInstalledAppVersion } from '../../services/appUpdate';
 
 interface AboutAppPageProps {
   onBack: () => void;
@@ -44,6 +45,8 @@ const INCLUDED_FEATURES = [
 ];
 
 export const AboutAppPage: React.FC<AboutAppPageProps> = ({ onBack }) => {
+  const { versionName } = getInstalledAppVersion();
+
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3">
@@ -73,7 +76,7 @@ export const AboutAppPage: React.FC<AboutAppPageProps> = ({ onBack }) => {
           </div>
           <div>
             <p className="text-xs font-bold text-[#111311]/75">
-              Productivity &amp; Entertainment · Version 1.0.0
+              Productivity &amp; Entertainment · Version {versionName}
             </p>
             <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight">
               ALL IN ONE APP
@@ -148,7 +151,7 @@ export const AboutAppPage: React.FC<AboutAppPageProps> = ({ onBack }) => {
           <div className="rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-1">
             <p className="font-semibold text-[#646A63] dark:text-[#9BA399]">Release Information</p>
             <p className="text-sm font-bold text-[#111311] dark:text-[#F4F6F3]">
-              Version 1.0.0 · Stable
+              Version {versionName} · Stable
             </p>
             <p className="text-[#646A63] dark:text-[#9BA399] flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-accent-600 dark:text-accent-300" />

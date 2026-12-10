@@ -15,6 +15,11 @@ import {
   saveVaultPermissions,
 } from '../../services/permissions';
 import {
+  getNativePermissionsStatus,
+  NativePermissionsStatus,
+  requestNativeAllPermissions,
+} from '../../utils/androidBridge';
+import {
   getLocalNotificationPermission,
   requestLocalNotificationPermission,
   sendLocalDeviceNotification,
@@ -63,9 +68,48 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     };
   }, []);
 
-  // Query camera permission passively on mount if Permissions API supports it
+  const syncFromNativeStatus = useCallback((nativeStatus: NativePermissionsStatus | null) => {
+    if (!nativeStatus?.isNative) return;
+    if (nativeStatus.notifications) {
+      setNotifStatus('granted');
+      setMusicNotifStatus('granted');
+      try {
+        localStorage.setItem('aio_music_notif_ready', 'true');
+      } catch {
+        // Ignore
+      }
+    }
+    if (nativeStatus.camera) {
+      setCameraStatus('granted');
+    }
+    if (nativeStatus.media) {
+      setFilesStatus('granted');
+      const prev = getVaultPermissions();
+      saveVaultPermissions({
+        ...prev,
+        photos: true,
+        videos: true,
+        allFiles: true,
+        notificationsFallback: nativeStatus.notifications,
+      });
+    }
+  }, []);
+
+  // Query native Android & browser permissions passively on mount
   useEffect(() => {
     let active = true;
+    const nativeInitial = getNativePermissionsStatus();
+    if (nativeInitial?.isNative) {
+      syncFromNativeStatus(nativeInitial);
+    }
+
+    const onNativeResult = (ev: CustomEvent<NativePermissionsStatus>) => {
+      if (active && ev?.detail) {
+        syncFromNativeStatus(ev.detail);
+      }
+    };
+    window.addEventListener('aio-native-permissions-result', onNativeResult as EventListener);
+
     const checkCamera = async () => {
       try {
         if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
@@ -83,8 +127,9 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     void checkCamera();
     return () => {
       active = false;
+      window.removeEventListener('aio-native-permissions-result', onNativeResult as EventListener);
     };
-  }, []);
+  }, [syncFromNativeStatus]);
 
   const requestNotifications = useCallback(async (): Promise<PermStatus> => {
     const current = getLocalNotificationPermission();
@@ -144,6 +189,20 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
   }, []);
 
   const requestCamera = useCallback(async (): Promise<PermStatus> => {
+    const nativeStatus = getNativePermissionsStatus();
+    if (nativeStatus?.isNative) {
+      if (nativeStatus.camera) {
+        setCameraStatus('granted');
+        return 'granted';
+      }
+      const res = await requestNativeAllPermissions();
+      syncFromNativeStatus(res);
+      if (res?.camera) {
+        setCameraStatus('granted');
+        return 'granted';
+      }
+    }
+
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       setCameraStatus('denied');
       return 'denied';
@@ -166,9 +225,14 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
         return 'denied';
       }
     }
-  }, []);
+  }, [syncFromNativeStatus]);
 
   const requestFilesAndStorage = useCallback(async (): Promise<PermStatus> => {
+    const nativeStatus = getNativePermissionsStatus();
+    if (nativeStatus?.isNative && !nativeStatus.media) {
+      const res = await requestNativeAllPermissions();
+      syncFromNativeStatus(res);
+    }
     try {
       if (typeof navigator !== 'undefined' && navigator.storage?.persist) {
         await navigator.storage.persist();
@@ -186,7 +250,7 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     });
     setFilesStatus('granted');
     return 'granted';
-  }, []);
+  }, [syncFromNativeStatus]);
 
   const handleAllowAll = async () => {
     if (isRequestingAll) return;
@@ -194,15 +258,42 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     setStatusMessage('');
 
     try {
-      const n = await requestNotifications();
-      await requestMusicNotif();
-      await requestFilesAndStorage();
-      const c = await requestCamera();
+      const nativeBefore = getNativePermissionsStatus();
+      if (nativeBefore?.isNative) {
+        const nativeResult = await requestNativeAllPermissions();
+        syncFromNativeStatus(nativeResult);
+        await requestMusicNotif();
+        await requestFilesAndStorage();
 
-      if (n === 'granted' && c === 'granted') {
-        setStatusMessage('All permissions enabled! Opening app...');
+        if (nativeResult?.notifications) {
+          void sendLocalDeviceNotification(
+            'ALL IN ONE APP',
+            'All permissions allowed! Alarms & Music Player notifications are active.',
+            'aio-permissions-ready'
+          );
+        }
+
+        const everyNativeGranted = Boolean(
+          nativeResult?.notifications && nativeResult?.camera && nativeResult?.media
+        );
+        setStatusMessage(
+          everyNativeGranted
+            ? 'All Permissions Allowed! Notifications, Music Controls, Camera & Files ready.'
+            : 'Permissions Updated! Continuing to app setup...'
+        );
       } else {
-        setStatusMessage('Permissions configured! Continuing to setup...');
+        const n = await requestNotifications();
+        await requestMusicNotif();
+        await requestFilesAndStorage();
+        const c = await requestCamera();
+
+        if (n === 'granted' && c === 'granted') {
+          setStatusMessage(
+            'All Permissions Allowed! Notifications, Music Controls, Camera & Files ready.'
+          );
+        } else {
+          setStatusMessage('Permissions Updated! Continuing to app setup...');
+        }
       }
 
       if (advanceTimerRef.current !== null) {
@@ -211,7 +302,7 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
       advanceTimerRef.current = window.setTimeout(() => {
         advanceTimerRef.current = null;
         onComplete();
-      }, 650);
+      }, 1400);
     } finally {
       setIsRequestingAll(false);
     }
@@ -388,9 +479,13 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
           </div>
 
           {statusMessage && (
-            <p className="mt-4 text-center text-xs font-bold text-accent-700 dark:text-accent-300">
-              {statusMessage}
-            </p>
+            <div
+              role="status"
+              className="mt-4 rounded-2xl bg-accent-100 dark:bg-accent-900 px-4 py-3 text-center text-xs sm:text-sm font-extrabold text-accent-700 dark:text-accent-300 flex items-center justify-center gap-2"
+            >
+              <Check className="h-4 w-4 shrink-0" />
+              <span>{statusMessage}</span>
+            </div>
           )}
 
           {/* Primary Action Buttons */}

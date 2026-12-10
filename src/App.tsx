@@ -6,6 +6,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { AppUpdateModal } from './components/common/AppUpdateModal';
 import { ScreenLightOverlay } from './components/common/ScreenLightOverlay';
 import { NotificationEntryPrompt } from './components/common/NotificationEntryPrompt';
 import { AppHeader } from './components/layout/AppHeader';
@@ -23,6 +24,7 @@ import { clearMyMusicLocalState, MyMusicProvider, useMyMusic } from './contexts/
 import { TimeToolsProvider, useTimeTools } from './contexts/TimeToolsContext';
 import { TimeAlertOverlay } from './components/time/TimeAlertOverlay';
 import { useFlashlight } from './hooks/useFlashlight';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { useTheme } from './hooks/useTheme';
 import { AllCalculatorPage } from './pages/AllCalculatorPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -50,7 +52,6 @@ import { StorageDataPage } from './pages/profile/StorageDataPage';
 import { TermsPage } from './pages/profile/TermsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { StatesPage } from './pages/StatesPage';
-import { TimberCalculatorPage } from './pages/TimberCalculatorPage';
 import { TimeToolsPage } from './pages/TimeToolsPage';
 import { clearTypingHistory, TypingPage } from './pages/TypingPage';
 import { AlarmClockPage } from './pages/time/AlarmClockPage';
@@ -58,6 +59,11 @@ import { StopwatchPage } from './pages/time/StopwatchPage';
 import { TimerPage } from './pages/time/TimerPage';
 import { WorldClockPage } from './pages/time/WorldClockPage';
 import { VaultPage } from './pages/VaultPage';
+import {
+  AppUpdateCheckResult,
+  checkForOnlineAppUpdate,
+  getInstalledAppVersion,
+} from './services/appUpdate';
 import { dbService } from './services/db';
 import { vaultDbService } from './services/vaultDb';
 import {
@@ -102,6 +108,12 @@ const SHORTCUT_ROUTES = new Set<AppRoute>([
   'settings',
 ]);
 
+const TimberCalculatorPage = React.lazy(() =>
+  import('./pages/TimberCalculatorPage').then((m) => ({
+    default: m.TimberCalculatorPage,
+  }))
+);
+
 function getInitialRoute(): AppRoute {
   if (typeof window === 'undefined') return 'home';
   const param = new URLSearchParams(window.location.search).get('route') as AppRoute | null;
@@ -119,6 +131,14 @@ const AppContent: React.FC = () => {
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
   const [entryNotifPromptOpen, setEntryNotifPromptOpen] = useState(false);
 
+  const isOnline = useOnlineStatus();
+  const [installedVersion] = useState(() => getInstalledAppVersion());
+  const [pendingUpdate, setPendingUpdate] = useState<
+    Extract<AppUpdateCheckResult, { status: 'update-available' }> | null
+  >(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const lastUpdateCheckRef = React.useRef<number>(0);
+
   const resolvedTheme = useTheme(prefs.themeMode, prefs.themeAccent, prefs.themeSoftness);
   const flashlight = useFlashlight();
   const { currentSong, stopAndReset } = useAudioPlayer();
@@ -128,6 +148,71 @@ const AppContent: React.FC = () => {
     stopMyMusic,
   } = useMyMusic();
   const { clearAllTimeToolsData } = useTimeTools();
+
+  const runOnlineUpdateCheck = useCallback(
+    async (force = false) => {
+      if (!installedVersion.isNativeOrBuiltApk) return;
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setPendingUpdate(null);
+        return;
+      }
+      const now = Date.now();
+      if (!force && now - lastUpdateCheckRef.current < 30_000) return;
+      lastUpdateCheckRef.current = now;
+      setCheckingUpdate(true);
+      try {
+        const result = await checkForOnlineAppUpdate();
+        if (result.status === 'update-available') {
+          setPendingUpdate(result);
+        } else {
+          setPendingUpdate(null);
+        }
+      } finally {
+        setCheckingUpdate(false);
+      }
+    },
+    [installedVersion.isNativeOrBuiltApk]
+  );
+
+  // Check for APK updates ONLY when internet is ON; clear immediately when offline
+  useEffect(() => {
+    if (!isOnline) {
+      setPendingUpdate(null);
+      return;
+    }
+    void runOnlineUpdateCheck(true);
+  }, [isOnline, runOnlineUpdateCheck]);
+
+  // Re-check when returning to the app while online
+  useEffect(() => {
+    if (!installedVersion.isNativeOrBuiltApk) return;
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        if (!navigator.onLine) {
+          setPendingUpdate(null);
+        } else {
+          void runOnlineUpdateCheck(false);
+        }
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, [installedVersion.isNativeOrBuiltApk, runOnlineUpdateCheck]);
+
+  const isUpdateBlocked = Boolean(
+    isOnline && pendingUpdate && installedVersion.isNativeOrBuiltApk
+  );
+
+  useEffect(() => {
+    if (!isUpdateBlocked) return;
+    document.querySelectorAll('audio').forEach((el) => {
+      try {
+        el.pause();
+      } catch {
+        // Ignore audio pause errors
+      }
+    });
+  }, [isUpdateBlocked]);
 
   const refreshNotes = useCallback(async () => {
     try {
@@ -322,6 +407,21 @@ const AppContent: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [activeRoute]);
 
+  if (isUpdateBlocked && pendingUpdate) {
+    return (
+      <AppUpdateModal
+        open={true}
+        currentVersionName={pendingUpdate.currentVersionName}
+        currentVersionCode={pendingUpdate.currentVersionCode}
+        latestVersionName={pendingUpdate.latestVersionName}
+        latestVersionCode={pendingUpdate.latestVersionCode}
+        apkUrl={pendingUpdate.apkUrl}
+        checking={checkingUpdate}
+        onRecheck={() => void runOnlineUpdateCheck(true)}
+      />
+    );
+  }
+
   if (!prefs.onboardingCompleted) {
     return <OnboardingFlow onComplete={handleCompleteOnboarding} />;
   }
@@ -445,9 +545,17 @@ const AppContent: React.FC = () => {
             {activeRoute === 'states' && <StatesPage />}
 
             {(activeRoute === 'timber-calculator' || activeRoute === 'timber-gallery') && (
-              <TimberCalculatorPage
-                initialView={activeRoute === 'timber-gallery' ? 'gallery' : 'calculator'}
-              />
+              <React.Suspense
+                fallback={
+                  <div className="rounded-3xl bg-white dark:bg-[#151815] p-8 text-center text-sm font-semibold text-[#646A63] dark:text-[#9BA399]">
+                    Loading Mass-Timber Explorer...
+                  </div>
+                }
+              >
+                <TimberCalculatorPage
+                  initialView={activeRoute === 'timber-gallery' ? 'gallery' : 'calculator'}
+                />
+              </React.Suspense>
             )}
 
             {activeRoute === 'all-calculator' && <AllCalculatorPage />}

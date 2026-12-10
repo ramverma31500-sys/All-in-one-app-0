@@ -1,3 +1,9 @@
+import {
+  getNativePermissionsStatus,
+  requestNativeAllPermissions,
+  showNativeDeviceNotification,
+} from './androidBridge';
+
 export type AlertToneId = 'chime' | 'bell' | 'pulse';
 
 class OfflineTimeAudioEngine {
@@ -103,6 +109,10 @@ export function stopDeviceVibration() {
 export type LocalNotificationPermission = 'granted' | 'denied' | 'default' | 'unsupported';
 
 export function getLocalNotificationPermission(): LocalNotificationPermission {
+  const nativeStatus = getNativePermissionsStatus();
+  if (nativeStatus?.isNative) {
+    return nativeStatus.notifications ? 'granted' : 'default';
+  }
   if (typeof window === 'undefined' || !('Notification' in window)) {
     return 'unsupported';
   }
@@ -110,6 +120,12 @@ export function getLocalNotificationPermission(): LocalNotificationPermission {
 }
 
 export async function requestLocalNotificationPermission(): Promise<LocalNotificationPermission> {
+  const nativeBefore = getNativePermissionsStatus();
+  if (nativeBefore?.isNative) {
+    if (nativeBefore.notifications) return 'granted';
+    const nativeAfter = await requestNativeAllPermissions();
+    return nativeAfter?.notifications ? 'granted' : 'denied';
+  }
   if (typeof window === 'undefined' || !('Notification' in window)) {
     return 'unsupported';
   }
@@ -122,6 +138,9 @@ export async function requestLocalNotificationPermission(): Promise<LocalNotific
 }
 
 export async function sendLocalDeviceNotification(title: string, body: string, tag: string) {
+  if (showNativeDeviceNotification(title, body, tag)) {
+    return true;
+  }
   if (typeof window === 'undefined' || !('Notification' in window)) return false;
   if (Notification.permission !== 'granted') return false;
 

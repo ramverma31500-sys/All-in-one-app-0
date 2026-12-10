@@ -1,3 +1,8 @@
+import {
+  clearNativeMusicNotification,
+  syncNativeMusicNotification,
+} from './androidBridge';
+
 export type MediaSessionOwner = 'user-music' | 'my-music';
 
 export interface MediaActionSet {
@@ -16,6 +21,12 @@ let loadingLogoPromise: Promise<string | null> | null = null;
 let activeOwner: MediaSessionOwner | null = null;
 let currentHandlers: MediaActionSet | null = null;
 let handlersRegistered = false;
+let nativeListenerRegistered = false;
+let lastActiveMeta: { title: string; artist: string; album: string } = {
+  title: 'ALL IN ONE APP',
+  artist: 'Offline Music · ALL IN ONE APP',
+  album: 'ALL IN ONE APP',
+};
 
 export function getActiveMediaOwner(): MediaSessionOwner | null {
   return activeOwner;
@@ -69,7 +80,22 @@ export function buildMediaArtwork(customCoverUrl?: string): MediaImage[] {
   return list;
 }
 
+function ensureNativeMediaActionListener() {
+  if (nativeListenerRegistered || typeof window === 'undefined') return;
+  window.addEventListener('aio-native-media-action', ((ev: CustomEvent<{ action?: string }>) => {
+    const action = ev?.detail?.action;
+    if (!action || !currentHandlers) return;
+    if (action === 'play') currentHandlers.onPlay();
+    else if (action === 'pause') currentHandlers.onPause();
+    else if (action === 'previoustrack') currentHandlers.onPrevious();
+    else if (action === 'nexttrack') currentHandlers.onNext();
+    else if (action === 'stop') currentHandlers.onStop();
+  }) as EventListener);
+  nativeListenerRegistered = true;
+}
+
 function ensureGlobalMediaHandlers() {
+  ensureNativeMediaActionListener();
   if (handlersRegistered) return;
   if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
 
@@ -139,21 +165,37 @@ export function setMediaSessionForOwner(
 ) {
   activeOwner = owner;
   currentHandlers = handlers;
-  if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+
+  const cleanArtist = (meta.artist || 'Offline Music').trim();
+  const artistWithApp = cleanArtist.toLowerCase().includes('all in one')
+    ? cleanArtist
+    : `${cleanArtist} · ALL IN ONE APP`;
+  const cleanTitle = meta.title || 'ALL IN ONE APP';
+  const cleanAlbum = meta.album ? `${meta.album} · ALL IN ONE APP` : 'ALL IN ONE APP';
+
+  lastActiveMeta = {
+    title: cleanTitle,
+    artist: artistWithApp,
+    album: cleanAlbum,
+  };
 
   ensureGlobalMediaHandlers();
+  syncNativeMusicNotification(
+    cleanTitle,
+    artistWithApp,
+    cleanAlbum,
+    playbackState === 'playing'
+  );
+
+  if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
 
   const applyMeta = () => {
     if (activeOwner !== owner) return;
-    const cleanArtist = (meta.artist || 'Offline Music').trim();
-    const artistWithApp = cleanArtist.toLowerCase().includes('all in one')
-      ? cleanArtist
-      : `${cleanArtist} · ALL IN ONE APP`;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: meta.title || 'ALL IN ONE APP',
+        title: cleanTitle,
         artist: artistWithApp,
-        album: meta.album ? `${meta.album} · ALL IN ONE APP` : 'ALL IN ONE APP',
+        album: cleanAlbum,
         artwork: buildMediaArtwork(meta.coverUrl),
       });
       navigator.mediaSession.playbackState = playbackState;
@@ -178,6 +220,16 @@ export function updateMediaSessionPlaybackState(
   playbackState: MediaSessionPlaybackState
 ) {
   if (activeOwner !== owner) return;
+  if (playbackState === 'none') {
+    clearNativeMusicNotification();
+  } else {
+    syncNativeMusicNotification(
+      lastActiveMeta.title,
+      lastActiveMeta.artist,
+      lastActiveMeta.album,
+      playbackState === 'playing'
+    );
+  }
   if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
   try {
     navigator.mediaSession.playbackState = playbackState;
@@ -216,6 +268,7 @@ export function updateMediaSessionPosition(
 export function releaseMediaSessionOwner(owner: MediaSessionOwner) {
   if (activeOwner !== owner) return;
   activeOwner = null;
+  clearNativeMusicNotification();
   if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
     try {
       navigator.mediaSession.metadata = null;

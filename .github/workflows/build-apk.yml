@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-android-apk:
     name: Build ALL IN ONE APP APK
@@ -41,6 +44,14 @@ jobs:
           fi
           echo "Configured Android SDK at $SDK_DIR"
 
+      - name: Set dynamic app version
+        run: |
+          APP_VERSION_CODE=$((10 + GITHUB_RUN_NUMBER))
+          APP_VERSION_NAME="1.0.${GITHUB_RUN_NUMBER}"
+          echo "APP_VERSION_CODE=$APP_VERSION_CODE" >> "$GITHUB_ENV"
+          echo "APP_VERSION_NAME=$APP_VERSION_NAME" >> "$GITHUB_ENV"
+          echo "Building ALL IN ONE APP v${APP_VERSION_NAME} (code ${APP_VERSION_CODE})"
+
       - name: Install npm dependencies
         run: |
           if [ -f package-lock.json ]; then
@@ -53,27 +64,63 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Build web app and sync Capacitor Android
+        env:
+          VITE_APP_VERSION_CODE: ${{ env.APP_VERSION_CODE }}
+          VITE_APP_VERSION_NAME: ${{ env.APP_VERSION_NAME }}
+          VITE_ENABLE_APK_UPDATE_GATE: 'true'
+          VITE_GITHUB_REPO: ${{ github.repository }}
         run: |
           npm run build
           npx cap sync android
 
-      - name: Build standalone Android APK
+      - name: Build signed Android Release APK
         working-directory: android
         run: |
           sed -i 's/\r$//' gradlew
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleRelease -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME" --no-daemon --stacktrace
 
-      - name: Prepare APK output
+      - name: Verify APK signature and prepare release assets
         run: |
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "Release APK not found at $APK_PATH"
+            exit 1
+          fi
+          APKSIGNER="$(command -v apksigner || find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1 || true)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
+          fi
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/ALL-IN-ONE-APP.apk
-          ls -lh release-apk/ALL-IN-ONE-APP.apk
+          cp "$APK_PATH" release-apk/ALL-IN-ONE-APP.apk
+          node -e '
+            const fs = require("fs");
+            const data = {
+              versionCode: Number(process.env.APP_VERSION_CODE || 10),
+              versionName: process.env.APP_VERSION_NAME || "1.0.0",
+              apkUrl: `https://github.com/${process.env.GITHUB_REPOSITORY}/releases/download/latest/ALL-IN-ONE-APP.apk`,
+              updatedAt: new Date().toISOString(),
+            };
+            fs.writeFileSync("release-apk/version.json", JSON.stringify(data, null, 2));
+          '
+          ls -lh release-apk/
 
-      - name: Upload ALL IN ONE APP APK
+      - name: Upload ALL IN ONE APP APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: ALL-IN-ONE-APP-APK
           path: release-apk/ALL-IN-ONE-APP.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish rolling latest APK release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NOTES="versionCode:${APP_VERSION_CODE} | versionName:${APP_VERSION_NAME}"
+          if gh release view latest -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release edit latest -R "${{ github.repository }}" --title "ALL IN ONE APP v${APP_VERSION_NAME}" --notes "$NOTES"
+            gh release upload latest -R "${{ github.repository }}" release-apk/ALL-IN-ONE-APP.apk release-apk/version.json --clobber
+          else
+            gh release create latest -R "${{ github.repository }}" release-apk/ALL-IN-ONE-APP.apk release-apk/version.json --title "ALL IN ONE APP v${APP_VERSION_NAME}" --notes "$NOTES"
+          fi
