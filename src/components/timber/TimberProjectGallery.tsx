@@ -19,6 +19,7 @@ import { DeveloperCredit } from '../common/DeveloperCredit';
 
 interface TimberProjectGalleryProps {
   onLoadProjectIntoCalculator?: (project: TimberBuildProject) => void;
+  onOpenEnvelopeDiagram?: () => void;
 }
 
 interface LightboxSelection {
@@ -129,6 +130,7 @@ const RenderImageFrame: React.FC<{
 
 export const TimberProjectGallery: React.FC<TimberProjectGalleryProps> = ({
   onLoadProjectIntoCalculator,
+  onOpenEnvelopeDiagram,
 }) => {
   const [cityFilter, setCityFilter] = useState<TimberCityFilter>('all');
   const [lightbox, setLightbox] = useState<LightboxSelection | null>(null);
@@ -338,7 +340,7 @@ export const TimberProjectGallery: React.FC<TimberProjectGalleryProps> = ({
 
       {/* Side-by-Side Passive Envelope Comparison Matrix */}
       <section className="rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-base sm:text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]">
               Portland vs. Zurich Passive Envelope Matrix
@@ -347,9 +349,22 @@ export const TimberProjectGallery: React.FC<TimberProjectGalleryProps> = ({
               Direct assembly comparison across North American PHIUS+ and Swiss Minergie-P builds
             </p>
           </div>
-          <span className="text-xs font-mono-tabular text-[#646A63] dark:text-[#9BA399]">
-            EN ISO 6946 / SIA 380
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono-tabular text-[#646A63] dark:text-[#9BA399]">
+              EN ISO 6946 / SIA 380
+            </span>
+            {onOpenEnvelopeDiagram && (
+              <button
+                type="button"
+                onClick={onOpenEnvelopeDiagram}
+                className="min-h-[38px] px-3.5 rounded-xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs font-extrabold inline-flex items-center gap-1.5 transition active:scale-[0.98] cursor-pointer"
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>Interactive Layer Diagram</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="overflow-x-auto">

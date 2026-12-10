@@ -25,6 +25,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { PassiveEnvelopeDiagram } from '../components/timber/PassiveEnvelopeDiagram';
 import { TimberProjectGallery } from '../components/timber/TimberProjectGallery';
 import { TimberBuildProject } from '../data/timberGalleryProjects';
 import { dbService } from '../services/db';
@@ -175,13 +176,13 @@ function inferRegionFromLocation(location: string): RegionId | null {
 }
 
 export interface TimberCalculatorPageProps {
-  initialView?: 'calculator' | 'gallery';
+  initialView?: 'calculator' | 'gallery' | 'diagram';
 }
 
 export const TimberCalculatorPage: React.FC<TimberCalculatorPageProps> = ({
   initialView = 'calculator',
 }) => {
-  const [activeView, setActiveView] = useState<'calculator' | 'gallery'>(initialView);
+  const [activeView, setActiveView] = useState<'calculator' | 'gallery' | 'diagram'>(initialView);
   const [sqFtInput, setSqFtInput] = useState('25000');
   const [locationInput, setLocationInput] = useState('Portland, Oregon');
   const [regionId, setRegionId] = useState<RegionId>('pacific-nw');
@@ -359,19 +360,19 @@ export const TimberCalculatorPage: React.FC<TimberCalculatorPageProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Top View Switcher: Carbon Calculator | Project Gallery */}
+      {/* Top View Switcher: Carbon Calculator | Project Gallery | Envelope Diagram */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
           aria-label="Mass-Timber tool view"
-          className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white dark:bg-[#151815] border border-black/[0.05] dark:border-white/[0.08] shadow-xs"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-white dark:bg-[#151815] border border-black/[0.05] dark:border-white/[0.08] shadow-xs"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeView === 'calculator'}
             onClick={() => setActiveView('calculator')}
-            className={`min-h-[40px] px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition cursor-pointer ${
+            className={`min-h-[40px] px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition cursor-pointer ${
               activeView === 'calculator'
                 ? 'bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311] shadow-xs'
                 : 'text-[#646A63] dark:text-[#9BA399] hover:text-[#111311] dark:hover:text-[#F4F6F3]'
@@ -386,7 +387,7 @@ export const TimberCalculatorPage: React.FC<TimberCalculatorPageProps> = ({
             role="tab"
             aria-selected={activeView === 'gallery'}
             onClick={() => setActiveView('gallery')}
-            className={`min-h-[40px] px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition cursor-pointer ${
+            className={`min-h-[40px] px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition cursor-pointer ${
               activeView === 'gallery'
                 ? 'bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311] shadow-xs'
                 : 'text-[#646A63] dark:text-[#9BA399] hover:text-[#111311] dark:hover:text-[#F4F6F3]'
@@ -394,6 +395,21 @@ export const TimberCalculatorPage: React.FC<TimberCalculatorPageProps> = ({
           >
             <Images className="h-4 w-4" />
             <span>Project Gallery</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === 'diagram'}
+            onClick={() => setActiveView('diagram')}
+            className={`min-h-[40px] px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition cursor-pointer ${
+              activeView === 'diagram'
+                ? 'bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311] shadow-xs'
+                : 'text-[#646A63] dark:text-[#9BA399] hover:text-[#111311] dark:hover:text-[#F4F6F3]'
+            }`}
+          >
+            <Layers className="h-4 w-4" />
+            <span>Envelope Diagram</span>
           </button>
         </div>
 
@@ -410,7 +426,15 @@ export const TimberCalculatorPage: React.FC<TimberCalculatorPageProps> = ({
       </div>
 
       {activeView === 'gallery' ? (
-        <TimberProjectGallery onLoadProjectIntoCalculator={handleLoadProjectIntoCalculator} />
+        <TimberProjectGallery
+          onLoadProjectIntoCalculator={handleLoadProjectIntoCalculator}
+          onOpenEnvelopeDiagram={() => {
+            setActiveView('diagram');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      ) : activeView === 'diagram' ? (
+        <PassiveEnvelopeDiagram />
       ) : (
         <>
           {/* Intro & Methodology Context */}
