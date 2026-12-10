@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "note": "Place your offline MP3/audio files in public/music/tracks/ (and covers in public/music/covers/), then list them in 'tracks' below — OR simply drop MP3 files directly into src/assets/music/<Category>/ for automatic build-time bundling with ID3 tag extraction.",
+  "categories": [
+    "All",
+    "Hindi",
+    "Mashup",
+    "Bhojpuri",
+    "Favorites",
+    "Recently Played"
+  ],
+  "tracks": [
+    {
+      "id": "track_bhojpuri_x_hindi_mega_mashup_mithun_beatz_2026",
+      "title": "Bhojpuri X Hindi Mashup 2026",
+      "artist": "by ALL IN ONE app",
+      "album": "Bhojpuri X Hindi Nonstop 2026",
+      "category": "Mashup",
+      "audioFile": "/assets/aistudio/vidssave.com_Bhojpuri_X_Hindi_Mega_Mashup___Mithun_Beatz___Bhojpuri_Mega_Mashup___Bhojpuri_X_Hindi_Nonstop_2026_128KBPS_3016286c.mp4",
+      "duration": 495.63
+    },
+    {
+      "id": "track_nonstop_new_year_party_mashup_2025_dj_shiv_chauhan",
+      "title": "New Year Party Mashup 2025",
+      "artist": "by ALL IN ONE app",
+      "album": "Bollywood x Punjabi Party Mix",
+      "category": "Mashup",
+      "audioFile": "/assets/aistudio/vidssave.com_Nonstop_New_Year_Party_Mashup_2025_-_Dj_Shiv_Chauhan___Bollywood_x_Punjabi_Party_Mix___Jukebox_128kbps_ae249d9b.mp4",
+      "duration": 1374.09
+    },
+    {
+      "id": "track_pawan_singh_shamiyana_2026",
+      "title": "Shamiyana New Bhojpuri Song 2026",
+      "artist": "by ALL IN ONE app",
+      "album": "Pawan Singh Arkestra Song",
+      "category": "Bhojpuri",
+      "audioFile": "/assets/aistudio/Pawan_Singh___Shamiyana_New_Bhojpuri_Song_2026___Pawan_Singh_Arkestra_Song___Samiyana_Gana_256k__d8ac8594.mp3",
+      "duration": 182.4
+    },
+    {
+      "id": "track_nonstop_bhojpuri_old_is_gold_mix",
+      "title": "Nonstop Bhojpuri Mix (Old is Gold)",
+      "artist": "by ALL IN ONE app",
+      "album": "Pawan Singh & Khesari Old is Gold",
+      "category": "Bhojpuri",
+      "audioFile": "/assets/aistudio/vidssave.com__Nonstop_Bhojpuri_Mix_songs__music_____Trending_Old_is_Gold_Bhojpuri_songs__Pawan_Singh___khesari.._128kbps_ce9bfb6c.mp4",
+      "duration": 1531.36
+    },
+    {
+      "id": "track_bhojpuri_mega_mashup_2026_old_is_gold_remix",
+      "title": "Bhojpuri Mega Mashup 2026",
+      "artist": "by ALL IN ONE app",
+      "album": "Old is Gold Arkestra Remix",
+      "category": "Mashup",
+      "audioFile": "/assets/aistudio/vidssave.com_Bhojpuri_Mega_Mashup_2026___Old_is_Gold_Remix___Item_Song_Mega_Mashup___Arkestra_Nonstop_Song_Remix_48KBPS_04cb7bf3.mp4",
+      "duration": 562.85
+    },
+    {
+      "id": "track_lehariya_luta_new_year_2026_mashup",
+      "title": "Lehariya Luta Mashup 2026",
+      "artist": "by ALL IN ONE app",
+      "album": "Bhojpuri X Hindi New Year 2026",
+      "category": "Mashup",
+      "audioFile": "/assets/aistudio/vidssave.com_Bhojpuri_X_Hindi_Mega_Mashup___New_Year_2026_Mashup___Lehariya_Luta_A_Raja__Bhojpuri_Mega_Mashup_Mix_128KBPS_5727fc0a.mp4",
+      "duration": 527.81
+    },
+    {
+      "id": "track_jeene_laga_hoon_ramaiya_vastavaiya",
+      "title": "Jeene Laga Hoon",
+      "artist": "by ALL IN ONE app",
+      "album": "Ramaiya Vastavaiya",
+      "category": "Hindi",
+      "audioFile": "/assets/aistudio/Jeene_Laga_Hoon_Lyrical_-_Ramaiya_VastavaiyaGirish_Kumar__Shruti_Haasan_Atif_Aslam__Shreya_Ghoshal_-_Tips_Official_9e0ad48c.mp3",
+      "duration": 201.1
+    },
+    {
+      "id": "track_laal_pari_housefull_5",
+      "title": "Laal Pari",
+      "artist": "by ALL IN ONE app",
+      "album": "Housefull 5",
+      "category": "Hindi",
+      "audioFile": "/assets/aistudio/LAAL_PARI__Song__Yo_Yo_Honey_Singh__Sajid_Nadiadwala__Tarun_Mansukhani__Housefull_5_-_T-Series_069e9fb3.mp3",
+      "duration": 184.49
+    }
+  ]
+}

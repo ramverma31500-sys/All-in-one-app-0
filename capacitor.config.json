@@ -1,0 +1,12 @@
+{
+  "appId": "com.allinone.app",
+  "appName": "ALL IN ONE APP",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

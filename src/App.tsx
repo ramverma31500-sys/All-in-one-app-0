@@ -1,0 +1,642 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { ScreenLightOverlay } from './components/common/ScreenLightOverlay';
+import { NotificationEntryPrompt } from './components/common/NotificationEntryPrompt';
+import { AppHeader } from './components/layout/AppHeader';
+import { BottomNav } from './components/layout/BottomNav';
+import { QuickActionsSheet, QuickActionType } from './components/layout/QuickActionsSheet';
+import { MiniPlayer } from './components/music/MiniPlayer';
+import { MyMusicMiniPlayer } from './components/music/MyMusicMiniPlayer';
+import { MyMusicNowPlayingModal } from './components/music/MyMusicNowPlayingModal';
+import { NowPlayingModal } from './components/music/NowPlayingModal';
+import { NameSetupScreen } from './components/onboarding/NameSetupScreen';
+import { OnboardingFlow } from './components/onboarding/OnboardingFlow';
+import { PermissionsSetupScreen } from './components/onboarding/PermissionsSetupScreen';
+import { AudioPlayerProvider, useAudioPlayer } from './contexts/AudioPlayerContext';
+import { clearMyMusicLocalState, MyMusicProvider, useMyMusic } from './contexts/MyMusicContext';
+import { TimeToolsProvider, useTimeTools } from './contexts/TimeToolsContext';
+import { TimeAlertOverlay } from './components/time/TimeAlertOverlay';
+import { useFlashlight } from './hooks/useFlashlight';
+import { useTheme } from './hooks/useTheme';
+import { AllCalculatorPage } from './pages/AllCalculatorPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { FancyTextPage } from './pages/FancyTextPage';
+import { FlashlightPage } from './pages/FlashlightPage';
+import { HomePage } from './pages/HomePage';
+import { ILovePdfPage } from './pages/ILovePdfPage';
+import { LiveClockPage } from './pages/LiveClockPage';
+import { MusicPlayerPage } from './pages/MusicPlayerPage';
+import { MyMusicPage } from './pages/MyMusicPage';
+import { NotesPage } from './pages/NotesPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { QrCodePage } from './pages/QrCodePage';
+import { AboutAppPage } from './pages/profile/AboutAppPage';
+import { AppVersionPage } from './pages/profile/AppVersionPage';
+import { DownloadAppPage } from './pages/profile/DownloadAppPage';
+import { EditProfilePage } from './pages/profile/EditProfilePage';
+import { FaqPage } from './pages/profile/FaqPage';
+import { HowToUsePage } from './pages/profile/HowToUsePage';
+import { PrivacyPolicyPage } from './pages/profile/PrivacyPolicyPage';
+import { RateAppPage } from './pages/profile/RateAppPage';
+import { ResetAppPage } from './pages/profile/ResetAppPage';
+import { ShareAppPage } from './pages/profile/ShareAppPage';
+import { StorageDataPage } from './pages/profile/StorageDataPage';
+import { TermsPage } from './pages/profile/TermsPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { StatesPage } from './pages/StatesPage';
+import { TimberCalculatorPage } from './pages/TimberCalculatorPage';
+import { TimeToolsPage } from './pages/TimeToolsPage';
+import { clearTypingHistory, TypingPage } from './pages/TypingPage';
+import { AlarmClockPage } from './pages/time/AlarmClockPage';
+import { StopwatchPage } from './pages/time/StopwatchPage';
+import { TimerPage } from './pages/time/TimerPage';
+import { WorldClockPage } from './pages/time/WorldClockPage';
+import { VaultPage } from './pages/VaultPage';
+import { dbService } from './services/db';
+import { vaultDbService } from './services/vaultDb';
+import {
+  clearVaultPermissions,
+  hasSeenEntryNotifPrompt,
+  markEntryNotifPromptSeen,
+} from './services/permissions';
+import { preferencesService } from './services/preferences';
+import {
+  AppRoute,
+  ClockFormat,
+  NoteRecord,
+  ThemeAccentId,
+  ThemeMode,
+  ThemeSoftness,
+  UserPreferences,
+} from './types/app';
+import {
+  getLocalNotificationPermission,
+  requestLocalNotificationPermission,
+} from './utils/timeAudio';
+
+const SHORTCUT_ROUTES = new Set<AppRoute>([
+  'home',
+  'dashboard',
+  'notes',
+  'music',
+  'my-music',
+  'flashlight',
+  'clock',
+  'time-tools',
+  'states',
+  'timber-calculator',
+  'timber-gallery',
+  'all-calculator',
+  'qr-code',
+  'typing',
+  'fancy-text',
+  'ilovepdf',
+  'vault',
+  'profile',
+  'settings',
+]);
+
+function getInitialRoute(): AppRoute {
+  if (typeof window === 'undefined') return 'home';
+  const param = new URLSearchParams(window.location.search).get('route') as AppRoute | null;
+  if (param && SHORTCUT_ROUTES.has(param)) {
+    return param;
+  }
+  return 'home';
+}
+
+const AppContent: React.FC = () => {
+  const [prefs, setPrefs] = useState<UserPreferences>(() => preferencesService.getPreferences());
+  const [activeRoute, setActiveRoute] = useState<AppRoute>(getInitialRoute);
+  const [notes, setNotes] = useState<NoteRecord[]>([]);
+  const [quickSheetOpen, setQuickSheetOpen] = useState(false);
+  const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
+  const [entryNotifPromptOpen, setEntryNotifPromptOpen] = useState(false);
+
+  const resolvedTheme = useTheme(prefs.themeMode, prefs.themeAccent, prefs.themeSoftness);
+  const flashlight = useFlashlight();
+  const { currentSong, stopAndReset } = useAudioPlayer();
+  const {
+    currentTrack: myMusicTrack,
+    isActiveMiniPlayer: isMyMusicMiniActive,
+    stopMyMusic,
+  } = useMyMusic();
+  const { clearAllTimeToolsData } = useTimeTools();
+
+  const refreshNotes = useCallback(async () => {
+    try {
+      const list = await dbService.getAllNotes();
+      setNotes(list);
+    } catch {
+      // Ignore transient read errors
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshNotes();
+  }, [refreshNotes]);
+
+  // Ask for phone notification permission only if user hasn't gone through permissions setup yet
+  useEffect(() => {
+    if (!prefs.onboardingCompleted || !prefs.permissionsCompleted || !prefs.userName) return;
+    if (hasSeenEntryNotifPrompt()) return;
+    if (getLocalNotificationPermission() !== 'default') return;
+
+    let cancelled = false;
+    void requestLocalNotificationPermission().then((res) => {
+      if (cancelled) return;
+      if (res === 'default' && !hasSeenEntryNotifPrompt()) {
+        setEntryNotifPromptOpen(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [prefs.onboardingCompleted, prefs.permissionsCompleted, prefs.userName]);
+
+  const handleCompleteOnboarding = () => {
+    preferencesService.setOnboardingCompleted(true);
+    setPrefs((p) => ({ ...p, onboardingCompleted: true }));
+  };
+
+  const handleCompletePermissions = () => {
+    preferencesService.setPermissionsCompleted(true);
+    markEntryNotifPromptSeen();
+    setPrefs((p) => ({ ...p, permissionsCompleted: true }));
+  };
+
+  const handleNameSaved = async (name: string) => {
+    preferencesService.setUserName(name);
+    setPrefs((p) => ({ ...p, userName: name }));
+    setActiveRoute('home');
+    await dbService.logActivity({
+      type: 'profile',
+      title: `Profile set up for ${name}`,
+      detail: 'Saved locally on device',
+    });
+  };
+
+  const handleUpdateName = async (name: string) => {
+    preferencesService.setUserName(name);
+    setPrefs((p) => ({ ...p, userName: name }));
+    await dbService.logActivity({
+      type: 'profile',
+      title: 'Updated profile name',
+      detail: name,
+    });
+  };
+
+  const handleUpdateAvatar = (dataUrl: string) => {
+    preferencesService.setAvatarDataUrl(dataUrl);
+    setPrefs((p) => ({ ...p, avatarDataUrl: dataUrl }));
+  };
+
+  const handleChangeThemeMode = (themeMode: ThemeMode) => {
+    preferencesService.setThemeMode(themeMode);
+    setPrefs((p) => ({ ...p, themeMode }));
+  };
+
+  const handleChangeThemeAccent = (themeAccent: ThemeAccentId) => {
+    preferencesService.setThemeAccent(themeAccent);
+    setPrefs((p) => ({ ...p, themeAccent }));
+  };
+
+  const handleChangeThemeSoftness = (themeSoftness: ThemeSoftness) => {
+    preferencesService.setThemeSoftness(themeSoftness);
+    setPrefs((p) => ({ ...p, themeSoftness }));
+  };
+
+  const handleChangeClockFormat = (clockFormat: ClockFormat) => {
+    preferencesService.setClockFormat(clockFormat);
+    setPrefs((p) => ({ ...p, clockFormat }));
+  };
+
+  const handleSaveNote = async (note: NoteRecord) => {
+    const exists = notes.some((n) => n.id === note.id);
+    await dbService.saveNote(note);
+    await refreshNotes();
+    if (!exists) {
+      await dbService.logActivity({
+        type: 'note',
+        title: `Created note "${note.title || 'Untitled Note'}"`,
+        detail: 'Saved in IndexedDB',
+      });
+    }
+  };
+
+  const handleDeleteNote = async (noteId: string) => {
+    await dbService.deleteNote(noteId);
+    await refreshNotes();
+    await dbService.logActivity({
+      type: 'note',
+      title: 'Deleted a note',
+      detail: 'Removed from device storage',
+    });
+  };
+
+  const handleToggleFlashlight = async () => {
+    const nextMode = await flashlight.toggle();
+    await dbService.logActivity({
+      type: 'flashlight',
+      title: nextMode === 'off' ? 'Flashlight turned OFF' : `Flashlight ON (${nextMode === 'hardware' ? 'Torch' : 'Screen Light'})`,
+      detail: nextMode === 'hardware' ? 'Hardware camera LED' : nextMode === 'screen' ? 'White-screen fallback' : 'Standby',
+    });
+    return nextMode;
+  };
+
+  const handleQuickAction = (_action: QuickActionType, targetRoute: AppRoute) => {
+    setQuickSheetOpen(false);
+    setActiveRoute(targetRoute);
+  };
+
+  const handleClearAllAppData = async () => {
+    flashlight.turnOff();
+    stopAndReset();
+    stopMyMusic();
+    clearMyMusicLocalState();
+    clearAllTimeToolsData();
+    clearVaultPermissions();
+    clearTypingHistory();
+    try {
+      [
+        'aio_music_notif_ready',
+        'all_in_one_saved_pdfs_v1',
+        'aio_unit_conv_history_v1',
+        'aio_qr_scan_history_v1',
+        'aio_currency_pair_v1',
+        'aio_audio_volume',
+        'aio_my_music_manifest_v1',
+      ].forEach((key) => localStorage.removeItem(key));
+    } catch {
+      // Ignore
+    }
+    await Promise.all([dbService.clearAllData(), vaultDbService.clearEntireVault()]);
+    preferencesService.clearAllPreferences();
+    setNotes([]);
+    setPrefs(preferencesService.getPreferences());
+    setActiveRoute('home');
+  };
+
+  const handleResetOnboarding = () => {
+    preferencesService.setOnboardingCompleted(false);
+    preferencesService.setPermissionsCompleted(false);
+    setPrefs((p) => ({ ...p, onboardingCompleted: false, permissionsCompleted: false }));
+  };
+
+  const handleResetSettings = () => {
+    preferencesService.resetSettingsOnly();
+    setPrefs((p) => ({
+      ...p,
+      themeMode: 'light',
+      themeAccent: 'lime',
+      themeSoftness: 'normal',
+      clockFormat: '12h',
+    }));
+  };
+
+  const handleToggleGuideCompleted = (completed: boolean) => {
+    preferencesService.setGuideCompleted(completed);
+    setPrefs((p) => ({ ...p, guideCompleted: completed }));
+  };
+
+  const handleDeleteNotesBatch = async (noteIds: string[]) => {
+    for (const id of noteIds) {
+      await dbService.deleteNote(id);
+    }
+    await refreshNotes();
+    await dbService.logActivity({
+      type: 'note',
+      title: `Deleted ${noteIds.length} ${noteIds.length === 1 ? 'note' : 'notes'}`,
+      detail: 'Removed via Storage & Data',
+    });
+  };
+
+  // Scroll to top smoothly when switching top-level views
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [activeRoute]);
+
+  if (!prefs.onboardingCompleted) {
+    return <OnboardingFlow onComplete={handleCompleteOnboarding} />;
+  }
+
+  if (!prefs.permissionsCompleted) {
+    return <PermissionsSetupScreen onComplete={handleCompletePermissions} />;
+  }
+
+  if (!prefs.userName) {
+    return <NameSetupScreen onNameSaved={handleNameSaved} />;
+  }
+
+  const hasAnyMiniPlayer =
+    (Boolean(currentSong) && !isMyMusicMiniActive) ||
+    (Boolean(myMusicTrack) && isMyMusicMiniActive);
+  const bottomPadding = hasAnyMiniPlayer ? 'pb-40' : 'pb-28';
+
+  return (
+    <div className="min-h-screen w-full bg-[#F4F5F2] dark:bg-[#0C0E0C] text-[#111311] dark:text-[#F4F6F3] transition-colors duration-200">
+      <AppHeader
+        activeRoute={activeRoute}
+        userName={prefs.userName}
+        avatarDataUrl={prefs.avatarDataUrl}
+        flashlightMode={flashlight.mode}
+        onToggleFlashlight={handleToggleFlashlight}
+        onNavigate={setActiveRoute}
+      />
+
+      <main className={`mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 ${bottomPadding}`}>
+        <AnimatePresence
+          mode="wait"
+          onExitComplete={() => {
+            window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+          }}
+        >
+          <motion.div
+            key={activeRoute}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <ErrorBoundary key={`route-eb-${activeRoute}`}>
+            {activeRoute === 'home' && (
+              <HomePage
+                userName={prefs.userName}
+                clockFormat={prefs.clockFormat}
+                notes={notes}
+                onNavigate={setActiveRoute}
+                onSelectNote={(noteId) => {
+                  setSelectedNoteId(noteId);
+                  setActiveRoute('notes');
+                }}
+              />
+            )}
+
+            {activeRoute === 'dashboard' && (
+              <DashboardPage notes={notes} onNavigate={setActiveRoute} />
+            )}
+
+            {activeRoute === 'notes' && (
+              <NotesPage
+                notes={notes}
+                initialSelectedNoteId={selectedNoteId}
+                onClearInitialSelection={() => setSelectedNoteId(null)}
+                onSaveNote={handleSaveNote}
+                onDeleteNote={handleDeleteNote}
+              />
+            )}
+
+            {activeRoute === 'music' && <MusicPlayerPage />}
+
+            {activeRoute === 'my-music' && <MyMusicPage />}
+
+            {activeRoute === 'flashlight' && (
+              <FlashlightPage
+                mode={flashlight.mode}
+                statusMessage={flashlight.statusMessage}
+                onToggle={handleToggleFlashlight}
+              />
+            )}
+
+            {activeRoute === 'clock' && (
+              <LiveClockPage
+                clockFormat={prefs.clockFormat}
+                resolvedTheme={resolvedTheme}
+                onChangeClockFormat={handleChangeClockFormat}
+                onChangeThemeMode={handleChangeThemeMode}
+              />
+            )}
+
+            {activeRoute === 'time-tools' && (
+              <TimeToolsPage
+                clockFormat={prefs.clockFormat}
+                onNavigate={setActiveRoute}
+              />
+            )}
+
+            {activeRoute === 'time-stopwatch' && (
+              <StopwatchPage onBack={() => setActiveRoute('time-tools')} />
+            )}
+
+            {activeRoute === 'time-timer' && (
+              <TimerPage onBack={() => setActiveRoute('time-tools')} />
+            )}
+
+            {activeRoute === 'time-alarm' && (
+              <AlarmClockPage
+                clockFormat={prefs.clockFormat}
+                onBack={() => setActiveRoute('time-tools')}
+              />
+            )}
+
+            {activeRoute === 'time-world-clock' && (
+              <WorldClockPage
+                clockFormat={prefs.clockFormat}
+                onBack={() => setActiveRoute('time-tools')}
+              />
+            )}
+
+            {activeRoute === 'states' && <StatesPage />}
+
+            {(activeRoute === 'timber-calculator' || activeRoute === 'timber-gallery') && (
+              <TimberCalculatorPage
+                initialView={activeRoute === 'timber-gallery' ? 'gallery' : 'calculator'}
+              />
+            )}
+
+            {activeRoute === 'all-calculator' && <AllCalculatorPage />}
+
+            {activeRoute === 'qr-code' && <QrCodePage />}
+
+            {activeRoute === 'typing' && <TypingPage />}
+
+            {activeRoute === 'fancy-text' && <FancyTextPage />}
+
+            {activeRoute === 'ilovepdf' && <ILovePdfPage />}
+
+            {activeRoute === 'vault' && (
+              <VaultPage
+                userName={prefs.userName}
+                onExitVault={() => setActiveRoute('home')}
+              />
+            )}
+
+            {activeRoute === 'profile' && (
+              <ProfilePage
+                userName={prefs.userName}
+                avatarDataUrl={prefs.avatarDataUrl}
+                themeMode={prefs.themeMode}
+                themeAccent={prefs.themeAccent}
+                themeSoftness={prefs.themeSoftness}
+                guideCompleted={prefs.guideCompleted}
+                notes={notes}
+                onChangeThemeMode={handleChangeThemeMode}
+                onChangeThemeAccent={handleChangeThemeAccent}
+                onChangeThemeSoftness={handleChangeThemeSoftness}
+                onNavigate={setActiveRoute}
+              />
+            )}
+
+            {activeRoute === 'edit-profile' && (
+              <EditProfilePage
+                userName={prefs.userName}
+                avatarDataUrl={prefs.avatarDataUrl}
+                themeMode={prefs.themeMode}
+                themeAccent={prefs.themeAccent}
+                themeSoftness={prefs.themeSoftness}
+                onUpdateName={handleUpdateName}
+                onUpdateAvatar={handleUpdateAvatar}
+                onChangeThemeMode={handleChangeThemeMode}
+                onChangeThemeAccent={handleChangeThemeAccent}
+                onChangeThemeSoftness={handleChangeThemeSoftness}
+                onBack={() => setActiveRoute('profile')}
+              />
+            )}
+
+            {activeRoute === 'about' && (
+              <AboutAppPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'version' && (
+              <AppVersionPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'faq' && (
+              <FaqPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'guide' && (
+              <HowToUsePage
+                guideCompleted={prefs.guideCompleted}
+                onToggleGuideCompleted={handleToggleGuideCompleted}
+                onBack={() => setActiveRoute('profile')}
+              />
+            )}
+
+            {activeRoute === 'privacy' && (
+              <PrivacyPolicyPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'terms' && (
+              <TermsPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'storage' && (
+              <StorageDataPage
+                notes={notes}
+                onDeleteNotesBatch={handleDeleteNotesBatch}
+                onClearAllAppData={handleClearAllAppData}
+                onBack={() => setActiveRoute('profile')}
+              />
+            )}
+
+            {activeRoute === 'download-app' && (
+              <DownloadAppPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'share' && (
+              <ShareAppPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'rate' && (
+              <RateAppPage onBack={() => setActiveRoute('profile')} />
+            )}
+
+            {activeRoute === 'reset-app' && (
+              <ResetAppPage
+                onResetSettings={handleResetSettings}
+                onResetOnboarding={handleResetOnboarding}
+                onClearAllAppData={handleClearAllAppData}
+                onBack={() => setActiveRoute('profile')}
+              />
+            )}
+
+            {activeRoute === 'settings' && (
+              <SettingsPage
+                themeMode={prefs.themeMode}
+                themeAccent={prefs.themeAccent}
+                themeSoftness={prefs.themeSoftness}
+                clockFormat={prefs.clockFormat}
+                onChangeThemeMode={handleChangeThemeMode}
+                onChangeThemeAccent={handleChangeThemeAccent}
+                onChangeThemeSoftness={handleChangeThemeSoftness}
+                onChangeClockFormat={handleChangeClockFormat}
+                onResetSettings={handleResetSettings}
+                onOpenResetApp={() => setActiveRoute('reset-app')}
+                onBack={() => setActiveRoute('home')}
+              />
+            )}
+            </ErrorBoundary>
+          </motion.div>
+        </AnimatePresence>
+      </main>
+
+      {/* Persistent Mini Music Players */}
+      <MiniPlayer />
+      <MyMusicMiniPlayer />
+
+      {/* Full-Screen Now Playing Modals */}
+      <NowPlayingModal />
+      <MyMusicNowPlayingModal />
+
+      {/* Bottom Navigation Bar */}
+      <BottomNav
+        activeRoute={activeRoute}
+        quickActionsOpen={quickSheetOpen}
+        onNavigate={setActiveRoute}
+        onToggleQuickActions={() => setQuickSheetOpen((prev) => !prev)}
+      />
+
+      {/* Quick Actions Bottom Sheet */}
+      <QuickActionsSheet
+        open={quickSheetOpen}
+        onClose={() => setQuickSheetOpen(false)}
+        onAction={handleQuickAction}
+      />
+
+      {/* Full-Screen White Screen Light Fallback */}
+      <ScreenLightOverlay
+        open={flashlight.isScreenLight}
+        brightness={flashlight.screenBrightness}
+        onBrightnessChange={flashlight.setScreenBrightness}
+        onTurnOff={flashlight.turnOff}
+      />
+
+      {/* Global Ringing Alarm / Timer Alert Banner */}
+      <TimeAlertOverlay />
+
+      {/* App Entry Phone Notification Permission Prompt */}
+      <NotificationEntryPrompt
+        open={entryNotifPromptOpen}
+        onResolved={() => {
+          markEntryNotifPromptSeen();
+          setEntryNotifPromptOpen(false);
+        }}
+        onDismiss={() => {
+          markEntryNotifPromptSeen();
+          setEntryNotifPromptOpen(false);
+        }}
+      />
+    </div>
+  );
+};
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <AudioPlayerProvider>
+        <MyMusicProvider>
+          <TimeToolsProvider>
+            <AppContent />
+          </TimeToolsProvider>
+        </MyMusicProvider>
+      </AudioPlayerProvider>
+    </ErrorBoundary>
+  );
+}

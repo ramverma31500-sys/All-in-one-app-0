@@ -1,0 +1,202 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-accent-50: var(--aio-accent-50);
+  --color-accent-100: var(--aio-accent-100);
+  --color-accent-200: var(--aio-accent-200);
+  --color-accent-300: var(--aio-accent-300);
+  --color-accent-400: var(--aio-accent-400);
+  --color-accent-500: var(--aio-accent-500);
+  --color-accent-600: var(--aio-accent-600);
+  --color-accent-700: var(--aio-accent-700);
+  --color-accent-900: var(--aio-accent-900);
+  --color-accent-950: var(--aio-accent-950);
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --aio-accent-50: #F8FCF0;
+    --aio-accent-100: #ECF8D8;
+    --aio-accent-200: #B5EE5C;
+    --aio-accent-300: #9CE23F;
+    --aio-accent-400: #8ED134;
+    --aio-accent-500: #7BC422;
+    --aio-accent-600: #5F9914;
+    --aio-accent-700: #4E840E;
+    --aio-accent-900: #1E2D10;
+    --aio-accent-950: #172013;
+    --aio-accent-shadow: rgba(142, 209, 52, 0.34);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+    overflow-x: clip;
+  }
+
+  /* Lock background page scroll whenever a full-screen player or modal dialog is open so only the active view has a scrollbar */
+  html:has([aria-modal="true"]),
+  html:has([aria-modal="true"]) body {
+    overflow: hidden;
+  }
+
+  /* Native Android app touch & selection behavior (keep inputs and copyable text selectable) */
+  button,
+  [role="button"],
+  nav,
+  header {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .select-all,
+  .select-text {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Hide scrollbars on phone & tablet (< 1024px); show clean single-page scrollbar only on computer size (>= 1024px) */
+@media (max-width: 1023px) {
+  html,
+  body,
+  * {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html,
+  body {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 128, 118, 0.45) transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 128, 118, 0.35) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(120, 128, 118, 0.4);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--aio-accent-400);
+  }
+}
+
+/* Custom subtle hidden scrollbars for horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Range input styling for music seek & volume */
+input[type='range'].lime-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].lime-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+}
+
+input[type='range'].lime-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--aio-accent-400);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  margin-top: -5px;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].lime-range:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Strip host-injected Netlify drawer / "Powered by Netlify" floating badge */
+[id*="netlify" i],
+[class*="netlify" i],
+iframe[src*="netlify" i],
+body > a[href*="netlify.com"],
+body > div:not(#root) [href*="netlify.com"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+

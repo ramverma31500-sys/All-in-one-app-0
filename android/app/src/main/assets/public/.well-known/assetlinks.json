@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.netlify.shimmering_cendol_039029.twa",
+      "sha256_cert_fingerprints": [
+        "04:35:10:21:2C:90:C8:57:4A:D8:83:20:F7:28:E2:5F:ED:37:44:63:23:E5:D9:68:E3:5E:22:5C:C9:61:33:ED"
+      ]
+    }
+  }
+]

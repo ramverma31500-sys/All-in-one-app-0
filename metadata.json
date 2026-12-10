@@ -1,0 +1,6 @@
+{
+  "name": "Alder & Form Architecture",
+  "description": "Mass-timber architectural design, passive envelope engineering, and turnkey site delivery in Portland and Zurich.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
