@@ -437,26 +437,15 @@ var NotificationEntryPrompt = ({ open, onResolved, onDismiss }) => {
 		})
 	}) });
 };
-// src/assets/images/app_splash_artwork_1796983639062.jpg
-var app_splash_artwork_1796983639062_default = "/assets/app_splash_artwork_1796983639062-vl1AiAKH.jpg";
 // src/components/common/SplashScreen.tsx
 var SplashScreen = ({ onFinished }) => {
-	const [progress, setProgress] = (0, import_react.useState)(0);
 	const onFinishedRef = (0, import_react.useRef)(onFinished);
 	onFinishedRef.current = onFinished;
 	(0, import_react.useEffect)(() => {
-		const startTime = Date.now();
-		const duration = 3e3;
-		const interval = window.setInterval(() => {
-			const elapsed = Date.now() - startTime;
-			const pct = Math.min(100, Math.round(elapsed / duration * 100));
-			setProgress(pct);
-			if (elapsed >= duration) {
-				window.clearInterval(interval);
-				onFinishedRef.current();
-			}
-		}, 30);
-		return () => window.clearInterval(interval);
+		const timer = window.setTimeout(() => {
+			onFinishedRef.current();
+		}, 3e3);
+		return () => window.clearTimeout(timer);
 	}, []);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
 		initial: { opacity: 1 },
@@ -466,97 +455,75 @@ var SplashScreen = ({ onFinished }) => {
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				"aria-hidden": "true",
-				className: "pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-80 rounded-full bg-[#9CE23F]/10 blur-3xl"
+				className: "pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-72 w-72 rounded-full bg-[#9CE23F]/12 blur-3xl"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pt-safe" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative z-10 flex flex-col items-center text-center space-y-6 w-full max-w-sm",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+					initial: {
+						scale: .85,
+						opacity: 0
+					},
+					animate: {
+						scale: 1,
+						opacity: 1
+					},
+					transition: {
+						duration: .55,
+						ease: [
+							.16,
+							1,
+							.3,
+							1
+						]
+					},
+					className: "relative h-32 w-32 sm:h-36 sm:w-36 rounded-[34px] bg-[#141714] border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.65),0_0_40px_rgba(156,226,63,0.18)] flex items-center justify-center p-2 overflow-hidden",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+						src: "/icon.svg",
+						alt: "ALL IN ONE APP",
+						referrerPolicy: "no-referrer",
+						className: "h-full w-full object-contain rounded-[28px]"
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.h1, {
 						initial: {
-							scale: .86,
+							y: 12,
 							opacity: 0
 						},
 						animate: {
-							scale: 1,
+							y: 0,
 							opacity: 1
 						},
 						transition: {
-							duration: .6,
-							ease: [
-								.16,
-								1,
-								.3,
-								1
-							]
+							delay: .15,
+							duration: .45
 						},
-						className: "relative h-56 w-56 sm:h-64 sm:w-64 flex items-center justify-center rounded-3xl overflow-hidden",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: app_splash_artwork_1796983639062_default,
-							alt: "ALL IN ONE APP",
-							referrerPolicy: "no-referrer",
-							className: "h-full w-full object-cover"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							"aria-hidden": "true",
-							className: "pointer-events-none absolute inset-0 rounded-3xl shadow-[inset_0_0_40px_14px_#0C0E0C]"
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.h1, {
-							initial: {
-								y: 14,
-								opacity: 0
-							},
-							animate: {
-								y: 0,
-								opacity: 1
-							},
-							transition: {
-								delay: .15,
-								duration: .45
-							},
-							className: "text-3xl sm:text-4xl font-extrabold tracking-tight text-white",
-							children: "ALL IN ONE APP"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.p, {
-							initial: {
-								y: 12,
-								opacity: 0
-							},
-							animate: {
-								y: 0,
-								opacity: 1
-							},
-							transition: {
-								delay: .25,
-								duration: .45
-							},
-							className: "text-xs sm:text-sm font-medium text-[#9BA399]",
-							children: "Everyday Offline Tools & Media Studio"
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
-						initial: { opacity: 0 },
-						animate: { opacity: 1 },
-						transition: { delay: .3 },
-						className: "w-56 sm:w-64 space-y-2 pt-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "h-2 w-full rounded-full bg-white/10 overflow-hidden",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-full bg-[#9CE23F] transition-all duration-75 rounded-full shadow-[0_0_14px_rgba(156,226,63,0.55)]",
-								style: { width: `${progress}%` }
-							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between text-[11px] font-bold font-mono-tabular text-[#9BA399]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Loading..." }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [progress, "%"] })]
-						})]
-					})
-				]
+						className: "text-3xl sm:text-4xl font-extrabold tracking-tight text-white",
+						children: "ALL IN ONE APP"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.p, {
+						initial: {
+							y: 10,
+							opacity: 0
+						},
+						animate: {
+							y: 0,
+							opacity: 1
+						},
+						transition: {
+							delay: .25,
+							duration: .45
+						},
+						className: "text-xs sm:text-sm font-medium text-[#9BA399]",
+						children: "Everyday Offline Tools & Media Studio"
+					})]
+				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
 				initial: { opacity: 0 },
 				animate: { opacity: 1 },
-				transition: { delay: .35 },
+				transition: { delay: .3 },
 				className: "relative z-10 text-center pb-safe",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs sm:text-sm font-extrabold tracking-wider text-[#9BA399]",
