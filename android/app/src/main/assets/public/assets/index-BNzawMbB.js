@@ -1,15 +1,16 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/vendor-misc-BcAR5FoB.js","assets/rolldown-runtime-DQp2zzRu.js","assets/vendor-jspdf-CcfoQP-z.js","assets/feature-timber-DN2UPJC0.js","assets/feature-music-B6aGh6yp.js","assets/feature-profile-BSRMP_r1.js","assets/feature-productivity-CVlsP-HW.js","assets/vendor-capacitor-C-QbASlS.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/vendor-misc-B6UCUb3L.js","assets/rolldown-runtime-DQp2zzRu.js","assets/vendor-jspdf-YhTa3Xcg.js","assets/feature-timber-DRyIVyzE.js","assets/feature-music-CktxBnTu.js","assets/feature-profile-D8ldM8_s.js","assets/feature-productivity-DcfXK3Aw.js","assets/vendor-capacitor-DCupJJfO.js"])))=>i.map(i=>d[i]);
 import { a as __toESM } from "./rolldown-runtime-DQp2zzRu.js";
-import { $ as Download, A as openNativeNotificationSettings, C as BackNavigationProvider, E as cancelNativeAlarm, F as VolumeX, G as Play, H as RotateCcw, I as Volume2, J as Maximize2, K as Pause, M as scheduleNativeAlarm, Mt as require_react, O as getNativePermissionsStatus, P as X, Q as FolderOpen, R as TriangleAlert, S as MyMusicIcon, T as useRegisterBackHandler, U as Power, V as Search, W as Plus, Y as LoaderCircle, Z as Heart, _ as useAudioPlayer, a as MyMusicNowPlayingModal, at as motion, d as MiniPlayer, et as Clock, f as ArtworkThumb, g as AudioPlayerProvider, h as useMyMusic, i as NowPlayingModal, j as requestNativeAllPermissions, jt as require_jsx_runtime, k as isAndroidNativeBridgeAvailable, l as formatRelativeTime, m as clearMyMusicLocalState, n as MusicPlayerPage, o as formatBytes, ot as AnimatePresence, p as MyMusicProvider, q as Music2, s as formatDuration, t as MyMusicPage, u as MyMusicMiniPlayer, w as useBackNavigation, x as dbService, z as Trash2 } from "./feature-music-B6aGh6yp.js";
-import { t as require_client } from "./vendor-react-CG4iDVbd.js";
-import { i as __vitePreload, n as Images } from "./feature-timber-DN2UPJC0.js";
-import { A as QrCode, C as WifiOff, D as Sun, E as Trees, F as Compass, I as Camera, L as Calculator, M as MapPin, N as Flashlight, O as Sparkles, P as FileType2, R as ArrowRight, S as Wifi, T as UserCheck, a as ResetAppPage, b as PWAInstallButton, c as PrivacyPolicyPage, d as EditProfilePage, f as DownloadAppPage, g as getInstalledAppVersion, h as checkForOnlineAppUpdate, i as ShareAppPage, j as Moon, k as Smartphone, l as HowToUsePage, m as AboutAppPage, n as TermsPage, o as RateAppPage, p as AppVersionPage, r as StorageDataPage, s as preferencesService, t as SettingsPage, u as FaqPage, v as ProfilePage, w as User, x as useOnlineStatus, y as getThemeAccentTokens, z as AlarmClock } from "./feature-profile-BSRMP_r1.js";
-import { i as useMotionValueEvent, n as useTransform, r as useScroll, t as useSpring } from "./vendor-motion-BCL3gR_f.js";
-import { A as Keyboard, B as Check, C as ShieldAlert, E as PenLine, F as FileText, H as ArrowLeft, N as House, O as Minimize2, P as HardDrive, R as Copy, S as ShieldCheck, T as RefreshCw, V as BellRing, _ as triggerDeviceVibration, a as NotesPage, c as hasSeenEntryNotifPrompt, d as saveVaultPermissions, f as getLocalNotificationPermission, g as timeAudio, h as stopDeviceVibration, i as clearTypingHistory, m as sendLocalDeviceNotification, n as vaultDbService, o as clearVaultPermissions, p as requestLocalNotificationPermission, r as TypingPage, s as getVaultPermissions, t as VaultPage, u as markEntryNotifPromptSeen, w as Settings, y as Timer, z as ChevronRight } from "./feature-productivity-CVlsP-HW.js";
-import { a as Flag, c as BellOff, i as Globe, l as Activity, n as Monitor, o as CopyCheck, r as Hourglass, s as Bell, t as Vibrate } from "./vendor-icons-D6wxX1Ob.js";
-import { n as ArrowUpRight } from "./feature-timber-gallery-CMwOdyUc.js";
-import { i as Type, n as ILovePdfPage, r as AllCalculatorPage, t as QrCodePage } from "./feature-tools-Dcn6mPhL.js";
+import { $ as Layers, A as openNativeAppPermissionsSettings, B as TriangleAlert, C as BackNavigationProvider, E as cancelNativeAlarm, Ft as require_jsx_runtime, G as RotateCcw, I as X, It as require_react, J as Play, K as Power, L as VolumeX, M as requestNativeAllPermissions, N as requestNativeMicrophonePermission, O as getNativePermissionsStatus, P as scheduleNativeAlarm, Q as LoaderCircle, R as Volume2, S as MyMusicIcon, T as useRegisterBackHandler, U as Shuffle, V as Trash2, W as Search, X as Music2, Y as Pause, Z as Maximize2, _ as useAudioPlayer, a as MyMusicNowPlayingModal, d as MiniPlayer, et as Heart, f as ArtworkThumb, g as AudioPlayerProvider, h as useMyMusic, i as NowPlayingModal, j as openNativeNotificationSettings, k as isAndroidNativeBridgeAvailable, l as formatRelativeTime, lt as motion, m as clearMyMusicLocalState, n as MusicPlayerPage, nt as Download, o as formatBytes, p as MyMusicProvider, q as Plus, rt as Clock, s as formatDuration, t as MyMusicPage, tt as FolderOpen, u as MyMusicMiniPlayer, ut as AnimatePresence, w as useBackNavigation, x as dbService } from "./feature-music-CktxBnTu.js";
+import { t as require_client } from "./vendor-react-C6_2XDGa.js";
+import { i as __vitePreload, n as Images } from "./feature-timber-DRyIVyzE.js";
+import { A as Share2, B as ArrowRight, C as WifiOff, D as Sun, E as Trees, F as Flashlight, I as FileType2, L as Compass, M as Moon, N as Mic, O as Sparkles, P as MapPin, R as Camera, S as Wifi, T as UserCheck, V as AlarmClock, a as ResetAppPage, b as PWAInstallButton, c as PrivacyPolicyPage, d as EditProfilePage, f as DownloadAppPage, g as getInstalledAppVersion, h as checkForOnlineAppUpdate, i as ShareAppPage, j as QrCode, k as Smartphone, l as HowToUsePage, m as AboutAppPage, n as TermsPage, o as RateAppPage, p as AppVersionPage, r as StorageDataPage, s as preferencesService, t as SettingsPage, u as FaqPage, v as ProfilePage, w as User, x as useOnlineStatus, y as getThemeAccentTokens, z as Calculator } from "./feature-profile-D8ldM8_s.js";
+import { i as useMotionValueEvent, n as useTransform, r as useScroll, t as useSpring } from "./vendor-motion-C6aP6Bjd.js";
+import { A as Keyboard, B as Check, C as ShieldAlert, D as Palette, E as PenLine, F as FileText, H as ArrowLeft, N as House, O as Minimize2, P as HardDrive, R as Copy, S as ShieldCheck, T as RefreshCw, V as BellRing, _ as triggerDeviceVibration, a as NotesPage, b as Square, c as hasSeenEntryNotifPrompt, d as saveVaultPermissions, f as getLocalNotificationPermission, g as timeAudio, h as stopDeviceVibration, i as clearTypingHistory, m as sendLocalDeviceNotification, n as vaultDbService, o as clearVaultPermissions, p as requestLocalNotificationPermission, r as TypingPage, s as getVaultPermissions, t as VaultPage, u as markEntryNotifPromptSeen, w as Settings, y as Timer, z as ChevronRight } from "./feature-productivity-DcfXK3Aw.js";
+import { _ as AudioWaveform, a as Pipette, c as MicOff, d as Flag, f as Ellipsis, g as BellOff, h as Bell, i as RotateCw, l as Hourglass, m as Blend, n as Vibrate, o as Pencil, p as CopyCheck, r as SunMoon, s as Monitor, t as WandSparkles, u as Globe, v as Activity } from "./vendor-icons-BGPtUwCJ.js";
+import { n as ArrowUpRight } from "./feature-timber-gallery-Dr7Fq73O.js";
+import { a as ArrowLeftRight, i as Type, n as ILovePdfPage, r as AllCalculatorPage, t as QrCodePage } from "./feature-tools-eIsK_c1G.js";
 import { t as INDIAN_STATES } from "./data-states-BkJj-ZOG.js";
+import { b as Sr } from "./vendor-misc-B6UCUb3L.js";
 // \0vite/modulepreload-polyfill.js
 (function polyfill() {
 	const relList = document.createElement("link").relList;
@@ -59,7 +60,7 @@ function registerSW(options = {}) {
 	async function register() {
 		if ("serviceWorker" in navigator) {
 			wb = await __vitePreload(async () => {
-				const { Workbox } = await import("./vendor-misc-BcAR5FoB.js").then((n) => n.t);
+				const { Workbox } = await import("./vendor-misc-B6UCUb3L.js").then((n) => n.t);
 				return { Workbox };
 			}, __vite__mapDeps([0,1,2,3,4,5,6])).then(({ Workbox }) => {
 				return new Workbox("/sw.js", {
@@ -554,6 +555,8 @@ var ROUTE_TITLES = {
 	"qr-code": "QR Code",
 	typing: "Typing Test",
 	"fancy-text": "Fancy Text",
+	"color-studio": "Color Studio",
+	"voice-recorder": "Voice Recorder Pro",
 	ilovepdf: "I LOVE PDF",
 	vault: "Private Vault",
 	profile: "Profile",
@@ -604,6 +607,8 @@ var SUB_ROUTES = /* @__PURE__ */ new Set([
 	"qr-code",
 	"typing",
 	"fancy-text",
+	"color-studio",
+	"voice-recorder",
 	"ilovepdf",
 	"vault",
 	"settings",
@@ -970,6 +975,22 @@ var DOCK_ACTIONS = [
 		subtitle: "40 font styles",
 		Icon: Sparkles,
 		accent: "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/50 dark:text-fuchsia-300"
+	},
+	{
+		id: "open-color-studio",
+		route: "color-studio",
+		label: "Color Studio",
+		subtitle: "Picker & palettes",
+		Icon: Palette,
+		accent: "bg-pink-50 text-pink-700 dark:bg-pink-950/50 dark:text-pink-300"
+	},
+	{
+		id: "open-voice-recorder",
+		route: "voice-recorder",
+		label: "Voice Pro",
+		subtitle: "Noise-free mic",
+		Icon: Mic,
+		accent: "bg-orange-50 text-[#FF3B1D] dark:bg-orange-950/50 dark:text-orange-400"
 	},
 	{
 		id: "open-ilovepdf",
@@ -2254,6 +2275,7 @@ var PermissionsSetupScreen = ({ onComplete }) => {
 		return "pending";
 	});
 	const [cameraStatus, setCameraStatus] = (0, import_react.useState)("pending");
+	const [micStatus, setMicStatus] = (0, import_react.useState)("pending");
 	const [filesStatus, setFilesStatus] = (0, import_react.useState)(() => {
 		const saved = getVaultPermissions();
 		return saved.photos && saved.videos && saved.allFiles ? "granted" : "pending";
@@ -2289,6 +2311,7 @@ var PermissionsSetupScreen = ({ onComplete }) => {
 			} catch {}
 		} else if (nativeStatus.notificationsEnabledInOs === false) setNotifStatus("denied");
 		if (nativeStatus.camera) setCameraStatus("granted");
+		if (nativeStatus.microphone) setMicStatus("granted");
 		if (nativeStatus.media) {
 			setFilesStatus("granted");
 			const prev = getVaultPermissions();
@@ -2328,7 +2351,18 @@ var PermissionsSetupScreen = ({ onComplete }) => {
 				}
 			} catch {}
 		};
+		const checkMicrophone = async () => {
+			try {
+				if (typeof navigator !== "undefined" && navigator.permissions?.query) {
+					const res = await navigator.permissions.query({ name: "microphone" });
+					if (!active) return;
+					if (res.state === "granted") setMicStatus("granted");
+					else if (res.state === "denied") setMicStatus("denied");
+				}
+			} catch {}
+		};
 		checkCamera();
+		checkMicrophone();
 		return () => {
 			active = false;
 			window.removeEventListener("aio-native-permissions-result", onNativeResult);
@@ -2426,6 +2460,33 @@ var PermissionsSetupScreen = ({ onComplete }) => {
 			}
 		}
 	}, [syncFromNativeStatus]);
+	const requestMicrophone = (0, import_react.useCallback)(async () => {
+		const nativeStatus = getNativePermissionsStatus();
+		if (nativeStatus?.isNative) {
+			if (nativeStatus.microphone) {
+				setMicStatus("granted");
+				return "granted";
+			}
+			const res = await requestNativeMicrophonePermission();
+			syncFromNativeStatus(res);
+			if (res?.microphone) {
+				setMicStatus("granted");
+				return "granted";
+			}
+		}
+		if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+			setMicStatus("denied");
+			return "denied";
+		}
+		try {
+			(await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((track) => track.stop());
+			setMicStatus("granted");
+			return "granted";
+		} catch {
+			setMicStatus("denied");
+			return "denied";
+		}
+	}, [syncFromNativeStatus]);
 	const requestFilesAndStorage = (0, import_react.useCallback)(async () => {
 		const nativeStatus = getNativePermissionsStatus();
 		if (nativeStatus?.isNative && !nativeStatus.media) {
@@ -2456,14 +2517,15 @@ var PermissionsSetupScreen = ({ onComplete }) => {
 				await requestMusicNotif();
 				await requestFilesAndStorage();
 				if (nativeResult?.notifications) sendLocalDeviceNotification("ALL IN ONE APP", "All permissions allowed! Alarms & Music Player notifications are active.", "aio-permissions-ready");
-				const everyNativeGranted = Boolean(nativeResult?.notifications && nativeResult?.camera && nativeResult?.media);
-				setStatusMessage(everyNativeGranted ? "All Permissions Allowed! Notifications, Music Controls, Camera & Files ready." : "Permissions Updated! Continuing to app setup...");
+				const everyNativeGranted = Boolean(nativeResult?.notifications && nativeResult?.camera && nativeResult?.microphone && nativeResult?.media);
+				setStatusMessage(everyNativeGranted ? "All Permissions Allowed! Notifications, Music, Camera, Microphone & Files ready." : "Permissions Updated! Continuing to app setup...");
 			} else {
 				const n = await requestNotifications();
 				await requestMusicNotif();
 				await requestFilesAndStorage();
 				const c = await requestCamera();
-				if (n === "granted" && c === "granted") setStatusMessage("All Permissions Allowed! Notifications, Music Controls, Camera & Files ready.");
+				const m = await requestMicrophone();
+				if (n === "granted" && c === "granted" && m === "granted") setStatusMessage("All Permissions Allowed! Notifications, Music, Camera, Microphone & Files ready.");
 				else setStatusMessage("Permissions Updated! Continuing to app setup...");
 			}
 			if (advanceTimerRef.current !== null) window.clearTimeout(advanceTimerRef.current);
@@ -2475,7 +2537,7 @@ var PermissionsSetupScreen = ({ onComplete }) => {
 			setIsRequestingAll(false);
 		}
 	};
-	const allGranted = notifStatus === "granted" && musicNotifStatus === "granted" && cameraStatus === "granted" && filesStatus === "granted";
+	const allGranted = notifStatus === "granted" && musicNotifStatus === "granted" && cameraStatus === "granted" && micStatus === "granted" && filesStatus === "granted";
 	const renderBadge = (status, onAllow, label) => {
 		if (status === "granted") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 			className: "shrink-0 inline-flex items-center gap-1 rounded-xl bg-accent-100 dark:bg-accent-900 px-3 py-1.5 text-xs font-bold text-accent-700 dark:text-accent-300",
@@ -2608,6 +2670,25 @@ var PermissionsSetupScreen = ({ onComplete }) => {
 											})]
 										})]
 									}), renderBadge(cameraStatus, () => void requestCamera(), "Camera and Torch")]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-3 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-3 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "h-10 w-10 shrink-0 rounded-xl bg-white dark:bg-[#151815] flex items-center justify-center text-[#111311] dark:text-accent-300 shadow-xs",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "h-5 w-5" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-sm font-bold text-[#111311] dark:text-[#F4F6F3] truncate",
+												children: "Microphone Access"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-xs text-[#646A63] dark:text-[#9BA399] truncate",
+												children: "Voice Recorder Pro & noise reduction"
+											})]
+										})]
+									}), renderBadge(micStatus, () => void requestMicrophone(), "Microphone Access")]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between gap-3 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5",
@@ -3717,6 +3798,2276 @@ function useTheme(themeMode, themeAccent = "lime", themeSoftness = "normal") {
 	]);
 	return resolvedTheme;
 }
+// src/utils/colorStudio.ts
+var COLOR_STUDIO_FAVORITES_KEY = "aio_color_studio_favorites_v1";
+function clamp(value, min, max) {
+	if (!Number.isFinite(value)) return min;
+	return Math.min(max, Math.max(min, value));
+}
+function normalizeHex(input) {
+	let clean = input.trim().replace(/^#/, "");
+	if (/^[0-9a-fA-F]{3}$/.test(clean)) clean = clean.split("").map((c) => c + c).join("");
+	if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+	return `#${clean.toUpperCase()}`;
+}
+function hexToRgb(hexInput) {
+	const hex = normalizeHex(hexInput) || "#9CE23F";
+	const num = parseInt(hex.slice(1), 16);
+	return {
+		r: num >> 16 & 255,
+		g: num >> 8 & 255,
+		b: num & 255
+	};
+}
+function rgbToHex({ r, g, b }) {
+	return `#${clamp(Math.round(r), 0, 255).toString(16).padStart(2, "0")}${clamp(Math.round(g), 0, 255).toString(16).padStart(2, "0")}${clamp(Math.round(b), 0, 255).toString(16).padStart(2, "0")}`.toUpperCase();
+}
+function rgbToHsl({ r, g, b }) {
+	const rn = clamp(r, 0, 255) / 255;
+	const gn = clamp(g, 0, 255) / 255;
+	const bn = clamp(b, 0, 255) / 255;
+	const max = Math.max(rn, gn, bn);
+	const min = Math.min(rn, gn, bn);
+	const delta = max - min;
+	let h = 0;
+	let s = 0;
+	const l = (max + min) / 2;
+	if (delta !== 0) {
+		s = l > .5 ? delta / (2 - max - min) : delta / (max + min);
+		switch (max) {
+			case rn:
+				h = (gn - bn) / delta + (gn < bn ? 6 : 0);
+				break;
+			case gn:
+				h = (bn - rn) / delta + 2;
+				break;
+			default: h = (rn - gn) / delta + 4;
+		}
+		h /= 6;
+	}
+	return {
+		h: Math.round(h * 360) % 360,
+		s: Math.round(s * 100),
+		l: Math.round(l * 100)
+	};
+}
+function hslToRgb({ h, s, l }) {
+	const hue = (h % 360 + 360) % 360 / 360;
+	const sat = clamp(s, 0, 100) / 100;
+	const light = clamp(l, 0, 100) / 100;
+	if (sat === 0) {
+		const val = Math.round(light * 255);
+		return {
+			r: val,
+			g: val,
+			b: val
+		};
+	}
+	const hue2rgb = (p, q, tInput) => {
+		let t = tInput;
+		if (t < 0) t += 1;
+		if (t > 1) t -= 1;
+		if (t < 1 / 6) return p + (q - p) * 6 * t;
+		if (t < 1 / 2) return q;
+		if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+		return p;
+	};
+	const q = light < .5 ? light * (1 + sat) : light + sat - light * sat;
+	const p = 2 * light - q;
+	return {
+		r: Math.round(hue2rgb(p, q, hue + 1 / 3) * 255),
+		g: Math.round(hue2rgb(p, q, hue) * 255),
+		b: Math.round(hue2rgb(p, q, hue - 1 / 3) * 255)
+	};
+}
+function hslToHex(hsl) {
+	return rgbToHex(hslToRgb(hsl));
+}
+function hexToHsl(hex) {
+	return rgbToHsl(hexToRgb(hex));
+}
+function rgbToHsv({ r, g, b }) {
+	const rn = clamp(r, 0, 255) / 255;
+	const gn = clamp(g, 0, 255) / 255;
+	const bn = clamp(b, 0, 255) / 255;
+	const max = Math.max(rn, gn, bn);
+	const d = max - Math.min(rn, gn, bn);
+	let h = 0;
+	const s = max === 0 ? 0 : d / max;
+	const v = max;
+	if (d !== 0) {
+		switch (max) {
+			case rn:
+				h = (gn - bn) / d + (gn < bn ? 6 : 0);
+				break;
+			case gn:
+				h = (bn - rn) / d + 2;
+				break;
+			default: h = (rn - gn) / d + 4;
+		}
+		h /= 6;
+	}
+	return {
+		h: Math.round(h * 360) % 360,
+		s: Math.round(s * 100),
+		v: Math.round(v * 100)
+	};
+}
+function hsvToRgb({ h, s, v }) {
+	const hue = (h % 360 + 360) % 360;
+	const sat = clamp(s, 0, 100) / 100;
+	const val = clamp(v, 0, 100) / 100;
+	const c = val * sat;
+	const x = c * (1 - Math.abs(hue / 60 % 2 - 1));
+	const m = val - c;
+	let r1 = 0;
+	let g1 = 0;
+	let b1 = 0;
+	if (hue < 60) {
+		r1 = c;
+		g1 = x;
+	} else if (hue < 120) {
+		r1 = x;
+		g1 = c;
+	} else if (hue < 180) {
+		g1 = c;
+		b1 = x;
+	} else if (hue < 240) {
+		g1 = x;
+		b1 = c;
+	} else if (hue < 300) {
+		r1 = x;
+		b1 = c;
+	} else {
+		r1 = c;
+		b1 = x;
+	}
+	return {
+		r: Math.round((r1 + m) * 255),
+		g: Math.round((g1 + m) * 255),
+		b: Math.round((b1 + m) * 255)
+	};
+}
+function hsvToHex(hsv) {
+	return rgbToHex(hsvToRgb(hsv));
+}
+function formatRgbString(rgb) {
+	return `rgb(${clamp(Math.round(rgb.r), 0, 255)}, ${clamp(Math.round(rgb.g), 0, 255)}, ${clamp(Math.round(rgb.b), 0, 255)})`;
+}
+function formatHslString(hsl) {
+	return `hsl(${Math.round((hsl.h % 360 + 360) % 360)}, ${clamp(Math.round(hsl.s), 0, 100)}%, ${clamp(Math.round(hsl.l), 0, 100)}%)`;
+}
+function isLightColor(hexInput) {
+	const { r, g, b } = hexToRgb(hexInput);
+	return (r * 299 + g * 587 + b * 114) / 1e3 >= 145;
+}
+function generateRandomHex(mood = "all") {
+	if (mood === "vibrant") return hslToHex({
+		h: Math.floor(Math.random() * 360),
+		s: 72 + Math.floor(Math.random() * 25),
+		l: 45 + Math.floor(Math.random() * 18)
+	});
+	if (mood === "pastel") return hslToHex({
+		h: Math.floor(Math.random() * 360),
+		s: 55 + Math.floor(Math.random() * 30),
+		l: 74 + Math.floor(Math.random() * 16)
+	});
+	if (mood === "deep") return hslToHex({
+		h: Math.floor(Math.random() * 360),
+		s: 45 + Math.floor(Math.random() * 40),
+		l: 16 + Math.floor(Math.random() * 22)
+	});
+	return `#${Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0").toUpperCase()}`;
+}
+function generatePalette(baseHex, harmony) {
+	const base = hexToHsl(baseHex);
+	const make = (dh, ds = 0, dl = 0) => hslToHex({
+		h: (base.h + dh + 360) % 360,
+		s: clamp(base.s + ds, 8, 98),
+		l: clamp(base.l + dl, 10, 92)
+	});
+	switch (harmony) {
+		case "complementary": return [
+			make(0, 0, -16),
+			make(0, 0, 0),
+			make(0, -10, 18),
+			make(180, 0, 0),
+			make(180, -8, -16)
+		];
+		case "analogous": return [
+			make(-40, 0, 4),
+			make(-20, 0, 0),
+			make(0, 0, 0),
+			make(20, 0, 0),
+			make(40, 0, -4)
+		];
+		case "triadic": return [
+			make(0, 0, 0),
+			make(0, -8, 16),
+			make(120, 0, 0),
+			make(240, 0, 0),
+			make(240, -8, -14)
+		];
+		case "split-complementary": return [
+			make(0, 0, 0),
+			make(0, -6, 16),
+			make(150, 0, 0),
+			make(210, 0, 0),
+			make(210, -8, -14)
+		];
+		case "tetradic": return [
+			make(0, 0, 0),
+			make(90, 0, 0),
+			make(180, 0, 0),
+			make(270, 0, 0),
+			make(0, -10, 18)
+		];
+		default: return [
+			hslToHex({
+				h: base.h,
+				s: clamp(base.s - 10, 10, 100),
+				l: 88
+			}),
+			hslToHex({
+				h: base.h,
+				s: base.s,
+				l: 70
+			}),
+			hslToHex({
+				h: base.h,
+				s: base.s,
+				l: clamp(base.l, 22, 78)
+			}),
+			hslToHex({
+				h: base.h,
+				s: clamp(base.s + 6, 10, 100),
+				l: 36
+			}),
+			hslToHex({
+				h: base.h,
+				s: clamp(base.s + 8, 10, 100),
+				l: 18
+			})
+		];
+	}
+}
+function mixColors(hexA, hexB, ratioPercent) {
+	const t = clamp(ratioPercent, 0, 100) / 100;
+	const a = hexToRgb(hexA);
+	const b = hexToRgb(hexB);
+	return rgbToHex({
+		r: a.r * (1 - t) + b.r * t,
+		g: a.g * (1 - t) + b.g * t,
+		b: a.b * (1 - t) + b.b * t
+	});
+}
+function generateLightAndDarkShades(baseHex) {
+	const normalized = normalizeHex(baseHex) || "#9CE23F";
+	const tints = [
+		{
+			label: "90% Light",
+			factor: .88
+		},
+		{
+			label: "75% Light",
+			factor: .72
+		},
+		{
+			label: "60% Light",
+			factor: .56
+		},
+		{
+			label: "45% Light",
+			factor: .4
+		},
+		{
+			label: "30% Light",
+			factor: .26
+		},
+		{
+			label: "15% Light",
+			factor: .13
+		}
+	].map((step) => ({
+		label: step.label,
+		hex: mixColors(normalized, "#FFFFFF", step.factor * 100),
+		kind: "tint"
+	}));
+	const shades = [
+		{
+			label: "15% Dark",
+			factor: .15
+		},
+		{
+			label: "30% Dark",
+			factor: .3
+		},
+		{
+			label: "45% Dark",
+			factor: .45
+		},
+		{
+			label: "60% Dark",
+			factor: .6
+		},
+		{
+			label: "75% Dark",
+			factor: .75
+		},
+		{
+			label: "88% Dark",
+			factor: .88
+		}
+	].map((step) => ({
+		label: step.label,
+		hex: mixColors(normalized, "#000000", step.factor * 100),
+		kind: "shade"
+	}));
+	return [
+		...tints,
+		{
+			label: "Base Color",
+			hex: normalized,
+			kind: "base"
+		},
+		...shades
+	];
+}
+function parseHexStrict(input) {
+	const trimmed = input.trim();
+	if (!trimmed) return {
+		value: null,
+		error: "Enter a HEX color (e.g. #9CE23F or 9CE23F)"
+	};
+	const clean = trimmed.replace(/^#/, "");
+	if (!/^[0-9a-fA-F]+$/.test(clean)) return {
+		value: null,
+		error: "HEX can only contain characters 0–9 and A–F"
+	};
+	if (clean.length !== 3 && clean.length !== 6) return {
+		value: null,
+		error: "Use 3 or 6 hex characters (e.g. #9CE or #9CE23F)"
+	};
+	return { value: `#${(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean).toUpperCase()}` };
+}
+function parseRgbStrict(input) {
+	const trimmed = input.trim();
+	if (!trimmed) return {
+		value: null,
+		error: "Enter R, G, B values between 0 and 255"
+	};
+	let body = trimmed;
+	const fnMatch = /^rgba?\(\s*(.+)\s*\)$/i.exec(trimmed);
+	if (fnMatch) body = fnMatch[1];
+	else if (/^rgb/i.test(trimmed)) return {
+		value: null,
+		error: "Finish rgb(r, g, b) with closing parenthesis"
+	};
+	const parts = body.split(/[\s,/]+/).map((p) => p.trim()).filter(Boolean);
+	if (parts.length !== 3) return {
+		value: null,
+		error: "Provide exactly 3 values: R, G, B (0–255)"
+	};
+	const nums = parts.map((p) => /^-?\d+(?:\.\d+)?$/.test(p) ? Number(p) : NaN);
+	if (nums.some((n) => !Number.isFinite(n))) return {
+		value: null,
+		error: "RGB channels must be numeric values (0–255)"
+	};
+	const [r, g, b] = nums;
+	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) return {
+		value: null,
+		error: "Each R, G, B channel must stay within 0–255"
+	};
+	return { value: {
+		r: Math.round(r),
+		g: Math.round(g),
+		b: Math.round(b)
+	} };
+}
+function parseHslStrict(input) {
+	const trimmed = input.trim();
+	if (!trimmed) return {
+		value: null,
+		error: "Enter H (0–360), S (0–100%), L (0–100%)"
+	};
+	let body = trimmed;
+	const fnMatch = /^hsla?\(\s*(.+)\s*\)$/i.exec(trimmed);
+	if (fnMatch) body = fnMatch[1];
+	else if (/^hsl/i.test(trimmed)) return {
+		value: null,
+		error: "Finish hsl(h, s%, l%) with closing parenthesis"
+	};
+	const parts = body.split(/[\s,/]+/).map((p) => p.trim()).filter(Boolean);
+	if (parts.length !== 3) return {
+		value: null,
+		error: "Provide exactly 3 values: H (0–360), S%, L%"
+	};
+	const hMatch = /^(-?\d+(?:\.\d+)?)(?:deg)?$/i.exec(parts[0]);
+	const sMatch = /^(-?\d+(?:\.\d+)?)%?$/.exec(parts[1]);
+	const lMatch = /^(-?\d+(?:\.\d+)?)%?$/.exec(parts[2]);
+	if (!hMatch || !sMatch || !lMatch) return {
+		value: null,
+		error: "Use numeric H, S%, L% (e.g. 86, 74%, 57%)"
+	};
+	const h = Number(hMatch[1]);
+	const s = Number(sMatch[1]);
+	const l = Number(lMatch[1]);
+	if (h < 0 || h > 360) return {
+		value: null,
+		error: "Hue (H) must be between 0° and 360°"
+	};
+	if (s < 0 || s > 100 || l < 0 || l > 100) return {
+		value: null,
+		error: "Saturation (S) and Lightness (L) must be 0–100%"
+	};
+	return { value: {
+		h: (Math.round(h) % 360 + 360) % 360,
+		s: Math.round(s),
+		l: Math.round(l)
+	} };
+}
+function detectAndParseColor(input) {
+	const trimmed = input.trim();
+	if (!trimmed) return null;
+	if (/^rgba?\(/i.test(trimmed)) {
+		const res = parseRgbStrict(trimmed);
+		if (res.value) return {
+			hex: rgbToHex(res.value),
+			rgb: res.value,
+			hsl: rgbToHsl(res.value),
+			detectedFormat: "RGB"
+		};
+		return null;
+	}
+	if (/^hsla?\(/i.test(trimmed)) {
+		const res = parseHslStrict(trimmed);
+		if (res.value) {
+			const hex = hslToHex(res.value);
+			return {
+				hex,
+				rgb: hexToRgb(hex),
+				hsl: res.value,
+				detectedFormat: "HSL"
+			};
+		}
+		return null;
+	}
+	if (trimmed.startsWith("#") || /^[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/.test(trimmed)) {
+		const res = parseHexStrict(trimmed);
+		if (res.value) {
+			const rgb = hexToRgb(res.value);
+			return {
+				hex: res.value,
+				rgb,
+				hsl: rgbToHsl(rgb),
+				detectedFormat: "HEX"
+			};
+		}
+	}
+	if (trimmed.includes("%") || /deg/i.test(trimmed)) {
+		const res = parseHslStrict(trimmed);
+		if (res.value) {
+			const hex = hslToHex(res.value);
+			return {
+				hex,
+				rgb: hexToRgb(hex),
+				hsl: res.value,
+				detectedFormat: "HSL"
+			};
+		}
+	}
+	const rgbRes = parseRgbStrict(trimmed);
+	if (rgbRes.value) return {
+		hex: rgbToHex(rgbRes.value),
+		rgb: rgbRes.value,
+		hsl: rgbToHsl(rgbRes.value),
+		detectedFormat: "RGB"
+	};
+	return null;
+}
+function getRelativeLuminance(hexInput) {
+	const { r, g, b } = hexToRgb(hexInput);
+	const toLinear = (c) => {
+		const srgb = clamp(c, 0, 255) / 255;
+		return srgb <= .03928 ? srgb / 12.92 : Math.pow((srgb + .055) / 1.055, 2.4);
+	};
+	return .2126 * toLinear(r) + .7152 * toLinear(g) + .0722 * toLinear(b);
+}
+function getContrastRatio(hexA, hexB) {
+	const l1 = getRelativeLuminance(hexA);
+	const l2 = getRelativeLuminance(hexB);
+	const lighter = Math.max(l1, l2);
+	const darker = Math.min(l1, l2);
+	return Math.round((lighter + .05) / (darker + .05) * 100) / 100;
+}
+function loadFavoriteColors() {
+	try {
+		const raw = localStorage.getItem(COLOR_STUDIO_FAVORITES_KEY);
+		if (!raw) return [];
+		const parsed = JSON.parse(raw);
+		if (!Array.isArray(parsed)) return [];
+		return parsed.filter((item) => Boolean(item) && typeof item.id === "string" && typeof item.hex === "string" && typeof item.createdAt === "number");
+	} catch {
+		return [];
+	}
+}
+function saveFavoriteColors(items) {
+	try {
+		localStorage.setItem(COLOR_STUDIO_FAVORITES_KEY, JSON.stringify(items));
+	} catch {}
+}
+async function copyColorCode(text) {
+	try {
+		if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+			await navigator.clipboard.writeText(text);
+			return true;
+		}
+	} catch {}
+	try {
+		const textarea = document.createElement("textarea");
+		textarea.value = text;
+		textarea.setAttribute("readonly", "true");
+		textarea.style.position = "fixed";
+		textarea.style.opacity = "0";
+		document.body.appendChild(textarea);
+		textarea.select();
+		const ok = document.execCommand("copy");
+		document.body.removeChild(textarea);
+		return ok;
+	} catch {
+		return false;
+	}
+}
+// src/pages/ColorStudioPage.tsx
+var STUDIO_CARDS = [
+	{
+		id: "picker",
+		name: "Color Picker",
+		subtitle: "Visual canvas, HEX, RGB & HSL",
+		Icon: Pipette,
+		iconClass: "bg-accent-100 text-accent-700 dark:bg-accent-900 dark:text-accent-300"
+	},
+	{
+		id: "palette",
+		name: "Palette Generator",
+		subtitle: "Complementary, triadic & mono",
+		Icon: Palette,
+		iconClass: "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/50 dark:text-fuchsia-300"
+	},
+	{
+		id: "gradient",
+		name: "Gradient Maker",
+		subtitle: "Multi-stop linear & radial CSS",
+		Icon: Layers,
+		iconClass: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300"
+	},
+	{
+		id: "mixer",
+		name: "Color Mixer",
+		subtitle: "Blend two colors by ratio",
+		Icon: Blend,
+		iconClass: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300"
+	},
+	{
+		id: "shades",
+		name: "Color Shades",
+		subtitle: "Light tints & dark shade steps",
+		Icon: SunMoon,
+		iconClass: "bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300"
+	},
+	{
+		id: "converter",
+		name: "Color Converter",
+		subtitle: "Convert HEX, RGB & HSL live",
+		Icon: ArrowLeftRight,
+		iconClass: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"
+	},
+	{
+		id: "random",
+		name: "Random Colors",
+		subtitle: "Vibrant, pastel & deep generator",
+		Icon: Shuffle,
+		iconClass: "bg-violet-50 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300"
+	},
+	{
+		id: "favorites",
+		name: "Favorite Colors",
+		subtitle: "Saved offline color library",
+		Icon: Heart,
+		iconClass: "bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300"
+	}
+];
+var HARMONY_OPTIONS = [
+	{
+		id: "complementary",
+		label: "Complementary"
+	},
+	{
+		id: "analogous",
+		label: "Analogous"
+	},
+	{
+		id: "triadic",
+		label: "Triadic"
+	},
+	{
+		id: "split-complementary",
+		label: "Split"
+	},
+	{
+		id: "tetradic",
+		label: "Tetradic"
+	},
+	{
+		id: "monochromatic",
+		label: "Shades"
+	}
+];
+var PRESET_SWATCHES = [
+	"#9CE23F",
+	"#111311",
+	"#2563EB",
+	"#7C3AED",
+	"#EC4899",
+	"#EF4444",
+	"#F59E0B",
+	"#10B981",
+	"#06B6D4",
+	"#FFFFFF"
+];
+var ColorStudioPage = () => {
+	const [activeTool, setActiveTool] = (0, import_react.useState)("hub");
+	useRegisterBackHandler(activeTool !== "hub", () => setActiveTool("hub"));
+	const [activeHex, setActiveHex] = (0, import_react.useState)("#9CE23F");
+	const [copiedKey, setCopiedKey] = (0, import_react.useState)(null);
+	const copyTimerRef = (0, import_react.useRef)(null);
+	const [favorites, setFavorites] = (0, import_react.useState)(() => loadFavoriteColors());
+	const [harmony, setHarmony] = (0, import_react.useState)("analogous");
+	const [gradientType, setGradientType] = (0, import_react.useState)("linear");
+	const [gradientAngle, setGradientAngle] = (0, import_react.useState)(135);
+	const [gradientStops, setGradientStops] = (0, import_react.useState)([
+		"#9CE23F",
+		"#10B981",
+		"#2563EB"
+	]);
+	const [mixColorA, setMixColorA] = (0, import_react.useState)("#9CE23F");
+	const [mixColorB, setMixColorB] = (0, import_react.useState)("#7C3AED");
+	const [mixRatio, setMixRatio] = (0, import_react.useState)(50);
+	const [convQuickInput, setConvQuickInput] = (0, import_react.useState)("");
+	const [convDetectedLabel, setConvDetectedLabel] = (0, import_react.useState)("");
+	const [convQuickError, setConvQuickError] = (0, import_react.useState)("");
+	const [convHexInput, setConvHexInput] = (0, import_react.useState)("#9CE23F");
+	const [convRgbInput, setConvRgbInput] = (0, import_react.useState)("156, 226, 63");
+	const [convHslInput, setConvHslInput] = (0, import_react.useState)("86, 74%, 57%");
+	const [convHexError, setConvHexError] = (0, import_react.useState)("");
+	const [convRgbError, setConvRgbError] = (0, import_react.useState)("");
+	const [convHslError, setConvHslError] = (0, import_react.useState)("");
+	const [randomMood, setRandomMood] = (0, import_react.useState)("all");
+	const [randomHeroHex, setRandomHeroHex] = (0, import_react.useState)(() => generateRandomHex("vibrant"));
+	const [randomBatch, setRandomBatch] = (0, import_react.useState)(() => Array.from({ length: 6 }, () => generateRandomHex("all")));
+	const svCanvasRef = (0, import_react.useRef)(null);
+	const isDraggingSvRef = (0, import_react.useRef)(false);
+	const eyeDropperSupported = typeof window !== "undefined" && "EyeDropper" in window;
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+		};
+	}, []);
+	const syncConverterInputsFromHex = (0, import_react.useCallback)((hex) => {
+		const rgb = hexToRgb(hex);
+		const hsl = rgbToHsl(rgb);
+		setConvHexInput(hex);
+		setConvRgbInput(`${rgb.r}, ${rgb.g}, ${rgb.b}`);
+		setConvHslInput(`${hsl.h}, ${hsl.s}%, ${hsl.l}%`);
+		setConvHexError("");
+		setConvRgbError("");
+		setConvHslError("");
+	}, []);
+	const applyStudioColor = (0, import_react.useCallback)((hex) => {
+		const normalized = normalizeHex(hex);
+		if (!normalized) return;
+		setActiveHex(normalized);
+		syncConverterInputsFromHex(normalized);
+	}, [syncConverterInputsFromHex]);
+	const handleCopy = (0, import_react.useCallback)(async (text, keyId) => {
+		if (!await copyColorCode(text)) return;
+		setCopiedKey(keyId);
+		if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+		copyTimerRef.current = window.setTimeout(() => {
+			copyTimerRef.current = null;
+			setCopiedKey((curr) => curr === keyId ? null : curr);
+		}, 1800);
+	}, []);
+	const isFavoriteHex = (0, import_react.useCallback)((hex) => {
+		const normalized = normalizeHex(hex) || hex.toUpperCase();
+		return favorites.some((f) => f.hex.toUpperCase() === normalized);
+	}, [favorites]);
+	const toggleFavoriteHex = (0, import_react.useCallback)((hex) => {
+		const normalized = normalizeHex(hex);
+		if (!normalized) return;
+		setFavorites((prev) => {
+			const next = prev.some((item) => item.hex.toUpperCase() === normalized) ? prev.filter((item) => item.hex.toUpperCase() !== normalized) : [{
+				id: `fav_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+				hex: normalized,
+				createdAt: Date.now()
+			}, ...prev];
+			saveFavoriteColors(next);
+			return next;
+		});
+	}, []);
+	const clearAllFavorites = (0, import_react.useCallback)(() => {
+		setFavorites([]);
+		saveFavoriteColors([]);
+	}, []);
+	const activeRgb = (0, import_react.useMemo)(() => hexToRgb(activeHex), [activeHex]);
+	const activeHsl = (0, import_react.useMemo)(() => rgbToHsl(activeRgb), [activeRgb]);
+	const activeHsv = (0, import_react.useMemo)(() => rgbToHsv(activeRgb), [activeRgb]);
+	const activeRgbStr = (0, import_react.useMemo)(() => formatRgbString(activeRgb), [activeRgb]);
+	const activeHslStr = (0, import_react.useMemo)(() => formatHslString(activeHsl), [activeHsl]);
+	const activeIsLight = (0, import_react.useMemo)(() => isLightColor(activeHex), [activeHex]);
+	const updateFromSvPointer = (0, import_react.useCallback)((clientX, clientY) => {
+		const el = svCanvasRef.current;
+		if (!el) return;
+		const rect = el.getBoundingClientRect();
+		if (rect.width <= 0 || rect.height <= 0) return;
+		const s = clamp((clientX - rect.left) / rect.width * 100, 0, 100);
+		const v = clamp((1 - (clientY - rect.top) / rect.height) * 100, 0, 100);
+		applyStudioColor(hsvToHex({
+			h: activeHsv.h,
+			s,
+			v
+		}));
+	}, [activeHsv.h, applyStudioColor]);
+	const handleEyeDropper = async () => {
+		if (!eyeDropperSupported) return;
+		try {
+			const EyeDropperCtor = window.EyeDropper;
+			const result = await new EyeDropperCtor().open();
+			if (result?.sRGBHex) applyStudioColor(result.sRGBHex);
+		} catch {}
+	};
+	const paletteColors = (0, import_react.useMemo)(() => generatePalette(activeHex, harmony), [activeHex, harmony]);
+	const gradientCssValue = (0, import_react.useMemo)(() => {
+		const stops = gradientStops.join(", ");
+		if (gradientType === "radial") return `radial-gradient(circle, ${stops})`;
+		return `linear-gradient(${gradientAngle}deg, ${stops})`;
+	}, [
+		gradientType,
+		gradientAngle,
+		gradientStops
+	]);
+	const mixedHex = (0, import_react.useMemo)(() => mixColors(mixColorA, mixColorB, mixRatio), [
+		mixColorA,
+		mixColorB,
+		mixRatio
+	]);
+	const mixedRgb = (0, import_react.useMemo)(() => hexToRgb(mixedHex), [mixedHex]);
+	const mixedHsl = (0, import_react.useMemo)(() => rgbToHsl(mixedRgb), [mixedRgb]);
+	const shadeSteps = (0, import_react.useMemo)(() => generateLightAndDarkShades(activeHex), [activeHex]);
+	const handleConverterQuickChange = (val) => {
+		setConvQuickInput(val);
+		if (!val.trim()) {
+			setConvDetectedLabel("");
+			setConvQuickError("");
+			return;
+		}
+		const detected = detectAndParseColor(val);
+		if (detected) {
+			setActiveHex(detected.hex);
+			setConvHexInput(detected.hex);
+			setConvRgbInput(`${detected.rgb.r}, ${detected.rgb.g}, ${detected.rgb.b}`);
+			setConvHslInput(`${detected.hsl.h}, ${detected.hsl.s}%, ${detected.hsl.l}%`);
+			setConvHexError("");
+			setConvRgbError("");
+			setConvHslError("");
+			setConvQuickError("");
+			setConvDetectedLabel(`Detected ${detected.detectedFormat}`);
+		} else {
+			setConvDetectedLabel("");
+			setConvQuickError("Paste a valid HEX (#9CE23F), RGB (156, 226, 63), or HSL (86, 74%, 57%)");
+		}
+	};
+	const handleConverterHexChange = (val) => {
+		setConvHexInput(val);
+		const parsed = parseHexStrict(val);
+		if (parsed.value) {
+			const rgb = hexToRgb(parsed.value);
+			const hsl = rgbToHsl(rgb);
+			setActiveHex(parsed.value);
+			setConvRgbInput(`${rgb.r}, ${rgb.g}, ${rgb.b}`);
+			setConvHslInput(`${hsl.h}, ${hsl.s}%, ${hsl.l}%`);
+			setConvHexError("");
+			setConvRgbError("");
+			setConvHslError("");
+		} else setConvHexError(parsed.error || "Enter a valid HEX code");
+	};
+	const handleConverterRgbChange = (val) => {
+		setConvRgbInput(val);
+		const parsed = parseRgbStrict(val);
+		if (parsed.value) {
+			const hex = rgbToHex(parsed.value);
+			const hsl = rgbToHsl(parsed.value);
+			setActiveHex(hex);
+			setConvHexInput(hex);
+			setConvHslInput(`${hsl.h}, ${hsl.s}%, ${hsl.l}%`);
+			setConvHexError("");
+			setConvRgbError("");
+			setConvHslError("");
+		} else setConvRgbError(parsed.error || "Enter R, G, B values between 0 and 255");
+	};
+	const handleConverterRgbChannelChange = (channel, rawValue) => {
+		const safeVal = Number.isFinite(rawValue) ? clamp(Math.round(rawValue), 0, 255) : 0;
+		const nextRgb = {
+			...activeRgb,
+			[channel]: safeVal
+		};
+		const hex = rgbToHex(nextRgb);
+		const hsl = rgbToHsl(nextRgb);
+		setActiveHex(hex);
+		setConvHexInput(hex);
+		setConvRgbInput(`${nextRgb.r}, ${nextRgb.g}, ${nextRgb.b}`);
+		setConvHslInput(`${hsl.h}, ${hsl.s}%, ${hsl.l}%`);
+		setConvHexError("");
+		setConvRgbError("");
+		setConvHslError("");
+	};
+	const handleConverterHslChange = (val) => {
+		setConvHslInput(val);
+		const parsed = parseHslStrict(val);
+		if (parsed.value) {
+			const hex = hslToHex(parsed.value);
+			const rgb = hexToRgb(hex);
+			setActiveHex(hex);
+			setConvHexInput(hex);
+			setConvRgbInput(`${rgb.r}, ${rgb.g}, ${rgb.b}`);
+			setConvHexError("");
+			setConvRgbError("");
+			setConvHslError("");
+		} else setConvHslError(parsed.error || "Enter H (0–360), S (0–100%), L (0–100%)");
+	};
+	const handleConverterHslChannelChange = (channel, rawValue) => {
+		const maxVal = channel === "h" ? 360 : 100;
+		const safeVal = Number.isFinite(rawValue) ? clamp(Math.round(rawValue), 0, maxVal) : 0;
+		const nextHsl = {
+			...activeHsl,
+			[channel]: channel === "h" ? safeVal % 360 : safeVal
+		};
+		const hex = hslToHex(nextHsl);
+		const rgb = hexToRgb(hex);
+		setActiveHex(hex);
+		setConvHexInput(hex);
+		setConvRgbInput(`${rgb.r}, ${rgb.g}, ${rgb.b}`);
+		setConvHslInput(`${nextHsl.h}, ${nextHsl.s}%, ${nextHsl.l}%`);
+		setConvHexError("");
+		setConvRgbError("");
+		setConvHslError("");
+	};
+	const handleRegenerateRandom = (mood = randomMood) => {
+		setRandomHeroHex(generateRandomHex(mood));
+		setRandomBatch(Array.from({ length: 6 }, () => generateRandomHex(mood)));
+	};
+	const renderCopyRow = (label, value, copyId) => {
+		const copied = copiedKey === copyId;
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] px-3.5 py-2.5 flex items-center justify-between gap-2.5",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "min-w-0",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[11px] font-bold text-[#646A63] dark:text-[#9BA399]",
+					children: label
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs sm:text-sm font-extrabold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] truncate",
+					children: value
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				type: "button",
+				onClick: () => void handleCopy(value, copyId),
+				"aria-label": `Copy ${label}`,
+				className: `shrink-0 min-h-[36px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer ${copied ? "bg-accent-300 text-[#111311]" : "bg-white dark:bg-[#151815] text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/10"}`,
+				children: [copied ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copied ? "Copied" : "Copy" })]
+			})]
+		});
+	};
+	if (activeTool === "hub") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-5",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+			className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06]",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-4 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-16 w-16 shrink-0 rounded-2xl shadow-md border border-black/10 dark:border-white/15 flex items-center justify-center",
+						style: { backgroundColor: activeHex },
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: `h-7 w-7 ${activeIsLight ? "text-[#111311]" : "text-white"}` })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xs font-bold text-accent-600 dark:text-accent-300",
+								children: [
+									"100% Offline Color Tools · ",
+									favorites.length,
+									" Saved"
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+								className: "mt-0.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111311] dark:text-[#F4F6F3]",
+								children: "Color Studio"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "mt-0.5 text-xs sm:text-sm font-mono-tabular text-[#646A63] dark:text-[#9BA399] truncate",
+								children: [
+									"Active: ",
+									activeHex,
+									" · ",
+									activeRgbStr
+								]
+							})
+						]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => applyStudioColor(generateRandomHex("vibrant")),
+						className: "min-h-[42px] px-4 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] text-xs sm:text-sm font-bold text-[#111311] dark:text-[#F4F6F3] inline-flex items-center gap-1.5 hover:bg-[#EAECE6] dark:hover:bg-[#262C24] active:scale-95 transition cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4 text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Random" })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => toggleFavoriteHex(activeHex),
+						"aria-label": "Favorite active color",
+						className: `h-[42px] w-[42px] rounded-2xl flex items-center justify-center transition active:scale-95 cursor-pointer ${isFavoriteHex(activeHex) ? "bg-rose-500 text-white shadow-sm" : "bg-[#F4F5F2] dark:bg-[#1E221D] text-[#646A63] dark:text-[#9BA399]"}`,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4 w-4 ${isFavoriteHex(activeHex) ? "fill-current" : ""}` })
+					})]
+				})]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+			className: "grid grid-cols-2 sm:grid-cols-4 gap-3.5",
+			children: STUDIO_CARDS.map((card, idx) => {
+				const Icon = card.Icon;
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
+					type: "button",
+					initial: {
+						opacity: 0,
+						y: 10
+					},
+					animate: {
+						opacity: 1,
+						y: 0
+					},
+					transition: {
+						delay: idx * .025,
+						duration: .2
+					},
+					whileHover: { y: -2 },
+					whileTap: { scale: .97 },
+					onClick: () => setActiveTool(card.id),
+					className: "group rounded-3xl bg-white dark:bg-[#151815] p-4 sm:p-5 text-left shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] hover:border-accent-400/70 transition cursor-pointer flex flex-col justify-between min-h-[144px]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: `h-11 w-11 rounded-2xl flex items-center justify-center ${card.iconClass}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-5 w-5" })
+						}), card.id === "favorites" && favorites.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 px-2 py-0.5 text-[11px] font-extrabold font-mono-tabular",
+							children: favorites.length
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-sm sm:text-base font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: card.name
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-0.5 text-xs text-[#646A63] dark:text-[#9BA399] line-clamp-2",
+							children: card.subtitle
+						})]
+					})]
+				}, card.id);
+			})
+		})]
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center justify-between gap-2.5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => setActiveTool("hub"),
+					className: "min-h-[42px] px-4 rounded-2xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/[0.08] text-xs sm:text-sm font-bold text-[#111311] dark:text-[#F4F6F3] inline-flex items-center gap-2 hover:border-accent-400 transition cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeft, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Color Studio" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-0.5",
+					children: STUDIO_CARDS.map((item) => {
+						const active = activeTool === item.id;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setActiveTool(item.id),
+							className: `min-h-[36px] px-3 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${active ? "bg-accent-300 text-[#111311] shadow-xs" : "bg-white dark:bg-[#151815] text-[#646A63] dark:text-[#9BA399] border border-black/[0.05] dark:border-white/[0.08]"}`,
+							children: item.name
+						}, item.id);
+					})
+				})]
+			}),
+			activeTool === "picker" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3 border border-black/10 dark:border-white/10 transition-colors",
+							style: { backgroundColor: activeHex },
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: activeIsLight ? "text-[#111311]" : "text-white",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-bold opacity-80",
+										children: "Live Color Preview"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-0.5 text-2xl sm:text-3xl font-extrabold font-mono-tabular",
+										children: activeHex
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "mt-1 text-xs font-semibold opacity-85 font-mono-tabular",
+										children: [
+											activeRgbStr,
+											" · ",
+											activeHslStr
+										]
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => applyStudioColor(generateRandomHex("all")),
+									className: "min-h-[40px] px-3.5 rounded-xl bg-black/20 hover:bg-black/30 backdrop-blur-xs text-white text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Random" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => toggleFavoriteHex(activeHex),
+									"aria-label": "Toggle favorite color",
+									className: `min-h-[40px] px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer ${isFavoriteHex(activeHex) ? "bg-rose-500 text-white shadow-sm" : "bg-black/20 hover:bg-black/30 backdrop-blur-xs text-white"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-3.5 w-3.5 ${isFavoriteHex(activeHex) ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isFavoriteHex(activeHex) ? "Saved" : "Favorite" })]
+								})]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							ref: svCanvasRef,
+							onPointerDown: (e) => {
+								isDraggingSvRef.current = true;
+								e.currentTarget.setPointerCapture(e.pointerId);
+								updateFromSvPointer(e.clientX, e.clientY);
+							},
+							onPointerMove: (e) => {
+								if (!isDraggingSvRef.current) return;
+								updateFromSvPointer(e.clientX, e.clientY);
+							},
+							onPointerUp: () => {
+								isDraggingSvRef.current = false;
+							},
+							onPointerCancel: () => {
+								isDraggingSvRef.current = false;
+							},
+							style: { backgroundColor: `hsl(${activeHsv.h}, 100%, 50%)` },
+							className: "relative h-52 sm:h-60 w-full rounded-2xl overflow-hidden cursor-crosshair touch-none select-none border border-black/10 dark:border-white/10",
+							role: "slider",
+							"aria-label": "Pick saturation and brightness",
+							"aria-valuetext": activeHex,
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "absolute inset-0",
+									style: { background: "linear-gradient(to right, #FFFFFF, rgba(255,255,255,0))" }
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "absolute inset-0",
+									style: { background: "linear-gradient(to top, #000000, rgba(0,0,0,0))" }
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "pointer-events-none absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1.5px_rgba(0,0,0,0.45)]",
+									style: {
+										left: `${activeHsv.s}%`,
+										top: `${100 - activeHsv.v}%`,
+										backgroundColor: activeHex
+									}
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between text-xs font-bold text-[#646A63] dark:text-[#9BA399]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+									"Hue (",
+									activeHsv.h,
+									"°)"
+								] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										className: "inline-flex items-center gap-1.5 rounded-xl bg-[#F4F5F2] dark:bg-[#1E221D] px-3 py-1.5 text-xs font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "color",
+											value: activeHex,
+											onChange: (e) => applyStudioColor(e.target.value),
+											className: "h-4 w-4 rounded border-0 bg-transparent p-0 cursor-pointer",
+											"aria-label": "System color picker"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "System Picker" })]
+									}), eyeDropperSupported && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => void handleEyeDropper(),
+										className: "inline-flex items-center gap-1.5 rounded-xl bg-[#F4F5F2] dark:bg-[#1E221D] px-3 py-1.5 text-xs font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pipette, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Screen Pick" })]
+									})]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "range",
+								min: 0,
+								max: 359,
+								value: activeHsv.h,
+								onChange: (e) => applyStudioColor(hsvToHex({
+									h: Number(e.target.value),
+									s: activeHsv.s,
+									v: activeHsv.v
+								})),
+								"aria-label": "Hue angle",
+								style: { background: "linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)" },
+								className: "w-full h-3.5 rounded-full appearance-none cursor-pointer"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: PRESET_SWATCHES.map((swatch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => applyStudioColor(swatch),
+								"aria-label": `Select color ${swatch}`,
+								className: `h-8 w-8 rounded-xl border transition active:scale-90 cursor-pointer ${activeHex === swatch ? "ring-2 ring-accent-400 ring-offset-2 dark:ring-offset-[#151815] border-black/20" : "border-black/15 dark:border-white/20"}`,
+								style: { backgroundColor: swatch }
+							}, swatch))
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-base font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "Color Codes & Fine Sliders"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",
+							children: [
+								renderCopyRow("HEX Color", activeHex, "picker-hex"),
+								renderCopyRow("RGB Color", activeRgbStr, "picker-rgb"),
+								renderCopyRow("HSL Color", activeHslStr, "picker-hsl")
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 md:grid-cols-2 gap-4 pt-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+									children: "RGB Channels"
+								}), [
+									"r",
+									"g",
+									"b"
+								].map((channel) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex justify-between text-xs font-semibold font-mono-tabular",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "uppercase text-[#646A63] dark:text-[#9BA399]",
+											children: channel
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: activeRgb[channel] })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "range",
+										min: 0,
+										max: 255,
+										value: activeRgb[channel],
+										onChange: (e) => applyStudioColor(rgbToHex({
+											...activeRgb,
+											[channel]: Number(e.target.value)
+										})),
+										className: "lime-range w-full h-1.5 rounded-full",
+										"aria-label": `RGB ${channel.toUpperCase()}`
+									})]
+								}, channel))]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+									children: "HSL Channels"
+								}), [
+									{
+										key: "h",
+										label: "Hue",
+										max: 360,
+										unit: "°"
+									},
+									{
+										key: "s",
+										label: "Saturation",
+										max: 100,
+										unit: "%"
+									},
+									{
+										key: "l",
+										label: "Lightness",
+										max: 100,
+										unit: "%"
+									}
+								].map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex justify-between text-xs font-semibold font-mono-tabular",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[#646A63] dark:text-[#9BA399]",
+											children: item.label
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [activeHsl[item.key], item.unit] })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "range",
+										min: 0,
+										max: item.max,
+										value: activeHsl[item.key],
+										onChange: (e) => applyStudioColor(hslToHex({
+											...activeHsl,
+											[item.key]: Number(e.target.value)
+										})),
+										className: "lime-range w-full h-1.5 rounded-full",
+										"aria-label": `HSL ${item.label}`
+									})]
+								}, item.key))]
+							})]
+						})
+					]
+				})]
+			}),
+			activeTool === "palette" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "Color Palette Generator"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+							children: "Generate harmonious palettes offline from any base color"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "inline-flex items-center gap-2 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] px-3 py-2 text-xs font-bold cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "color",
+									value: activeHex,
+									onChange: (e) => applyStudioColor(e.target.value),
+									className: "h-5 w-5 rounded border-0 bg-transparent cursor-pointer",
+									"aria-label": "Palette base color"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-mono-tabular",
+									children: activeHex
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => applyStudioColor(generateRandomHex("vibrant")),
+								className: "min-h-[40px] px-4 rounded-2xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs font-extrabold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Generate" })]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap gap-2",
+						children: HARMONY_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setHarmony(opt.id),
+							className: `min-h-[38px] px-3.5 rounded-2xl text-xs font-bold transition cursor-pointer ${harmony === opt.id ? "bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311]" : "bg-[#F4F5F2] dark:bg-[#1E221D] text-[#646A63] dark:text-[#9BA399]"}`,
+							children: opt.label
+						}, opt.id))
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-24 w-full rounded-2xl overflow-hidden flex border border-black/10 dark:border-white/10 shadow-sm",
+						children: paletteColors.map((hex, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex-1 h-full flex items-end justify-center p-2 transition-colors",
+							style: { backgroundColor: hex },
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `text-[10px] sm:text-xs font-extrabold font-mono-tabular ${isLightColor(hex) ? "text-[#111311]" : "text-white"}`,
+								children: hex
+							})
+						}, `${hex}-${idx}`))
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3",
+						children: paletteColors.map((hex, idx) => {
+							const rgbStr = formatRgbString(hexToRgb(hex));
+							const hslStr = formatHslString(hexToHsl(hex));
+							const fav = isFavoriteHex(hex);
+							const copyId = `pal-${idx}-${hex}`;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 space-y-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => applyStudioColor(hex),
+										className: "flex items-center gap-3 min-w-0 text-left cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "h-11 w-11 rounded-xl shrink-0 border border-black/10 dark:border-white/15 shadow-xs",
+											style: { backgroundColor: hex }
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-sm font-extrabold font-mono-tabular text-[#111311] dark:text-[#F4F6F3]",
+												children: hex
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399] truncate",
+												children: rgbStr
+											})]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => toggleFavoriteHex(hex),
+										"aria-label": `Favorite ${hex}`,
+										className: `h-9 w-9 rounded-xl flex items-center justify-center shrink-0 transition cursor-pointer ${fav ? "bg-rose-500 text-white" : "bg-white dark:bg-[#151815] text-[#646A63] dark:text-[#9BA399]"}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4 w-4 ${fav ? "fill-current" : ""}` })
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => void handleCopy(hex, `${copyId}-h`),
+											className: "flex-1 min-h-[34px] rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+											children: copiedKey === `${copyId}-h` ? "Copied!" : "Copy HEX"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => void handleCopy(rgbStr, `${copyId}-r`),
+											className: "flex-1 min-h-[34px] rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+											children: copiedKey === `${copyId}-r` ? "Copied!" : "Copy RGB"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => void handleCopy(hslStr, `${copyId}-l`),
+											className: "flex-1 min-h-[34px] rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+											children: copiedKey === `${copyId}-l` ? "Copied!" : "Copy HSL"
+										})
+									]
+								})]
+							}, `${hex}-${idx}`);
+						})
+					})
+				]
+			}),
+			activeTool === "gradient" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "Gradient Maker"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+							children: "Combine 2 or more colors into custom CSS gradients"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setGradientStops([
+								generateRandomHex("vibrant"),
+								generateRandomHex("vibrant"),
+								...gradientStops.length > 2 ? [generateRandomHex("vibrant")] : []
+							]),
+							className: "min-h-[40px] px-4 rounded-2xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs font-extrabold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Random Gradient" })]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-44 sm:h-52 w-full rounded-2xl border border-black/10 dark:border-white/10 shadow-inner",
+						style: { background: gradientCssValue }
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "inline-flex p-1 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D]",
+							children: ["linear", "radial"].map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setGradientType(t),
+								className: `min-h-[36px] px-4 rounded-xl text-xs font-bold capitalize transition cursor-pointer ${gradientType === t ? "bg-accent-300 text-[#111311]" : "text-[#646A63] dark:text-[#9BA399]"}`,
+								children: t
+							}, t))
+						}), gradientType === "linear" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex-1 min-w-[200px] flex items-center gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-xs font-bold font-mono-tabular text-[#646A63] dark:text-[#9BA399] whitespace-nowrap",
+								children: [
+									"Angle ",
+									gradientAngle,
+									"°"
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "range",
+								min: 0,
+								max: 360,
+								value: gradientAngle,
+								onChange: (e) => setGradientAngle(Number(e.target.value)),
+								className: "lime-range flex-1 h-1.5 rounded-full",
+								"aria-label": "Gradient angle"
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+								children: [
+									"Color Stops (",
+									gradientStops.length,
+									")"
+								]
+							}), gradientStops.length < 6 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setGradientStops((prev) => [...prev, generateRandomHex("vibrant")]),
+								className: "min-h-[34px] px-3 rounded-xl bg-[#F4F5F2] dark:bg-[#1E221D] text-xs font-bold text-[#111311] dark:text-[#F4F6F3] inline-flex items-center gap-1 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Add Color" })]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5",
+							children: gradientStops.map((stopHex, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] px-3.5 py-2.5 flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: "flex items-center gap-2.5 cursor-pointer min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "color",
+										value: stopHex,
+										onChange: (e) => {
+											const next = [...gradientStops];
+											next[index] = e.target.value.toUpperCase();
+											setGradientStops(next);
+										},
+										className: "h-8 w-8 rounded-lg border-0 bg-transparent cursor-pointer shrink-0",
+										"aria-label": `Gradient stop ${index + 1}`
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-xs font-extrabold font-mono-tabular text-[#111311] dark:text-[#F4F6F3]",
+										children: stopHex
+									})]
+								}), gradientStops.length > 2 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setGradientStops((prev) => prev.filter((_, i) => i !== index)),
+									"aria-label": `Remove stop ${index + 1}`,
+									className: "h-8 w-8 rounded-xl text-[#646A63] hover:text-red-500 flex items-center justify-center cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+								})]
+							}, index))
+						})]
+					}),
+					renderCopyRow("CSS Gradient Code", `background: ${gradientCssValue};`, "grad-css")
+				]
+			}),
+			activeTool === "mixer" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+						children: "Color Mixer"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+						children: "Blend two colors together at any ratio to create a new shade"
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 gap-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "flex items-center gap-3 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "color",
+									value: mixColorA,
+									onChange: (e) => setMixColorA(e.target.value.toUpperCase()),
+									className: "h-11 w-11 rounded-xl border-0 bg-transparent cursor-pointer",
+									"aria-label": "First mix color"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-[11px] font-bold text-[#646A63] dark:text-[#9BA399]",
+									children: [
+										"Color 1 (",
+										100 - mixRatio,
+										"%)"
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm font-extrabold font-mono-tabular text-[#111311] dark:text-[#F4F6F3]",
+									children: mixColorA
+								})] })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setMixColorA(generateRandomHex("vibrant")),
+								"aria-label": "Random Color 1",
+								className: "h-9 w-9 rounded-xl bg-white dark:bg-[#151815] flex items-center justify-center text-[#646A63] dark:text-[#9BA399] cursor-pointer",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" })
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 flex items-center justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								className: "flex items-center gap-3 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "color",
+									value: mixColorB,
+									onChange: (e) => setMixColorB(e.target.value.toUpperCase()),
+									className: "h-11 w-11 rounded-xl border-0 bg-transparent cursor-pointer",
+									"aria-label": "Second mix color"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "text-[11px] font-bold text-[#646A63] dark:text-[#9BA399]",
+									children: [
+										"Color 2 (",
+										mixRatio,
+										"%)"
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-sm font-extrabold font-mono-tabular text-[#111311] dark:text-[#F4F6F3]",
+									children: mixColorB
+								})] })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setMixColorB(generateRandomHex("vibrant")),
+								"aria-label": "Random Color 2",
+								className: "h-9 w-9 rounded-xl bg-white dark:bg-[#151815] flex items-center justify-center text-[#646A63] dark:text-[#9BA399] cursor-pointer",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" })
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex justify-between text-xs font-bold text-[#646A63] dark:text-[#9BA399]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mix Balance" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono-tabular",
+								children: [
+									100 - mixRatio,
+									"% / ",
+									mixRatio,
+									"%"
+								]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "range",
+							min: 0,
+							max: 100,
+							value: mixRatio,
+							onChange: (e) => setMixRatio(Number(e.target.value)),
+							className: "lime-range w-full h-2 rounded-full",
+							"aria-label": "Color mix ratio"
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 border border-black/10 dark:border-white/10",
+						style: { backgroundColor: mixedHex },
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: isLightColor(mixedHex) ? "text-[#111311]" : "text-white",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs font-bold opacity-80",
+								children: "Mixed Color Result"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-0.5 text-2xl font-extrabold font-mono-tabular",
+								children: mixedHex
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => applyStudioColor(mixedHex),
+								className: "min-h-[38px] px-3 rounded-xl bg-black/20 text-white text-xs font-bold cursor-pointer",
+								children: "Use in Picker"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => toggleFavoriteHex(mixedHex),
+								className: `min-h-[38px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${isFavoriteHex(mixedHex) ? "bg-rose-500 text-white" : "bg-black/20 text-white"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-3.5 w-3.5 ${isFavoriteHex(mixedHex) ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isFavoriteHex(mixedHex) ? "Saved" : "Favorite" })]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",
+						children: [
+							renderCopyRow("Mixed HEX", mixedHex, "mix-hex"),
+							renderCopyRow("Mixed RGB", formatRgbString(mixedRgb), "mix-rgb"),
+							renderCopyRow("Mixed HSL", formatHslString(mixedHsl), "mix-hsl")
+						]
+					})
+				]
+			}),
+			activeTool === "shades" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+						children: "Light & Dark Shades"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+						children: "Tints and darker shades generated locally from your color"
+					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							className: "inline-flex items-center gap-2 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] px-3 py-2 text-xs font-bold cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "color",
+								value: activeHex,
+								onChange: (e) => applyStudioColor(e.target.value),
+								className: "h-5 w-5 rounded border-0 bg-transparent cursor-pointer",
+								"aria-label": "Shades base color"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "font-mono-tabular",
+								children: activeHex
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => applyStudioColor(generateRandomHex("vibrant")),
+							className: "min-h-[40px] px-4 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] text-xs font-bold text-[#111311] dark:text-[#F4F6F3] inline-flex items-center gap-1.5 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Random" })]
+						})]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "space-y-2",
+					children: shadeSteps.map((step, idx) => {
+						const rgbStr = formatRgbString(hexToRgb(step.hex));
+						const fav = isFavoriteHex(step.hex);
+						const copyId = `shade-${idx}-${step.hex}`;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: `rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 border ${step.kind === "base" ? "bg-accent-50 dark:bg-accent-950/40 border-accent-400" : "bg-[#F4F5F2] dark:bg-[#1E221D] border-transparent"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => applyStudioColor(step.hex),
+								className: "flex items-center gap-3 text-left min-w-0 cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "h-10 w-14 rounded-xl shrink-0 border border-black/10 dark:border-white/15",
+									style: { backgroundColor: step.hex }
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs sm:text-sm font-extrabold font-mono-tabular text-[#111311] dark:text-[#F4F6F3]",
+										children: [step.hex, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "ml-2 text-[11px] font-sans font-semibold text-[#646A63] dark:text-[#9BA399]",
+											children: step.label
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
+										children: rgbStr
+									})]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => void handleCopy(step.hex, copyId),
+									className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-xs font-bold text-[#111311] dark:text-[#F4F6F3] inline-flex items-center gap-1 cursor-pointer",
+									children: [copiedKey === copyId ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 text-accent-600" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === copyId ? "Copied" : "Copy" })]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => toggleFavoriteHex(step.hex),
+									"aria-label": `Favorite shade ${step.hex}`,
+									className: `h-[34px] w-[34px] rounded-xl flex items-center justify-center cursor-pointer ${fav ? "bg-rose-500 text-white" : "bg-white dark:bg-[#151815] text-[#646A63] dark:text-[#9BA399]"}`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-3.5 w-3.5 ${fav ? "fill-current" : ""}` })
+								})]
+							})]
+						}, `${step.label}-${step.hex}`);
+					})
+				})]
+			}),
+			activeTool === "converter" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "Color Converter"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+							children: "Live HEX, RGB & HSL conversion with instant copy buttons"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => applyStudioColor(generateRandomHex("vibrant")),
+								className: "min-h-[42px] px-3.5 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] text-xs font-bold text-[#111311] dark:text-[#F4F6F3] inline-flex items-center gap-1.5 hover:bg-[#EAECE6] dark:hover:bg-[#262C24] active:scale-95 transition cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Random" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => void handleCopy(`HEX: ${activeHex}\nRGB: ${activeRgbStr}\nHSL: ${activeHslStr}`, "conv-all"),
+								className: "min-h-[42px] px-3.5 rounded-2xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs font-extrabold inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer",
+								children: [copiedKey === "conv-all" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-all" ? "Copied All" : "Copy All" })]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-black/10 dark:border-white/10",
+						style: { backgroundColor: activeHex },
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: activeIsLight ? "text-[#111311]" : "text-white",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-bold opacity-80",
+									children: "Live Converted Color"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-2xl sm:text-3xl font-extrabold font-mono-tabular tracking-tight",
+									children: activeHex
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "mt-1 text-xs font-mono-tabular opacity-90",
+									children: [
+										activeRgbStr,
+										" · ",
+										activeHslStr
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "mt-1 text-[11px] font-semibold font-mono-tabular opacity-80",
+									children: [
+										"Contrast vs White ",
+										getContrastRatio(activeHex, "#FFFFFF"),
+										":1 · vs Dark",
+										" ",
+										getContrastRatio(activeHex, "#111311"),
+										":1"
+									]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+									className: `min-h-[42px] px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${activeIsLight ? "bg-black/10 text-[#111311]" : "bg-white/20 text-white"}`,
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pipette, { className: "h-3.5 w-3.5" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pick" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "color",
+											value: activeHex,
+											onChange: (e) => {
+												setConvQuickInput("");
+												setConvDetectedLabel("");
+												setConvQuickError("");
+												applyStudioColor(e.target.value);
+											},
+											className: "sr-only"
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => void handleCopy(activeHex, "conv-banner-hex"),
+									className: `min-h-[42px] px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${activeIsLight ? "bg-black/10 text-[#111311]" : "bg-white/20 text-white"}`,
+									children: [copiedKey === "conv-banner-hex" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-banner-hex" ? "Copied" : "Copy" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => toggleFavoriteHex(activeHex),
+									className: `min-h-[42px] px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${isFavoriteHex(activeHex) ? "bg-rose-500 text-white" : activeIsLight ? "bg-black/10 text-[#111311]" : "bg-white/20 text-white"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-3.5 w-3.5 ${isFavoriteHex(activeHex) ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isFavoriteHex(activeHex) ? "Saved" : "Save" })]
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 sm:p-4 space-y-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "conv-quick-input",
+									className: "text-xs font-bold text-[#111311] dark:text-[#F4F6F3]",
+									children: "Quick Paste (Auto-Detect HEX, RGB or HSL)"
+								}), convDetectedLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-bold text-accent-700 dark:text-accent-300",
+									children: convDetectedLabel
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									id: "conv-quick-input",
+									type: "text",
+									value: convQuickInput,
+									onChange: (e) => handleConverterQuickChange(e.target.value),
+									placeholder: "Paste #FF5733, rgb(255, 87, 51), or hsl(11, 100%, 60%)",
+									className: "flex-1 min-w-0 min-h-[44px] rounded-xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/10 px-3.5 text-sm font-semibold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] focus:outline-none focus:ring-2 focus:ring-accent-400"
+								}), convQuickInput && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										setConvQuickInput("");
+										setConvDetectedLabel("");
+										setConvQuickError("");
+									},
+									"aria-label": "Clear quick paste",
+									className: "min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/10 text-[#646A63] dark:text-[#9BA399] flex items-center justify-center cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+								})]
+							}),
+							convQuickError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs font-semibold text-rose-600 dark:text-rose-400",
+								children: convQuickError
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-3.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "conv-hex-input",
+											className: "text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+											children: "HEX Color Code"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
+											children: "3 or 6 digit hex"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col sm:flex-row gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "conv-hex-input",
+											type: "text",
+											value: convHexInput,
+											onChange: (e) => handleConverterHexChange(e.target.value),
+											placeholder: "#9CE23F",
+											className: `flex-1 min-w-0 min-h-[46px] rounded-xl bg-white dark:bg-[#151815] border px-3.5 text-sm font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] focus:outline-none focus:ring-2 ${convHexError ? "border-rose-400 focus:ring-rose-400" : "border-black/[0.06] dark:border-white/10 focus:ring-accent-400"}`
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex gap-2 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void handleCopy(activeHex, "conv-hex"),
+												className: "flex-1 sm:flex-none min-h-[46px] px-4 rounded-xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer",
+												children: [copiedKey === "conv-hex" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-hex" ? "Copied" : "Copy #HEX" })]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void handleCopy(activeHex.slice(1), "conv-hex-raw"),
+												className: "min-h-[46px] px-3.5 rounded-xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/10 text-xs font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] inline-flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer",
+												children: [copiedKey === "conv-hex-raw" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-hex-raw" ? "Copied" : "No #" })]
+											})]
+										})]
+									}),
+									convHexError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-semibold text-rose-600 dark:text-rose-400",
+										children: convHexError
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "conv-rgb-input",
+											className: "text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+											children: "RGB Color Values"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
+											children: "0 – 255 per channel"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col sm:flex-row gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "conv-rgb-input",
+											type: "text",
+											value: convRgbInput,
+											onChange: (e) => handleConverterRgbChange(e.target.value),
+											placeholder: "156, 226, 63",
+											className: `flex-1 min-w-0 min-h-[46px] rounded-xl bg-white dark:bg-[#151815] border px-3.5 text-sm font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] focus:outline-none focus:ring-2 ${convRgbError ? "border-rose-400 focus:ring-rose-400" : "border-black/[0.06] dark:border-white/10 focus:ring-accent-400"}`
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex gap-2 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void handleCopy(activeRgbStr, "conv-rgb"),
+												className: "flex-1 sm:flex-none min-h-[46px] px-4 rounded-xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer",
+												children: [copiedKey === "conv-rgb" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-rgb" ? "Copied" : "Copy rgb()" })]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void handleCopy(`${activeRgb.r}, ${activeRgb.g}, ${activeRgb.b}`, "conv-rgb-raw"),
+												className: "min-h-[46px] px-3.5 rounded-xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/10 text-xs font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] inline-flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer",
+												children: [copiedKey === "conv-rgb-raw" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-rgb-raw" ? "Copied" : "Values" })]
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-3 gap-2",
+										children: [
+											{
+												key: "r",
+												label: "Red (R)"
+											},
+											{
+												key: "g",
+												label: "Green (G)"
+											},
+											{
+												key: "b",
+												label: "Blue (B)"
+											}
+										].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: `conv-ch-${ch.key}`,
+											className: "block text-[11px] font-bold text-[#646A63] dark:text-[#9BA399] mb-1",
+											children: ch.label
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: `conv-ch-${ch.key}`,
+											type: "number",
+											min: 0,
+											max: 255,
+											value: activeRgb[ch.key],
+											onChange: (e) => handleConverterRgbChannelChange(ch.key, Number(e.target.value)),
+											className: "w-full min-h-[42px] rounded-xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/10 px-3 text-sm font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] focus:outline-none focus:ring-2 focus:ring-accent-400"
+										})] }, ch.key))
+									}),
+									convRgbError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-semibold text-rose-600 dark:text-rose-400",
+										children: convRgbError
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: "conv-hsl-input",
+											className: "text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+											children: "HSL Color Values"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
+											children: "H 0–360° · S & L 0–100%"
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-col sm:flex-row gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: "conv-hsl-input",
+											type: "text",
+											value: convHslInput,
+											onChange: (e) => handleConverterHslChange(e.target.value),
+											placeholder: "86, 74%, 57%",
+											className: `flex-1 min-w-0 min-h-[46px] rounded-xl bg-white dark:bg-[#151815] border px-3.5 text-sm font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] focus:outline-none focus:ring-2 ${convHslError ? "border-rose-400 focus:ring-rose-400" : "border-black/[0.06] dark:border-white/10 focus:ring-accent-400"}`
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex gap-2 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void handleCopy(activeHslStr, "conv-hsl"),
+												className: "flex-1 sm:flex-none min-h-[46px] px-4 rounded-xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer",
+												children: [copiedKey === "conv-hsl" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-hsl" ? "Copied" : "Copy hsl()" })]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void handleCopy(`${activeHsl.h}, ${activeHsl.s}%, ${activeHsl.l}%`, "conv-hsl-raw"),
+												className: "min-h-[46px] px-3.5 rounded-xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/10 text-xs font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] inline-flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer",
+												children: [copiedKey === "conv-hsl-raw" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedKey === "conv-hsl-raw" ? "Copied" : "Values" })]
+											})]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-3 gap-2",
+										children: [
+											{
+												key: "h",
+												label: "Hue (°)",
+												max: 360
+											},
+											{
+												key: "s",
+												label: "Sat (%)",
+												max: 100
+											},
+											{
+												key: "l",
+												label: "Light (%)",
+												max: 100
+											}
+										].map((ch) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+											htmlFor: `conv-hsl-${ch.key}`,
+											className: "block text-[11px] font-bold text-[#646A63] dark:text-[#9BA399] mb-1",
+											children: ch.label
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											id: `conv-hsl-${ch.key}`,
+											type: "number",
+											min: 0,
+											max: ch.max,
+											value: activeHsl[ch.key],
+											onChange: (e) => handleConverterHslChannelChange(ch.key, Number(e.target.value)),
+											className: "w-full min-h-[42px] rounded-xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/10 px-3 text-sm font-bold font-mono-tabular text-[#111311] dark:text-[#F4F6F3] focus:outline-none focus:ring-2 focus:ring-accent-400"
+										})] }, ch.key))
+									}),
+									convHslError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-semibold text-rose-600 dark:text-rose-400",
+										children: convHslError
+									})
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs font-bold text-[#646A63] dark:text-[#9BA399] mb-2",
+						children: "Quick Preset Swatches"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap gap-2",
+						children: PRESET_SWATCHES.map((swatch) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setConvQuickInput("");
+								setConvDetectedLabel("");
+								setConvQuickError("");
+								applyStudioColor(swatch);
+							},
+							"aria-label": `Convert preset ${swatch}`,
+							className: `h-10 w-10 rounded-xl border transition active:scale-95 cursor-pointer ${activeHex === swatch ? "ring-2 ring-accent-500 ring-offset-2 dark:ring-offset-[#151815] border-black/20" : "border-black/15 dark:border-white/20"}`,
+							style: { backgroundColor: swatch }
+						}, swatch))
+					})] })
+				]
+			}),
+			activeTool === "random" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "Random Color Generator"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+							children: "Discover fresh random colors offline by mood"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => handleRegenerateRandom(),
+							className: "min-h-[42px] px-4 rounded-2xl bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 transition active:scale-95 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Generate New" })]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap gap-2",
+						children: [
+							{
+								id: "all",
+								label: "Any Color"
+							},
+							{
+								id: "vibrant",
+								label: "Vibrant"
+							},
+							{
+								id: "pastel",
+								label: "Pastel"
+							},
+							{
+								id: "deep",
+								label: "Deep & Dark"
+							}
+						].map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								setRandomMood(m.id);
+								handleRegenerateRandom(m.id);
+							},
+							className: `min-h-[36px] px-3.5 rounded-2xl text-xs font-bold capitalize transition cursor-pointer ${randomMood === m.id ? "bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311]" : "bg-[#F4F5F2] dark:bg-[#1E221D] text-[#646A63] dark:text-[#9BA399]"}`,
+							children: m.label
+						}, m.id))
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 border border-black/10 dark:border-white/10",
+						style: { backgroundColor: randomHeroHex },
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: isLightColor(randomHeroHex) ? "text-[#111311]" : "text-white",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-bold opacity-80",
+									children: "Spotlight Color"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-2xl sm:text-3xl font-extrabold font-mono-tabular",
+									children: randomHeroHex
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "mt-1 text-xs font-mono-tabular opacity-85",
+									children: [
+										formatRgbString(hexToRgb(randomHeroHex)),
+										" ·",
+										" ",
+										formatHslString(hexToHsl(randomHeroHex))
+									]
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									applyStudioColor(randomHeroHex);
+									setActiveTool("picker");
+								},
+								className: "min-h-[38px] px-3 rounded-xl bg-black/20 text-white text-xs font-bold cursor-pointer",
+								children: "Open Picker"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => toggleFavoriteHex(randomHeroHex),
+								className: `min-h-[38px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${isFavoriteHex(randomHeroHex) ? "bg-rose-500 text-white" : "bg-black/20 text-white"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-3.5 w-3.5 ${isFavoriteHex(randomHeroHex) ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isFavoriteHex(randomHeroHex) ? "Saved" : "Favorite" })]
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-3 gap-2.5",
+						children: [
+							renderCopyRow("HEX", randomHeroHex, "rand-hero-hex"),
+							renderCopyRow("RGB", formatRgbString(hexToRgb(randomHeroHex)), "rand-hero-rgb"),
+							renderCopyRow("HSL", formatHslString(hexToHsl(randomHeroHex)), "rand-hero-hsl")
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 sm:grid-cols-3 gap-3",
+						children: randomBatch.map((hex, i) => {
+							const fav = isFavoriteHex(hex);
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3 space-y-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										applyStudioColor(hex);
+										setRandomHeroHex(hex);
+									},
+									className: "w-full h-20 rounded-xl border border-black/10 dark:border-white/15 flex items-end justify-between p-2.5 cursor-pointer",
+									style: { backgroundColor: hex },
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `text-xs font-extrabold font-mono-tabular ${isLightColor(hex) ? "text-[#111311]" : "text-white"}`,
+										children: hex
+									})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void handleCopy(hex, `rand-b-${i}`),
+										className: "flex-1 min-h-[32px] rounded-xl bg-white dark:bg-[#151815] text-xs font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+										children: copiedKey === `rand-b-${i}` ? "Copied!" : "Copy"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => toggleFavoriteHex(hex),
+										"aria-label": `Favorite ${hex}`,
+										className: `h-[32px] w-[32px] rounded-xl flex items-center justify-center cursor-pointer ${fav ? "bg-rose-500 text-white" : "bg-white dark:bg-[#151815] text-[#646A63] dark:text-[#9BA399]"}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-3.5 w-3.5 ${fav ? "fill-current" : ""}` })
+									})]
+								})]
+							}, `${hex}-${i}`);
+						})
+					})
+				]
+			}),
+			activeTool === "favorites" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+						className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+						children: [
+							"Favorite Colors (",
+							favorites.length,
+							")"
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+						children: "Your saved colors stay stored offline on this device"
+					})] }), favorites.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: clearAllFavorites,
+						className: "min-h-[38px] px-3.5 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-300 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Clear All" })]
+					})]
+				}), favorites.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-8 text-center space-y-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "h-8 w-8 mx-auto text-[#8E948C]" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+							children: "No favorite colors saved yet"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 text-xs text-[#646A63] dark:text-[#9BA399]",
+							children: "Tap the Heart button on any color in Picker, Palette, Mixer, or Shades to save it here."
+						})] }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setActiveTool("picker"),
+							className: "min-h-[40px] px-4 rounded-2xl bg-accent-300 text-[#111311] text-xs font-extrabold cursor-pointer",
+							children: "Open Color Picker"
+						})
+					]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "grid grid-cols-1 sm:grid-cols-2 gap-3",
+					children: favorites.map((item) => {
+						const rgbStr = formatRgbString(hexToRgb(item.hex));
+						const hslStr = formatHslString(hexToHsl(item.hex));
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 space-y-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										applyStudioColor(item.hex);
+										setActiveTool("picker");
+									},
+									className: "flex items-center gap-3 text-left min-w-0 cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "h-12 w-12 rounded-xl shrink-0 border border-black/10 dark:border-white/15",
+										style: { backgroundColor: item.hex }
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-sm font-extrabold font-mono-tabular text-[#111311] dark:text-[#F4F6F3]",
+											children: item.hex
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399] truncate",
+											children: rgbStr
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => toggleFavoriteHex(item.hex),
+									"aria-label": `Remove ${item.hex} from favorites`,
+									className: "h-9 w-9 rounded-xl bg-white dark:bg-[#151815] text-rose-500 flex items-center justify-center shrink-0 cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void handleCopy(item.hex, `fav-h-${item.id}`),
+										className: "flex-1 min-h-[34px] rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+										children: copiedKey === `fav-h-${item.id}` ? "Copied!" : "Copy HEX"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void handleCopy(rgbStr, `fav-r-${item.id}`),
+										className: "flex-1 min-h-[34px] rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+										children: copiedKey === `fav-r-${item.id}` ? "Copied!" : "Copy RGB"
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void handleCopy(hslStr, `fav-l-${item.id}`),
+										className: "flex-1 min-h-[34px] rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] cursor-pointer",
+										children: copiedKey === `fav-l-${item.id}` ? "Copied!" : "Copy HSL"
+									})
+								]
+							})]
+						}, item.id);
+					})
+				})]
+			})
+		]
+	});
+};
 // src/pages/DashboardPage.tsx
 var DashboardPage = ({ notes, onNavigate }) => {
 	const { songs } = useAudioPlayer();
@@ -3836,6 +6187,16 @@ var DashboardPage = ({ notes, onNavigate }) => {
 			id: "fancy-text",
 			label: "Fancy Text",
 			Icon: Sparkles
+		},
+		{
+			id: "color-studio",
+			label: "Color Studio",
+			Icon: Palette
+		},
+		{
+			id: "voice-recorder",
+			label: "Voice Recorder Pro",
+			Icon: Mic
 		},
 		{
 			id: "vault",
@@ -5230,6 +7591,20 @@ var FEATURE_CARDS = [
 		description: "40 offline Unicode & stylish fonts",
 		Icon: Sparkles,
 		iconBg: "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/50 dark:text-fuchsia-300"
+	},
+	{
+		id: "color-studio",
+		name: "Color Studio",
+		description: "Picker, palettes, gradients & shades",
+		Icon: Palette,
+		iconBg: "bg-pink-50 text-pink-700 dark:bg-pink-950/50 dark:text-pink-300"
+	},
+	{
+		id: "voice-recorder",
+		name: "Voice Recorder Pro",
+		description: "Noise reduction & MP3, WAV, AAC, M4A",
+		Icon: Mic,
+		iconBg: "bg-orange-50 text-[#FF3B1D] dark:bg-orange-950/50 dark:text-orange-400"
 	},
 	{
 		id: "profile",
@@ -7422,6 +9797,2297 @@ var WorldClockPage = ({ clockFormat, onBack }) => {
 		]
 	});
 };
+// src/services/voiceRecorderDb.ts
+var VOICE_DB_NAME = "aio_voice_recorder_db";
+var VOICE_DB_VERSION = 1;
+var STORE_RECORDINGS = "recordings";
+function openVoiceDB() {
+	return new Promise((resolve, reject) => {
+		const request = indexedDB.open(VOICE_DB_NAME, VOICE_DB_VERSION);
+		request.onupgradeneeded = () => {
+			const db = request.result;
+			if (!db.objectStoreNames.contains(STORE_RECORDINGS)) db.createObjectStore(STORE_RECORDINGS, { keyPath: "id" }).createIndex("createdAt", "createdAt", { unique: false });
+		};
+		request.onsuccess = () => resolve(request.result);
+		request.onerror = () => reject(request.error || /* @__PURE__ */ new Error("Failed to open Voice Recorder database"));
+	});
+}
+function runTx(mode, executor) {
+	return openVoiceDB().then((db) => new Promise((resolve, reject) => {
+		let settled = false;
+		let resultValue;
+		let hasResult = false;
+		const tx = db.transaction(STORE_RECORDINGS, mode);
+		const req = executor(tx.objectStore(STORE_RECORDINGS));
+		const fail = (err) => {
+			if (settled) return;
+			settled = true;
+			try {
+				db.close();
+			} catch {}
+			reject(err instanceof Error ? err : /* @__PURE__ */ new Error("Voice Recorder IndexedDB error"));
+		};
+		req.onsuccess = () => {
+			resultValue = req.result;
+			hasResult = true;
+		};
+		req.onerror = () => fail(req.error);
+		tx.oncomplete = () => {
+			if (settled) return;
+			settled = true;
+			try {
+				db.close();
+			} catch {}
+			resolve(hasResult ? resultValue : void 0);
+		};
+		tx.onerror = () => fail(tx.error);
+		tx.onabort = () => fail(tx.error || /* @__PURE__ */ new Error("Voice Recorder transaction aborted"));
+	}));
+}
+var voiceRecorderDbService = {
+	async getAllRecordings() {
+		return (await runTx("readonly", (s) => s.getAll()) || []).sort((a, b) => b.createdAt - a.createdAt);
+	},
+	async saveRecording(record) {
+		await runTx("readwrite", (s) => s.put(record));
+	},
+	async updateRecording(id, patch) {
+		const existing = await runTx("readonly", (s) => s.get(id));
+		if (!existing) return void 0;
+		const next = {
+			...existing,
+			...patch,
+			updatedAt: patch.updatedAt ?? Date.now()
+		};
+		await runTx("readwrite", (s) => s.put(next));
+		return next;
+	},
+	async deleteRecording(id) {
+		await runTx("readwrite", (s) => s.delete(id));
+	},
+	async clearAllRecordings() {
+		await runTx("readwrite", (s) => s.clear());
+	}
+};
+// src/utils/voiceAudioProcessor.ts
+/**
+* Picks the best supported MIME type for MediaRecorder in the current browser/WebView.
+*/
+function pickBestRecorderMimeType() {
+	if (typeof MediaRecorder === "undefined") return "";
+	for (const mime of [
+		"audio/webm;codecs=opus",
+		"audio/webm",
+		"audio/mp4;codecs=mp4a.40.2",
+		"audio/mp4",
+		"audio/ogg;codecs=opus"
+	]) try {
+		if (MediaRecorder.isTypeSupported(mime)) return mime;
+	} catch {}
+	return "";
+}
+/**
+* Requests microphone access with optional WebRTC hardware DSP constraints
+* and builds a real-time Web Audio graph for live noise reduction + waveform analysis.
+*/
+async function requestMicrophoneStream(noiseReductionEnabled) {
+	if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Microphone recording is not supported on this device or browser.");
+	return navigator.mediaDevices.getUserMedia({
+		audio: {
+			channelCount: 1,
+			echoCancellation: noiseReductionEnabled,
+			noiseSuppression: noiseReductionEnabled,
+			autoGainControl: noiseReductionEnabled
+		},
+		video: false
+	});
+}
+function createLiveRecordingChain(micStream, initialNoiseReduction) {
+	const ctx = new (window.AudioContext || window.webkitAudioContext)();
+	if (ctx.state === "suspended") ctx.resume();
+	const source = ctx.createMediaStreamSource(micStream);
+	const analyser = ctx.createAnalyser();
+	analyser.fftSize = 256;
+	analyser.smoothingTimeConstant = .72;
+	const rawGain = ctx.createGain();
+	const highPass = ctx.createBiquadFilter();
+	highPass.type = "highpass";
+	highPass.frequency.value = 92;
+	highPass.Q.value = .8;
+	const lowCut = ctx.createBiquadFilter();
+	lowCut.type = "lowshelf";
+	lowCut.frequency.value = 175;
+	lowCut.gain.value = -4.5;
+	const voicePresence = ctx.createBiquadFilter();
+	voicePresence.type = "peaking";
+	voicePresence.frequency.value = 2600;
+	voicePresence.Q.value = 1.1;
+	voicePresence.gain.value = 3.5;
+	const lowPass = ctx.createBiquadFilter();
+	lowPass.type = "lowpass";
+	lowPass.frequency.value = 8400;
+	lowPass.Q.value = .7;
+	const compressor = ctx.createDynamicsCompressor();
+	compressor.threshold.value = -24;
+	compressor.knee.value = 18;
+	compressor.ratio.value = 3.5;
+	compressor.attack.value = .008;
+	compressor.release.value = .16;
+	const gateGain = ctx.createGain();
+	gateGain.gain.value = 1;
+	const processedGain = ctx.createGain();
+	const destination = ctx.createMediaStreamDestination();
+	source.connect(rawGain);
+	rawGain.connect(analyser);
+	rawGain.connect(destination);
+	source.connect(highPass);
+	highPass.connect(lowCut);
+	lowCut.connect(voicePresence);
+	voicePresence.connect(lowPass);
+	lowPass.connect(compressor);
+	compressor.connect(gateGain);
+	gateGain.connect(processedGain);
+	processedGain.connect(analyser);
+	processedGain.connect(destination);
+	let nrActive = initialNoiseReduction;
+	const applyMode = (enabled) => {
+		nrActive = enabled;
+		const now = ctx.currentTime;
+		rawGain.gain.setTargetAtTime(enabled ? 0 : 1, now, .02);
+		processedGain.gain.setTargetAtTime(enabled ? 1 : 0, now, .02);
+		micStream.getAudioTracks().forEach((track) => {
+			if (typeof track.applyConstraints === "function") track.applyConstraints({
+				echoCancellation: enabled,
+				noiseSuppression: enabled,
+				autoGainControl: enabled
+			}).catch(() => {});
+		});
+	};
+	applyMode(initialNoiseReduction);
+	const timeBuf = new Float32Array(analyser.fftSize);
+	let rafId = 0;
+	let noiseFloor = .008;
+	let closed = false;
+	const updateGate = () => {
+		if (closed) return;
+		if (nrActive) {
+			analyser.getFloatTimeDomainData(timeBuf);
+			let sum = 0;
+			for (let i = 0; i < timeBuf.length; i += 1) {
+				const v = timeBuf[i];
+				sum += v * v;
+			}
+			const rms = Math.sqrt(sum / timeBuf.length);
+			if (rms < noiseFloor * 1.8) noiseFloor = noiseFloor * .96 + rms * .04;
+			else noiseFloor = noiseFloor * .998 + rms * .002;
+			const threshold = Math.max(.012, noiseFloor * 2.1);
+			const targetGate = rms >= threshold ? 1 : Math.max(.22, rms / threshold * .7);
+			gateGain.gain.setTargetAtTime(targetGate, ctx.currentTime, rms >= threshold ? .012 : .09);
+		} else gateGain.gain.setTargetAtTime(1, ctx.currentTime, .02);
+		rafId = window.requestAnimationFrame(updateGate);
+	};
+	rafId = window.requestAnimationFrame(updateGate);
+	return {
+		outputStream: destination.stream,
+		analyser,
+		setNoiseReduction: applyMode,
+		cleanup: async () => {
+			closed = true;
+			if (rafId) window.cancelAnimationFrame(rafId);
+			try {
+				source.disconnect();
+				destination.disconnect();
+			} catch {}
+			if (ctx.state !== "closed") await ctx.close().catch(() => {});
+		}
+	};
+}
+/**
+* Decodes an audio Blob into an AudioBuffer offline using Web Audio API.
+*/
+async function decodeAudioBlob(blob) {
+	const ctx = new (window.AudioContext || window.webkitAudioContext)();
+	try {
+		const arrayBuffer = await blob.arrayBuffer();
+		return await ctx.decodeAudioData(arrayBuffer.slice(0));
+	} finally {
+		if (ctx.state !== "closed") await ctx.close().catch(() => {});
+	}
+}
+/**
+* Extracts normalized amplitude bars (0..1) from a recorded audio Blob.
+*/
+async function extractWaveformPeaks(blob, barCount = 64) {
+	try {
+		const data = (await decodeAudioBlob(blob)).getChannelData(0);
+		const step = Math.max(1, Math.floor(data.length / barCount));
+		const peaks = [];
+		let maxPeak = .001;
+		for (let i = 0; i < barCount; i += 1) {
+			const start = i * step;
+			const end = Math.min(data.length, start + step);
+			let peak = 0;
+			for (let j = start; j < end; j += 1) {
+				const abs = Math.abs(data[j]);
+				if (abs > peak) peak = abs;
+			}
+			if (peak > maxPeak) maxPeak = peak;
+			peaks.push(peak);
+		}
+		return peaks.map((p) => Math.max(.08, Math.min(1, p / maxPeak)));
+	} catch {
+		return Array.from({ length: barCount }, () => .25);
+	}
+}
+function fftInPlace(re, im, inverse) {
+	const n = re.length;
+	let j = 0;
+	for (let i = 0; i < n; i += 1) {
+		if (i < j) {
+			const tr = re[i];
+			const ti = im[i];
+			re[i] = re[j];
+			im[i] = im[j];
+			re[j] = tr;
+			im[j] = ti;
+		}
+		let m = n >> 1;
+		while (m >= 1 && j >= m) {
+			j -= m;
+			m >>= 1;
+		}
+		j += m;
+	}
+	const sign = inverse ? 1 : -1;
+	for (let len = 2; len <= n; len <<= 1) {
+		const half = len >> 1;
+		const angle = sign * 2 * Math.PI / len;
+		const wStepRe = Math.cos(angle);
+		const wStepIm = Math.sin(angle);
+		for (let i = 0; i < n; i += len) {
+			let wRe = 1;
+			let wIm = 0;
+			for (let k = 0; k < half; k += 1) {
+				const evenIdx = i + k;
+				const oddIdx = evenIdx + half;
+				const oddRe = re[oddIdx] * wRe - im[oddIdx] * wIm;
+				const oddIm = re[oddIdx] * wIm + im[oddIdx] * wRe;
+				re[oddIdx] = re[evenIdx] - oddRe;
+				im[oddIdx] = im[evenIdx] - oddIm;
+				re[evenIdx] += oddRe;
+				im[evenIdx] += oddIm;
+				const nextWRe = wRe * wStepRe - wIm * wStepIm;
+				wIm = wRe * wStepIm + wIm * wStepRe;
+				wRe = nextWRe;
+			}
+		}
+	}
+	if (inverse) for (let i = 0; i < n; i += 1) {
+		re[i] /= n;
+		im[i] /= n;
+	}
+}
+/**
+* Applies real offline spectral noise reduction + voice clarity EQ + normalization
+* to a mono channel buffer using STFT minimum-statistics noise estimation & Wiener filtering.
+*/
+function denoiseMonoChannel(input, sampleRate) {
+	const len = input.length;
+	if (len < 2048) return input.slice();
+	const fftSize = 1024;
+	const hop = 256;
+	const bins = 513;
+	const win = new Float32Array(fftSize);
+	for (let i = 0; i < fftSize; i += 1) win[i] = .5 * (1 - Math.cos(2 * Math.PI * i / fftSize));
+	const paddedLen = len + fftSize;
+	const padded = new Float32Array(paddedLen);
+	padded.set(input, 0);
+	const frameCount = Math.max(1, Math.floor((paddedLen - fftSize) / hop) + 1);
+	const frameReList = new Array(frameCount);
+	const frameImList = new Array(frameCount);
+	const frameEnergies = new Float32Array(frameCount);
+	for (let f = 0; f < frameCount; f += 1) {
+		const offset = f * hop;
+		const re = new Float32Array(fftSize);
+		const im = new Float32Array(fftSize);
+		let energy = 0;
+		for (let i = 0; i < fftSize; i += 1) {
+			const sample = padded[offset + i] * win[i];
+			re[i] = sample;
+			energy += sample * sample;
+		}
+		fftInPlace(re, im, false);
+		frameReList[f] = re;
+		frameImList[f] = im;
+		frameEnergies[f] = energy / fftSize;
+	}
+	const sortedIdx = Array.from({ length: frameCount }, (_, idx) => idx).sort((a, b) => frameEnergies[a] - frameEnergies[b]);
+	const noiseSampleCount = Math.max(2, Math.min(frameCount, Math.ceil(frameCount * .18)));
+	const noisePower = new Float32Array(bins);
+	for (let n = 0; n < noiseSampleCount; n += 1) {
+		const idx = sortedIdx[n];
+		const re = frameReList[idx];
+		const im = frameImList[idx];
+		for (let k = 0; k < bins; k += 1) noisePower[k] += re[k] * re[k] + im[k] * im[k];
+	}
+	for (let k = 0; k < bins; k += 1) noisePower[k] /= noiseSampleCount;
+	const freqGain = new Float32Array(bins);
+	for (let k = 0; k < bins; k += 1) {
+		const hz = k * sampleRate / fftSize;
+		let g = 1;
+		if (hz < 85) g *= Math.max(.08, hz / 85);
+		else if (hz > 1400 && hz < 4200) {
+			const bell = Math.sin((hz - 1400) / 2800 * Math.PI);
+			g *= 1 + .18 * bell;
+		} else if (hz > 8500) {
+			const roll = Math.max(.25, 1 - (hz - 8500) / 6e3);
+			g *= roll;
+		}
+		freqGain[k] = g;
+	}
+	const output = new Float32Array(paddedLen);
+	const norm = new Float32Array(paddedLen);
+	const prevGain = new Float32Array(bins).fill(1);
+	const oversubtract = 1.65;
+	const spectralFloor = .085;
+	for (let f = 0; f < frameCount; f += 1) {
+		const re = frameReList[f];
+		const im = frameImList[f];
+		for (let k = 0; k < bins; k += 1) {
+			const magSq = re[k] * re[k] + im[k] * im[k];
+			const nSq = noisePower[k] * oversubtract;
+			const snrClean = Math.max(0, magSq - nSq);
+			const rawGain = magSq > 1e-12 ? Math.max(spectralFloor, snrClean / (snrClean + nSq + 1e-12)) : spectralFloor;
+			const smoothed = prevGain[k] * .45 + rawGain * .55;
+			prevGain[k] = smoothed;
+			const finalGain = smoothed * freqGain[k];
+			re[k] *= finalGain;
+			im[k] *= finalGain;
+			if (k > 0 && k < fftSize / 2) {
+				const conjIdx = fftSize - k;
+				re[conjIdx] *= finalGain;
+				im[conjIdx] *= finalGain;
+			}
+		}
+		fftInPlace(re, im, true);
+		const offset = f * hop;
+		for (let i = 0; i < fftSize; i += 1) {
+			output[offset + i] += re[i] * win[i];
+			norm[offset + i] += win[i] * win[i];
+		}
+	}
+	const trimmed = new Float32Array(len);
+	let maxAbs = 1e-4;
+	for (let i = 0; i < len; i += 1) {
+		const val = norm[i] > 1e-6 ? output[i] / norm[i] : output[i];
+		trimmed[i] = val;
+		const abs = Math.abs(val);
+		if (abs > maxAbs) maxAbs = abs;
+	}
+	const scale = maxAbs > .05 ? Math.min(2.4, .89 / maxAbs) : 1;
+	for (let i = 0; i < len; i += 1) trimmed[i] = Math.max(-.98, Math.min(.98, trimmed[i] * scale));
+	return trimmed;
+}
+/**
+* Post-recording offline noise reduction: takes any recorded Blob, cleans background noise,
+* boosts voice clarity, and returns a clean lossless WAV Blob.
+*/
+async function applyOfflineNoiseReduction(inputBlob) {
+	const decoded = await decodeAudioBlob(inputBlob);
+	const channelCount = decoded.numberOfChannels;
+	const sampleRate = decoded.sampleRate;
+	const length = decoded.length;
+	const offline = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(channelCount, length, sampleRate);
+	const src = offline.createBufferSource();
+	src.buffer = decoded;
+	const hp = offline.createBiquadFilter();
+	hp.type = "highpass";
+	hp.frequency.value = 85;
+	const presence = offline.createBiquadFilter();
+	presence.type = "peaking";
+	presence.frequency.value = 2500;
+	presence.Q.value = 1;
+	presence.gain.value = 2.5;
+	src.connect(hp);
+	hp.connect(presence);
+	presence.connect(offline.destination);
+	src.start(0);
+	const preFiltered = await offline.startRendering();
+	const denoisedChannels = [];
+	for (let ch = 0; ch < preFiltered.numberOfChannels; ch += 1) denoisedChannels.push(denoiseMonoChannel(preFiltered.getChannelData(ch), sampleRate));
+	return encodeChannelsToWavBlob(denoisedChannels, sampleRate);
+}
+function encodeChannelsToWavBlob(channels, sampleRate) {
+	const numChannels = Math.max(1, channels.length);
+	const length = channels[0]?.length || 0;
+	const blockAlign = numChannels * 2;
+	const byteRate = sampleRate * blockAlign;
+	const dataSize = length * blockAlign;
+	const buffer = new ArrayBuffer(44 + dataSize);
+	const view = new DataView(buffer);
+	const writeStr = (offset, str) => {
+		for (let i = 0; i < str.length; i += 1) view.setUint8(offset + i, str.charCodeAt(i));
+	};
+	writeStr(0, "RIFF");
+	view.setUint32(4, 36 + dataSize, true);
+	writeStr(8, "WAVE");
+	writeStr(12, "fmt ");
+	view.setUint32(16, 16, true);
+	view.setUint16(20, 1, true);
+	view.setUint16(22, numChannels, true);
+	view.setUint32(24, sampleRate, true);
+	view.setUint32(28, byteRate, true);
+	view.setUint16(32, blockAlign, true);
+	view.setUint16(34, 16, true);
+	writeStr(36, "data");
+	view.setUint32(40, dataSize, true);
+	let offset = 44;
+	for (let i = 0; i < length; i += 1) for (let ch = 0; ch < numChannels; ch += 1) {
+		const s = Math.max(-1, Math.min(1, channels[ch][i] || 0));
+		view.setInt16(offset, s < 0 ? s * 32768 : s * 32767, true);
+		offset += 2;
+	}
+	return new Blob([buffer], { type: "audio/wav" });
+}
+async function encodeAudioBlobToWav(blob) {
+	if (blob.type === "audio/wav" || blob.type === "audio/wave") return blob;
+	const buffer = await decodeAudioBlob(blob);
+	const channels = [];
+	for (let ch = 0; ch < buffer.numberOfChannels; ch += 1) channels.push(buffer.getChannelData(ch));
+	return encodeChannelsToWavBlob(channels, buffer.sampleRate);
+}
+function floatToInt16Pcm(input) {
+	const out = new Int16Array(input.length);
+	for (let i = 0; i < input.length; i += 1) {
+		const s = Math.max(-1, Math.min(1, input[i]));
+		out[i] = s < 0 ? Math.round(s * 32768) : Math.round(s * 32767);
+	}
+	return out;
+}
+async function encodeAudioBlobToMp3(blob, kbps = 128) {
+	const buffer = await decodeAudioBlob(blob);
+	const numChannels = Math.min(2, buffer.numberOfChannels);
+	const sampleRate = buffer.sampleRate;
+	const encoder = new Sr(numChannels, sampleRate, kbps);
+	const left = floatToInt16Pcm(buffer.getChannelData(0));
+	const right = numChannels > 1 ? floatToInt16Pcm(buffer.getChannelData(1)) : void 0;
+	const mp3Parts = [];
+	const blockSize = 1152;
+	for (let i = 0; i < left.length; i += blockSize) {
+		const leftChunk = left.subarray(i, i + blockSize);
+		const rightChunk = right ? right.subarray(i, i + blockSize) : void 0;
+		const encoded = encoder.encodeBuffer(leftChunk, rightChunk);
+		if (encoded.length > 0) mp3Parts.push(new Uint8Array(encoded));
+	}
+	const tail = encoder.flush();
+	if (tail.length > 0) mp3Parts.push(new Uint8Array(tail));
+	const blobParts = mp3Parts.map((chunk) => {
+		const copy = new Uint8Array(chunk.byteLength);
+		copy.set(chunk);
+		return copy.buffer;
+	});
+	return new Blob(blobParts, { type: "audio/mpeg" });
+}
+var AAC_SAMPLE_RATES = [
+	96e3,
+	88200,
+	64e3,
+	48e3,
+	44100,
+	32e3,
+	24e3,
+	22050,
+	16e3,
+	12e3,
+	11025,
+	8e3,
+	7350
+];
+function getAacSampleRateIndex(sampleRate) {
+	const exact = AAC_SAMPLE_RATES.indexOf(sampleRate);
+	if (exact !== -1) return exact;
+	let bestIdx = 4;
+	let bestDiff = Infinity;
+	for (let i = 0; i < AAC_SAMPLE_RATES.length; i += 1) {
+		const diff = Math.abs(AAC_SAMPLE_RATES[i] - sampleRate);
+		if (diff < bestDiff) {
+			bestDiff = diff;
+			bestIdx = i;
+		}
+	}
+	return bestIdx;
+}
+async function normalizeBufferForAac(buffer) {
+	const numChannels = Math.min(2, Math.max(1, buffer.numberOfChannels));
+	const targetRate = AAC_SAMPLE_RATES.includes(buffer.sampleRate) ? buffer.sampleRate : 44100;
+	if (buffer.sampleRate === targetRate && buffer.numberOfChannels === numChannels) return buffer;
+	const offline = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(numChannels, Math.max(1, Math.ceil(buffer.length * targetRate / buffer.sampleRate)), targetRate);
+	const src = offline.createBufferSource();
+	src.buffer = buffer;
+	src.connect(offline.destination);
+	src.start(0);
+	return offline.startRendering();
+}
+function buildAdtsHeader(frameByteLen, sampleRate, channels) {
+	const packetLen = frameByteLen + 7;
+	const freqIdx = getAacSampleRateIndex(sampleRate);
+	const header = /* @__PURE__ */ new Uint8Array(7);
+	header[0] = 255;
+	header[1] = 241;
+	header[2] = 64 | (freqIdx & 15) << 2 | channels >> 2 & 1;
+	header[3] = (channels & 3) << 6 | packetLen >> 11 & 3;
+	header[4] = packetLen >> 3 & 255;
+	header[5] = (packetLen & 7) << 5 | 31;
+	header[6] = 252;
+	return header;
+}
+function stripAdtsIfPresent(chunk) {
+	if (chunk.length > 7 && chunk[0] === 255 && (chunk[1] & 240) === 240) {
+		const headerLen = (chunk[1] & 1) === 0 ? 9 : 7;
+		if (chunk.length > headerLen) return chunk.subarray(headerLen);
+	}
+	return chunk;
+}
+async function encodeAudioBufferToAacFrames(inputBuffer, bitrate = 128e3) {
+	if (typeof AudioEncoder === "undefined" || typeof AudioData === "undefined") throw new Error("AAC/M4A hardware encoding is not supported in this browser. Try Android/Chrome/Safari or export as MP3/WAV.");
+	const buffer = await normalizeBufferForAac(inputBuffer);
+	const sampleRate = buffer.sampleRate;
+	const channels = Math.min(2, Math.max(1, buffer.numberOfChannels));
+	const config = {
+		codec: "mp4a.40.2",
+		sampleRate,
+		numberOfChannels: channels,
+		bitrate
+	};
+	if (!(await AudioEncoder.isConfigSupported(config).catch(() => ({ supported: false }))).supported) throw new Error("AAC/M4A encoding is unavailable on this browser engine. Please export as MP3 or WAV.");
+	const rawFrames = [];
+	let audioSpecificConfig = null;
+	let encodeError = null;
+	const encoder = new AudioEncoder({
+		output: (chunk, meta) => {
+			const bytes = new Uint8Array(chunk.byteLength);
+			chunk.copyTo(bytes);
+			rawFrames.push(stripAdtsIfPresent(bytes));
+			if (!audioSpecificConfig && meta?.decoderConfig?.description) {
+				const desc = meta.decoderConfig.description;
+				if (desc instanceof ArrayBuffer) audioSpecificConfig = new Uint8Array(desc.slice(0));
+				else if (ArrayBuffer.isView(desc)) audioSpecificConfig = new Uint8Array(desc.buffer.slice(desc.byteOffset, desc.byteOffset + desc.byteLength));
+			}
+		},
+		error: (err) => {
+			encodeError = err instanceof Error ? err : /* @__PURE__ */ new Error("AAC encoder error");
+		}
+	});
+	encoder.configure(config);
+	const chunkFrames = 1024;
+	const ch0 = buffer.getChannelData(0);
+	const ch1 = channels > 1 ? buffer.getChannelData(1) : null;
+	for (let offset = 0; offset < buffer.length; offset += chunkFrames) {
+		if (encodeError) break;
+		const count = Math.min(chunkFrames, buffer.length - offset);
+		const planar = new Float32Array(count * channels);
+		planar.set(ch0.subarray(offset, offset + count), 0);
+		if (ch1) planar.set(ch1.subarray(offset, offset + count), count);
+		const audioData = new AudioData({
+			format: "f32-planar",
+			sampleRate,
+			numberOfFrames: count,
+			numberOfChannels: channels,
+			timestamp: Math.round(offset / sampleRate * 1e6),
+			data: planar
+		});
+		encoder.encode(audioData);
+		audioData.close();
+	}
+	await encoder.flush();
+	encoder.close();
+	if (encodeError) throw encodeError;
+	if (rawFrames.length === 0) throw new Error("Could not encode AAC audio frames.");
+	if (!audioSpecificConfig) {
+		const cfg = 4096 | (getAacSampleRateIndex(sampleRate) & 15) << 7 | (channels & 15) << 3;
+		audioSpecificConfig = new Uint8Array([cfg >> 8 & 255, cfg & 255]);
+	}
+	return {
+		rawFrames,
+		sampleRate,
+		channels,
+		audioSpecificConfig,
+		bitrate
+	};
+}
+function concatBytes(chunks) {
+	let total = 0;
+	for (const c of chunks) total += c.length;
+	const out = new Uint8Array(total);
+	let pos = 0;
+	for (const c of chunks) {
+		out.set(c, pos);
+		pos += c.length;
+	}
+	return out;
+}
+function u32be(val) {
+	const b = /* @__PURE__ */ new Uint8Array(4);
+	new DataView(b.buffer).setUint32(0, val >>> 0, false);
+	return b;
+}
+function u16be(val) {
+	const b = /* @__PURE__ */ new Uint8Array(2);
+	new DataView(b.buffer).setUint16(0, val & 65535, false);
+	return b;
+}
+function asciiBytes(str) {
+	const out = new Uint8Array(str.length);
+	for (let i = 0; i < str.length; i += 1) out[i] = str.charCodeAt(i) & 255;
+	return out;
+}
+function makeBox(type, ...payloads) {
+	let payloadLen = 0;
+	for (const p of payloads) payloadLen += p.length;
+	const total = 8 + payloadLen;
+	const out = new Uint8Array(total);
+	new DataView(out.buffer).setUint32(0, total >>> 0, false);
+	out.set(asciiBytes(type), 4);
+	let pos = 8;
+	for (const p of payloads) {
+		out.set(p, pos);
+		pos += p.length;
+	}
+	return out;
+}
+function makeFullBox(type, version, flags, ...payloads) {
+	const vf = /* @__PURE__ */ new Uint8Array(4);
+	vf[0] = version & 255;
+	vf[1] = flags >> 16 & 255;
+	vf[2] = flags >> 8 & 255;
+	vf[3] = flags & 255;
+	return makeBox(type, vf, ...payloads);
+}
+function encodeDescriptor(tag, content) {
+	const out = new Uint8Array(2 + content.length);
+	out[0] = tag & 255;
+	out[1] = content.length & 127;
+	out.set(content, 2);
+	return out;
+}
+function buildEsdsBox(audioSpecificConfig, bitrate) {
+	const decSpecific = encodeDescriptor(5, audioSpecificConfig);
+	const decConfigPayload = new Uint8Array(13 + decSpecific.length);
+	decConfigPayload[0] = 64;
+	decConfigPayload[1] = 21;
+	decConfigPayload[2] = 0;
+	decConfigPayload[3] = 24;
+	decConfigPayload[4] = 0;
+	const dv = new DataView(decConfigPayload.buffer);
+	dv.setUint32(5, bitrate >>> 0, false);
+	dv.setUint32(9, bitrate >>> 0, false);
+	decConfigPayload.set(decSpecific, 13);
+	const decConfig = encodeDescriptor(4, decConfigPayload);
+	const slConfig = encodeDescriptor(6, new Uint8Array([2]));
+	return makeFullBox("esds", 0, 0, encodeDescriptor(3, concatBytes([
+		new Uint8Array([
+			0,
+			1,
+			0
+		]),
+		decConfig,
+		slConfig
+	])));
+}
+function buildIdentityMatrix() {
+	const m = /* @__PURE__ */ new Uint8Array(36);
+	const dv = new DataView(m.buffer);
+	dv.setUint32(0, 65536, false);
+	dv.setUint32(16, 65536, false);
+	dv.setUint32(32, 1073741824, false);
+	return m;
+}
+function muxAacFramesToM4a(encoded) {
+	const { rawFrames, sampleRate, channels, audioSpecificConfig, bitrate } = encoded;
+	const frameCount = rawFrames.length;
+	const totalSamples = frameCount * 1024;
+	const ftyp = makeBox("ftyp", asciiBytes("M4A "), u32be(0), asciiBytes("M4A "), asciiBytes("mp42"), asciiBytes("isom"));
+	const mvhd = makeFullBox("mvhd", 0, 0, u32be(0), u32be(0), u32be(sampleRate), u32be(totalSamples), u32be(65536), u16be(256), /* @__PURE__ */ new Uint8Array(10), buildIdentityMatrix(), /* @__PURE__ */ new Uint8Array(24), u32be(2));
+	const tkhd = makeFullBox("tkhd", 0, 7, u32be(0), u32be(0), u32be(1), u32be(0), u32be(totalSamples), /* @__PURE__ */ new Uint8Array(8), u16be(0), u16be(0), u16be(256), u16be(0), buildIdentityMatrix(), u32be(0), u32be(0));
+	const mdhd = makeFullBox("mdhd", 0, 0, u32be(0), u32be(0), u32be(sampleRate), u32be(totalSamples), u16be(21956), u16be(0));
+	const hdlr = makeFullBox("hdlr", 0, 0, u32be(0), asciiBytes("soun"), /* @__PURE__ */ new Uint8Array(12), asciiBytes("SoundHandler\0"));
+	const smhd = makeFullBox("smhd", 0, 0, u16be(0), u16be(0));
+	const urlBox = makeFullBox("url ", 0, 1);
+	const dinf = makeBox("dinf", makeFullBox("dref", 0, 0, u32be(1), urlBox));
+	const mp4aEntry = makeBox("mp4a", /* @__PURE__ */ new Uint8Array(6), u16be(1), /* @__PURE__ */ new Uint8Array(8), u16be(channels), u16be(16), u16be(0), u16be(0), u32be((sampleRate & 65535) << 16), buildEsdsBox(audioSpecificConfig, bitrate));
+	const stsd = makeFullBox("stsd", 0, 0, u32be(1), mp4aEntry);
+	const stts = makeFullBox("stts", 0, 0, u32be(1), u32be(frameCount), u32be(1024));
+	const stsc = makeFullBox("stsc", 0, 0, u32be(1), u32be(1), u32be(frameCount), u32be(1));
+	const stszSizes = new Uint8Array(frameCount * 4);
+	const stszDv = new DataView(stszSizes.buffer);
+	for (let i = 0; i < frameCount; i += 1) stszDv.setUint32(i * 4, rawFrames[i].length >>> 0, false);
+	const stsz = makeFullBox("stsz", 0, 0, u32be(0), u32be(frameCount), stszSizes);
+	const placeholderStco = makeFullBox("stco", 0, 0, u32be(1), u32be(0));
+	const measureMoov = (stcoBox) => {
+		const stbl = makeBox("stbl", stsd, stts, stsc, stsz, stcoBox);
+		const minf = makeBox("minf", smhd, dinf, stbl);
+		const mdia = makeBox("mdia", mdhd, hdlr, minf);
+		const trak = makeBox("trak", tkhd, mdia);
+		return makeBox("moov", mvhd, trak);
+	};
+	const moovSize = measureMoov(placeholderStco).length;
+	const mdatPayloadOffset = ftyp.length + moovSize + 8;
+	const finalBytes = concatBytes([
+		ftyp,
+		measureMoov(makeFullBox("stco", 0, 0, u32be(1), u32be(mdatPayloadOffset))),
+		makeBox("mdat", concatBytes(rawFrames))
+	]);
+	const out = new ArrayBuffer(finalBytes.byteLength);
+	new Uint8Array(out).set(finalBytes);
+	return out;
+}
+async function encodeAudioBlobToAac(blob, bitrate = 128e3) {
+	const encoded = await encodeAudioBufferToAacFrames(await decodeAudioBlob(blob), bitrate);
+	const parts = [];
+	for (const frame of encoded.rawFrames) {
+		const hdr = buildAdtsHeader(frame.length, encoded.sampleRate, encoded.channels);
+		const out = new ArrayBuffer(hdr.length + frame.length);
+		const view = new Uint8Array(out);
+		view.set(hdr, 0);
+		view.set(frame, hdr.length);
+		parts.push(out);
+	}
+	return new Blob(parts, { type: "audio/aac" });
+}
+async function encodeAudioBlobToM4a(blob, bitrate = 128e3) {
+	const m4aBuffer = muxAacFramesToM4a(await encodeAudioBufferToAacFrames(await decodeAudioBlob(blob), bitrate));
+	return new Blob([m4aBuffer], { type: "audio/mp4" });
+}
+function getMimeForExt(ext) {
+	switch (ext) {
+		case "mp3": return "audio/mpeg";
+		case "aac": return "audio/aac";
+		case "m4a": return "audio/mp4";
+		default: return "audio/wav";
+	}
+}
+function getExtFromFilename(filename) {
+	const lower = filename.toLowerCase();
+	if (lower.endsWith(".mp3")) return "mp3";
+	if (lower.endsWith(".aac")) return "aac";
+	if (lower.endsWith(".m4a")) return "m4a";
+	return "wav";
+}
+function sanitizeAudioFileName(title, ext) {
+	return `${title.trim().replace(/[^a-zA-Z0-9_\-\s]/g, "").replace(/\s+/g, "_").slice(0, 64) || "Voice_Recording"}.${ext}`;
+}
+async function saveAudioToDevice(blob, filename, options) {
+	const ext = getExtFromFilename(filename);
+	const mime = getMimeForExt(ext);
+	const descriptionMap = {
+		mp3: "MP3 Audio",
+		wav: "WAV Audio",
+		aac: "AAC Audio",
+		m4a: "M4A Audio"
+	};
+	const winPicker = window.showSaveFilePicker;
+	if (options?.pickFolder && typeof winPicker === "function") try {
+		const writable = await (await winPicker({
+			suggestedName: filename,
+			types: [{
+				description: descriptionMap[ext],
+				accept: { [mime]: [`.${ext}`] }
+			}]
+		})).createWritable();
+		await writable.write(blob);
+		await writable.close();
+		return "folder";
+	} catch (err) {
+		if (err instanceof DOMException && err.name === "AbortError") return "cancelled";
+	}
+	const native = window.AndroidNative;
+	if (native && typeof native.saveBase64File === "function") {
+		const dataUrl = await new Promise((resolve, reject) => {
+			const reader = new FileReader();
+			reader.onloadend = () => typeof reader.result === "string" ? resolve(reader.result) : reject(/* @__PURE__ */ new Error("Read failed"));
+			reader.onerror = () => reject(reader.error || /* @__PURE__ */ new Error("File read error"));
+			reader.readAsDataURL(blob);
+		});
+		if (native.saveBase64File(filename, mime, dataUrl)) return "android";
+	}
+	const url = URL.createObjectURL(blob);
+	const anchor = document.createElement("a");
+	anchor.href = url;
+	anchor.download = filename;
+	document.body.appendChild(anchor);
+	anchor.click();
+	document.body.removeChild(anchor);
+	window.setTimeout(() => URL.revokeObjectURL(url), 4e3);
+	return "downloads";
+}
+async function shareAudioRecording(blob, filename, title) {
+	const mime = getMimeForExt(getExtFromFilename(filename));
+	const file = new File([blob], filename, { type: mime });
+	if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+		const shareData = {
+			title,
+			text: `Voice recording: ${title}`,
+			files: [file]
+		};
+		if (typeof navigator.canShare !== "function" || navigator.canShare({ files: [file] })) try {
+			await navigator.share(shareData);
+			return "shared";
+		} catch (err) {
+			if (err instanceof DOMException && err.name === "AbortError") return "cancelled";
+			throw err;
+		}
+	}
+	return "unsupported";
+}
+// src/pages/VoiceRecorderPage.tsx
+var TICK_COUNT = 96;
+var WAVE_BAR_COUNT = 48;
+function formatTimerClock(seconds) {
+	if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
+	const totalSec = Math.floor(seconds);
+	const hrs = Math.floor(totalSec / 3600);
+	const mins = Math.floor(totalSec % 3600 / 60);
+	const secs = totalSec % 60;
+	if (hrs > 0) return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+	return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+function formatRecordDate(ts) {
+	try {
+		return new Date(ts).toLocaleString(void 0, {
+			month: "short",
+			day: "numeric",
+			hour: "2-digit",
+			minute: "2-digit"
+		});
+	} catch {
+		return "";
+	}
+}
+var VoiceRecorderPage = () => {
+	const [recordings, setRecordings] = (0, import_react.useState)([]);
+	const [selectedId, setSelectedId] = (0, import_react.useState)(null);
+	const [recorderStatus, setRecorderStatus] = (0, import_react.useState)("idle");
+	const [noiseReductionOn, setNoiseReductionOn] = (0, import_react.useState)(true);
+	const [recordElapsedSec, setRecordElapsedSec] = (0, import_react.useState)(0);
+	const [liveWaveBars, setLiveWaveBars] = (0, import_react.useState)(() => Array.from({ length: WAVE_BAR_COUNT }, () => .12));
+	const [micPermissionState, setMicPermissionState] = (0, import_react.useState)("unknown");
+	const [micError, setMicError] = (0, import_react.useState)(null);
+	const [playingId, setPlayingId] = (0, import_react.useState)(null);
+	const [isAudioPlaying, setIsAudioPlaying] = (0, import_react.useState)(false);
+	const [playbackTime, setPlaybackTime] = (0, import_react.useState)(0);
+	const [playbackDuration, setPlaybackDuration] = (0, import_react.useState)(0);
+	const [cleaningIds, setCleaningIds] = (0, import_react.useState)({});
+	const [exportBusyKey, setExportBusyKey] = (0, import_react.useState)(null);
+	const [statusNotice, setStatusNotice] = (0, import_react.useState)(null);
+	const [menuRecordingId, setMenuRecordingId] = (0, import_react.useState)(null);
+	const [renameTargetId, setRenameTargetId] = (0, import_react.useState)(null);
+	const [renameDraft, setRenameDraft] = (0, import_react.useState)("");
+	const [confirmDeleteId, setConfirmDeleteId] = (0, import_react.useState)(null);
+	const micStreamRef = (0, import_react.useRef)(null);
+	const liveChainRef = (0, import_react.useRef)(null);
+	const mediaRecorderRef = (0, import_react.useRef)(null);
+	const recordedChunksRef = (0, import_react.useRef)([]);
+	const recordTimerRef = (0, import_react.useRef)(null);
+	const accumulatedMsRef = (0, import_react.useRef)(0);
+	const segmentStartMsRef = (0, import_react.useRef)(0);
+	const waveRafRef = (0, import_react.useRef)(0);
+	const discardOnStopRef = (0, import_react.useRef)(false);
+	const audioElRef = (0, import_react.useRef)(null);
+	const audioObjectUrlRef = (0, import_react.useRef)(null);
+	const activeVersionLoadedRef = (0, import_react.useRef)(null);
+	const menuRecording = (0, import_react.useMemo)(() => recordings.find((r) => r.id === menuRecordingId) || null, [recordings, menuRecordingId]);
+	useRegisterBackHandler(Boolean(menuRecordingId), () => setMenuRecordingId(null));
+	useRegisterBackHandler(Boolean(renameTargetId), () => setRenameTargetId(null));
+	useRegisterBackHandler(Boolean(confirmDeleteId), () => setConfirmDeleteId(null));
+	const showToast = (0, import_react.useCallback)((type, message) => {
+		setStatusNotice({
+			type,
+			message
+		});
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (!statusNotice) return;
+		const t = window.setTimeout(() => setStatusNotice(null), 4200);
+		return () => window.clearTimeout(t);
+	}, [statusNotice]);
+	(0, import_react.useEffect)(() => {
+		let mounted = true;
+		const syncNativeMic = () => {
+			const nativeStatus = getNativePermissionsStatus();
+			if (nativeStatus?.isNative && mounted) {
+				if (nativeStatus.microphone) {
+					setMicPermissionState("granted");
+					setMicError(null);
+				} else setMicPermissionState((prev) => prev === "denied" ? "denied" : "prompt");
+			}
+		};
+		syncNativeMic();
+		const onNativeResult = (ev) => {
+			if (!mounted || !ev?.detail?.isNative) return;
+			if (ev.detail.microphone) {
+				setMicPermissionState("granted");
+				setMicError(null);
+			}
+		};
+		window.addEventListener("aio-native-permissions-result", onNativeResult);
+		window.addEventListener("focus", syncNativeMic);
+		document.addEventListener("visibilitychange", syncNativeMic);
+		if (typeof navigator !== "undefined" && navigator.permissions?.query) navigator.permissions.query({ name: "microphone" }).then((permStatus) => {
+			if (!mounted) return;
+			const nativeStatus = getNativePermissionsStatus();
+			if (!nativeStatus?.isNative || nativeStatus.microphone) setMicPermissionState(permStatus.state);
+			permStatus.onchange = () => {
+				setMicPermissionState(permStatus.state);
+			};
+		}).catch(() => {});
+		return () => {
+			mounted = false;
+			window.removeEventListener("aio-native-permissions-result", onNativeResult);
+			window.removeEventListener("focus", syncNativeMic);
+			document.removeEventListener("visibilitychange", syncNativeMic);
+		};
+	}, []);
+	const loadRecordings = (0, import_react.useCallback)(async () => {
+		try {
+			const list = await voiceRecorderDbService.getAllRecordings();
+			setRecordings(list);
+			setSelectedId((prev) => {
+				if (prev && list.some((r) => r.id === prev)) return prev;
+				return list[0]?.id ?? null;
+			});
+		} catch {
+			showToast("error", "Could not load saved voice recordings from device storage.");
+		}
+	}, [showToast]);
+	(0, import_react.useEffect)(() => {
+		loadRecordings();
+	}, [loadRecordings]);
+	(0, import_react.useEffect)(() => {
+		const audio = new Audio();
+		audio.preload = "metadata";
+		audioElRef.current = audio;
+		const handleTimeUpdate = () => {
+			setPlaybackTime(audio.currentTime || 0);
+			if (Number.isFinite(audio.duration) && audio.duration > 0) setPlaybackDuration(audio.duration);
+		};
+		const handlePlay = () => setIsAudioPlaying(true);
+		const handlePause = () => setIsAudioPlaying(false);
+		const handleEnded = () => {
+			setIsAudioPlaying(false);
+			setPlaybackTime(0);
+		};
+		audio.addEventListener("timeupdate", handleTimeUpdate);
+		audio.addEventListener("loadedmetadata", handleTimeUpdate);
+		audio.addEventListener("play", handlePlay);
+		audio.addEventListener("pause", handlePause);
+		audio.addEventListener("ended", handleEnded);
+		return () => {
+			audio.pause();
+			audio.removeEventListener("timeupdate", handleTimeUpdate);
+			audio.removeEventListener("loadedmetadata", handleTimeUpdate);
+			audio.removeEventListener("play", handlePlay);
+			audio.removeEventListener("pause", handlePause);
+			audio.removeEventListener("ended", handleEnded);
+			if (audioObjectUrlRef.current) {
+				URL.revokeObjectURL(audioObjectUrlRef.current);
+				audioObjectUrlRef.current = null;
+			}
+		};
+	}, []);
+	const cleanupRecordingHardware = (0, import_react.useCallback)(async () => {
+		if (recordTimerRef.current !== null) {
+			window.clearInterval(recordTimerRef.current);
+			recordTimerRef.current = null;
+		}
+		if (waveRafRef.current) {
+			window.cancelAnimationFrame(waveRafRef.current);
+			waveRafRef.current = 0;
+		}
+		if (liveChainRef.current) {
+			await liveChainRef.current.cleanup().catch(() => {});
+			liveChainRef.current = null;
+		}
+		if (micStreamRef.current) {
+			micStreamRef.current.getTracks().forEach((t) => {
+				try {
+					t.stop();
+				} catch {}
+			});
+			micStreamRef.current = null;
+		}
+	}, []);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+				discardOnStopRef.current = true;
+				try {
+					mediaRecorderRef.current.stop();
+				} catch {}
+			}
+			cleanupRecordingHardware();
+		};
+	}, [cleanupRecordingHardware]);
+	const handleToggleNoiseReduction = (next) => {
+		setNoiseReductionOn(next);
+		if (liveChainRef.current) {
+			liveChainRef.current.setNoiseReduction(next);
+			showToast("info", next ? "Noise Reduction ON — suppressing fan, wind & background hiss." : "Noise Reduction OFF — capturing natural raw microphone audio.");
+		}
+	};
+	const stopAudioPlayback = (0, import_react.useCallback)(() => {
+		const audio = audioElRef.current;
+		if (audio && !audio.paused) audio.pause();
+		setIsAudioPlaying(false);
+	}, []);
+	const playOrToggleRecording = (0, import_react.useCallback)(async (rec, forceRestart = false, seekOffsetSec) => {
+		if (recorderStatus === "recording" || recorderStatus === "paused") {
+			showToast("info", "Stop or finish your active recording before playing memos.");
+			return;
+		}
+		const audio = audioElRef.current;
+		if (!audio) return;
+		const activeBlob = rec.activeVersion === "cleaned" && rec.cleanedBlob ? rec.cleanedBlob : rec.originalBlob;
+		const needsReload = forceRestart || activeVersionLoadedRef.current?.id !== rec.id || activeVersionLoadedRef.current?.version !== rec.activeVersion;
+		setSelectedId(rec.id);
+		setPlayingId(rec.id);
+		if (needsReload) {
+			if (audioObjectUrlRef.current) URL.revokeObjectURL(audioObjectUrlRef.current);
+			const url = URL.createObjectURL(activeBlob);
+			audioObjectUrlRef.current = url;
+			activeVersionLoadedRef.current = {
+				id: rec.id,
+				version: rec.activeVersion
+			};
+			audio.src = url;
+			setPlaybackDuration(rec.duration || 0);
+			if (typeof seekOffsetSec === "number") {
+				audio.currentTime = Math.max(0, seekOffsetSec);
+				setPlaybackTime(Math.max(0, seekOffsetSec));
+			} else setPlaybackTime(0);
+			try {
+				await audio.play();
+			} catch {
+				showToast("error", "Tap Play again to start audio playback.");
+			}
+			return;
+		}
+		if (typeof seekOffsetSec === "number") {
+			audio.currentTime = Math.max(0, Math.min(audio.duration || rec.duration, seekOffsetSec));
+			setPlaybackTime(audio.currentTime);
+			if (audio.paused) await audio.play().catch(() => {});
+			return;
+		}
+		if (audio.paused) await audio.play().catch(() => {
+			showToast("error", "Playback could not start on this device.");
+		});
+		else audio.pause();
+	}, [recorderStatus, showToast]);
+	const handleSelectRecordingCard = (rec) => {
+		if (recorderStatus === "recording" || recorderStatus === "paused") return;
+		if (selectedId === rec.id) return;
+		stopAudioPlayback();
+		setSelectedId(rec.id);
+		setPlayingId(rec.id);
+		setPlaybackTime(0);
+		setPlaybackDuration(rec.duration || 0);
+		activeVersionLoadedRef.current = null;
+	};
+	const handleAllowMicPermission = async () => {
+		setMicError(null);
+		const nativeStatus = getNativePermissionsStatus();
+		if (nativeStatus?.isNative && !nativeStatus.microphone) {
+			if (!(await requestNativeMicrophonePermission())?.microphone) {
+				setMicPermissionState("denied");
+				setMicError("Microphone permission is required for Voice Recorder Pro. Enable Microphone in App Settings or allow the prompt.");
+				return;
+			}
+		}
+		try {
+			(await requestMicrophoneStream(noiseReductionOn)).getTracks().forEach((t) => t.stop());
+			setMicPermissionState("granted");
+			setMicError(null);
+			showToast("success", "Microphone permission allowed! Tap the red mic button to record.");
+		} catch (err) {
+			const domErr = err;
+			if (domErr?.name === "NotAllowedError" || domErr?.name === "PermissionDeniedError") {
+				setMicPermissionState("denied");
+				setMicError("Microphone permission was denied. Please allow microphone access in your browser or Android App Settings.");
+			} else if (domErr?.name === "NotFoundError" || domErr?.name === "DevicesNotFoundError") setMicError("No microphone device was detected on this device.");
+			else setMicError(domErr?.message || "Unable to access the microphone right now.");
+		}
+	};
+	const handleStartRecording = async () => {
+		if (recorderStatus !== "idle") return;
+		stopAudioPlayback();
+		setMicError(null);
+		setRecorderStatus("requesting");
+		try {
+			const nativeStatus = getNativePermissionsStatus();
+			if (nativeStatus?.isNative && !nativeStatus.microphone) {
+				if (!(await requestNativeMicrophonePermission())?.microphone) throw new DOMException("Microphone permission denied", "NotAllowedError");
+			}
+			const stream = await requestMicrophoneStream(noiseReductionOn);
+			setMicPermissionState("granted");
+			micStreamRef.current = stream;
+			const chain = createLiveRecordingChain(stream, noiseReductionOn);
+			liveChainRef.current = chain;
+			const preferredMime = pickBestRecorderMimeType();
+			const recorder = preferredMime ? new MediaRecorder(chain.outputStream, {
+				mimeType: preferredMime,
+				audioBitsPerSecond: 128e3
+			}) : new MediaRecorder(chain.outputStream);
+			recordedChunksRef.current = [];
+			discardOnStopRef.current = false;
+			recorder.ondataavailable = (ev) => {
+				if (ev.data && ev.data.size > 0) recordedChunksRef.current.push(ev.data);
+			};
+			recorder.onstop = async () => {
+				const shouldDiscard = discardOnStopRef.current;
+				const mime = recorder.mimeType || preferredMime || "audio/webm";
+				const finalDurationSec = Math.max(.5, (accumulatedMsRef.current + (segmentStartMsRef.current > 0 ? Date.now() - segmentStartMsRef.current : 0)) / 1e3);
+				const chunks = recordedChunksRef.current.slice();
+				recordedChunksRef.current = [];
+				await cleanupRecordingHardware();
+				setLiveWaveBars(Array.from({ length: WAVE_BAR_COUNT }, () => .12));
+				if (shouldDiscard || chunks.length === 0) {
+					setRecorderStatus("idle");
+					setRecordElapsedSec(0);
+					return;
+				}
+				setRecorderStatus("saving");
+				try {
+					const rawBlob = new Blob(chunks, { type: mime });
+					const peaks = await extractWaveformPeaks(rawBlob, WAVE_BAR_COUNT);
+					const count = recordings.length + 1;
+					const now = Date.now();
+					const newRec = {
+						id: `voice_${now}_${Math.random().toString(36).slice(2, 7)}`,
+						title: `Voice Memo ${count}`,
+						createdAt: now,
+						updatedAt: now,
+						duration: Math.round(finalDurationSec * 10) / 10,
+						originalBlob: rawBlob,
+						cleanedBlob: null,
+						noiseReducedOnRecord: noiseReductionOn,
+						activeVersion: "original",
+						waveformPeaks: peaks
+					};
+					await voiceRecorderDbService.saveRecording(newRec);
+					await dbService.logActivity({
+						type: "voice",
+						title: `Recorded "${newRec.title}"`,
+						detail: noiseReductionOn ? "Saved with Noise Reduction" : "Saved original audio"
+					});
+					setRecordings((prev) => [newRec, ...prev]);
+					setSelectedId(newRec.id);
+					setPlayingId(newRec.id);
+					setPlaybackTime(0);
+					setPlaybackDuration(newRec.duration);
+					activeVersionLoadedRef.current = null;
+					showToast("success", `"${newRec.title}" saved offline.`);
+				} catch {
+					showToast("error", "Failed to save recording to device storage.");
+				} finally {
+					setRecorderStatus("idle");
+					setRecordElapsedSec(0);
+				}
+			};
+			mediaRecorderRef.current = recorder;
+			accumulatedMsRef.current = 0;
+			segmentStartMsRef.current = Date.now();
+			setRecordElapsedSec(0);
+			recorder.start(250);
+			setRecorderStatus("recording");
+			recordTimerRef.current = window.setInterval(() => {
+				if (segmentStartMsRef.current > 0) {
+					const totalMs = accumulatedMsRef.current + (Date.now() - segmentStartMsRef.current);
+					setRecordElapsedSec(totalMs / 1e3);
+				}
+			}, 100);
+			const freqData = new Uint8Array(chain.analyser.frequencyBinCount);
+			const drawWave = () => {
+				if (!liveChainRef.current) return;
+				chain.analyser.getByteFrequencyData(freqData);
+				const nextBars = [];
+				const usableBins = Math.max(WAVE_BAR_COUNT, Math.floor(freqData.length * .72));
+				const step = Math.max(1, Math.floor(usableBins / WAVE_BAR_COUNT));
+				for (let i = 0; i < WAVE_BAR_COUNT; i += 1) {
+					let sum = 0;
+					for (let j = 0; j < step; j += 1) sum += freqData[Math.min(freqData.length - 1, i * step + j)] || 0;
+					const avg = sum / (step * 255);
+					nextBars.push(Math.max(.1, Math.min(1, avg * 1.45)));
+				}
+				setLiveWaveBars(nextBars);
+				waveRafRef.current = window.requestAnimationFrame(drawWave);
+			};
+			waveRafRef.current = window.requestAnimationFrame(drawWave);
+		} catch (err) {
+			await cleanupRecordingHardware();
+			setRecorderStatus("idle");
+			const domErr = err;
+			if (domErr?.name === "NotAllowedError" || domErr?.name === "PermissionDeniedError") {
+				setMicPermissionState("denied");
+				setMicError("Microphone permission was denied. Please allow microphone access in your browser or Android App Settings and try again.");
+			} else if (domErr?.name === "NotFoundError" || domErr?.name === "DevicesNotFoundError") setMicError("No microphone device was detected. Connect a microphone and try again.");
+			else setMicError(domErr?.message || "Unable to access the microphone right now.");
+		}
+	};
+	const handlePauseRecording = () => {
+		const rec = mediaRecorderRef.current;
+		if (!rec || rec.state !== "recording") return;
+		if (segmentStartMsRef.current > 0) {
+			accumulatedMsRef.current += Date.now() - segmentStartMsRef.current;
+			segmentStartMsRef.current = 0;
+		}
+		setRecordElapsedSec(accumulatedMsRef.current / 1e3);
+		rec.pause();
+		setRecorderStatus("paused");
+	};
+	const handleResumeRecording = () => {
+		const rec = mediaRecorderRef.current;
+		if (!rec || rec.state !== "paused") return;
+		segmentStartMsRef.current = Date.now();
+		rec.resume();
+		setRecorderStatus("recording");
+	};
+	const handleStopAndSaveRecording = () => {
+		const rec = mediaRecorderRef.current;
+		if (!rec || rec.state === "inactive") return;
+		discardOnStopRef.current = false;
+		rec.stop();
+	};
+	const handleCancelRecording = () => {
+		const rec = mediaRecorderRef.current;
+		if (!rec || rec.state === "inactive") return;
+		discardOnStopRef.current = true;
+		rec.stop();
+		showToast("info", "Recording discarded.");
+	};
+	const handleSkipSeconds = (delta) => {
+		if (recorderStatus === "recording" || recorderStatus === "paused") return;
+		const focused = selectedRecording;
+		if (!focused) return;
+		const audio = audioElRef.current;
+		const baseTime = playingId === focused.id && audio ? audio.currentTime : playbackTime;
+		const dur = playingId === focused.id && playbackDuration > 0 ? playbackDuration : focused.duration;
+		const target = Math.max(0, Math.min(dur, baseTime + delta));
+		playOrToggleRecording(focused, false, target);
+	};
+	const handleCleanRecording = async (rec) => {
+		if (cleaningIds[rec.id]) return;
+		setCleaningIds((prev) => ({
+			...prev,
+			[rec.id]: true
+		}));
+		try {
+			const cleanedBlob = await applyOfflineNoiseReduction(rec.originalBlob);
+			const cleanedPeaks = await extractWaveformPeaks(cleanedBlob, WAVE_BAR_COUNT);
+			const updated = await voiceRecorderDbService.updateRecording(rec.id, {
+				cleanedBlob,
+				activeVersion: "cleaned",
+				waveformPeaks: cleanedPeaks
+			});
+			if (updated) {
+				setRecordings((prev) => prev.map((item) => item.id === rec.id ? updated : item));
+				if (playingId === rec.id) {
+					const audio = audioElRef.current;
+					const wasPlaying = Boolean(audio && !audio.paused);
+					const curTime = audio?.currentTime || 0;
+					activeVersionLoadedRef.current = null;
+					if (wasPlaying) await playOrToggleRecording(updated, true, curTime);
+				}
+				showToast("success", `Noise reduction applied to "${rec.title}". Switch between Original & Cleaned anytime.`);
+			}
+		} catch {
+			showToast("error", "Could not clean audio on this recording.");
+		} finally {
+			setCleaningIds((prev) => {
+				const next = { ...prev };
+				delete next[rec.id];
+				return next;
+			});
+		}
+	};
+	const handleSwitchVersion = async (rec, version) => {
+		if (version === "cleaned" && !rec.cleanedBlob) {
+			await handleCleanRecording(rec);
+			return;
+		}
+		if (rec.activeVersion === version) return;
+		const updated = await voiceRecorderDbService.updateRecording(rec.id, { activeVersion: version });
+		if (!updated) return;
+		setRecordings((prev) => prev.map((item) => item.id === rec.id ? updated : item));
+		if (playingId === rec.id && audioElRef.current) {
+			const wasPlaying = !audioElRef.current.paused;
+			const resumeAt = audioElRef.current.currentTime || 0;
+			activeVersionLoadedRef.current = null;
+			if (wasPlaying) await playOrToggleRecording(updated, true, resumeAt);
+			else {
+				const url = URL.createObjectURL(version === "cleaned" && updated.cleanedBlob ? updated.cleanedBlob : updated.originalBlob);
+				if (audioObjectUrlRef.current) URL.revokeObjectURL(audioObjectUrlRef.current);
+				audioObjectUrlRef.current = url;
+				audioElRef.current.src = url;
+				audioElRef.current.currentTime = resumeAt;
+				activeVersionLoadedRef.current = {
+					id: updated.id,
+					version
+				};
+			}
+		}
+	};
+	const handleOpenRename = (rec) => {
+		setMenuRecordingId(null);
+		setRenameTargetId(rec.id);
+		setRenameDraft(rec.title);
+	};
+	const handleSaveRename = async (e) => {
+		e.preventDefault();
+		if (!renameTargetId) return;
+		const clean = renameDraft.trim();
+		if (!clean) return;
+		const updated = await voiceRecorderDbService.updateRecording(renameTargetId, { title: clean });
+		if (updated) {
+			setRecordings((prev) => prev.map((r) => r.id === renameTargetId ? updated : r));
+			showToast("success", `Renamed to "${clean}".`);
+		}
+		setRenameTargetId(null);
+	};
+	const handleDeleteRecording = async (id) => {
+		if (playingId === id) {
+			stopAudioPlayback();
+			setPlayingId(null);
+			setPlaybackTime(0);
+		}
+		await voiceRecorderDbService.deleteRecording(id);
+		setRecordings((prev) => {
+			const next = prev.filter((r) => r.id !== id);
+			if (selectedId === id) setSelectedId(next[0]?.id ?? null);
+			return next;
+		});
+		setConfirmDeleteId(null);
+		setMenuRecordingId(null);
+		showToast("info", "Recording deleted.");
+	};
+	const encodeForExportFormat = async (blob, format) => {
+		switch (format) {
+			case "mp3": return encodeAudioBlobToMp3(blob, 128);
+			case "aac": return encodeAudioBlobToAac(blob, 128e3);
+			case "m4a": return encodeAudioBlobToM4a(blob, 128e3);
+			default: return encodeAudioBlobToWav(blob);
+		}
+	};
+	const handleExportRecording = async (rec, format, pickFolder = false) => {
+		const busyKey = `${rec.id}_${format}_${pickFolder ? "folder" : "dl"}`;
+		setExportBusyKey(busyKey);
+		try {
+			const activeBlob = rec.activeVersion === "cleaned" && rec.cleanedBlob ? rec.cleanedBlob : rec.originalBlob;
+			const versionSuffix = rec.activeVersion === "cleaned" && rec.cleanedBlob ? "_Cleaned" : "";
+			const outBlob = await encodeForExportFormat(activeBlob, format);
+			const fileName = sanitizeAudioFileName(`${rec.title}${versionSuffix}`, format);
+			const mode = await saveAudioToDevice(outBlob, fileName, { pickFolder });
+			if (mode === "folder") showToast("success", `Saved ${fileName} to selected folder.`);
+			else if (mode === "android" || mode === "downloads") showToast("success", `${fileName} saved to Downloads.`);
+		} catch (err) {
+			const msg = err instanceof Error && err.message ? err.message : `Could not export ${format.toUpperCase()} right now.`;
+			showToast("error", msg);
+		} finally {
+			setExportBusyKey(null);
+		}
+	};
+	const handleShareRecording = async (rec, format = "mp3") => {
+		const busyKey = `${rec.id}_share`;
+		setExportBusyKey(busyKey);
+		try {
+			const activeBlob = rec.activeVersion === "cleaned" && rec.cleanedBlob ? rec.cleanedBlob : rec.originalBlob;
+			const outBlob = await encodeForExportFormat(activeBlob, format);
+			const fileName = sanitizeAudioFileName(rec.title, format);
+			const result = await shareAudioRecording(outBlob, fileName, rec.title);
+			if (result === "shared") showToast("success", `Shared "${rec.title}".`);
+			else if (result === "unsupported") {
+				await saveAudioToDevice(outBlob, fileName);
+				showToast("info", "Direct file sharing is not supported in this browser — file downloaded so you can share it from Downloads.");
+			}
+		} catch {
+			showToast("error", "Unable to share this recording on the current device.");
+		} finally {
+			setExportBusyKey(null);
+		}
+	};
+	const selectedRecording = (0, import_react.useMemo)(() => recordings.find((r) => r.id === selectedId) || recordings[0] || null, [recordings, selectedId]);
+	const stackedBehindRecordings = (0, import_react.useMemo)(() => {
+		if (!selectedRecording) return [];
+		return recordings.filter((r) => r.id !== selectedRecording.id).slice(0, 2);
+	}, [recordings, selectedRecording]);
+	const isActivelyRecording = recorderStatus === "recording" || recorderStatus === "paused";
+	const dialProgressRatio = (0, import_react.useMemo)(() => {
+		if (isActivelyRecording) return 1;
+		if (!selectedRecording) return 0;
+		if (playingId !== selectedRecording.id) return 0;
+		const total = playbackDuration > 0 ? playbackDuration : selectedRecording.duration;
+		if (!total) return 0;
+		return Math.max(0, Math.min(1, playbackTime / total));
+	}, [
+		isActivelyRecording,
+		selectedRecording,
+		playingId,
+		playbackDuration,
+		playbackTime
+	]);
+	const dialDisplayTimer = (0, import_react.useMemo)(() => {
+		if (isActivelyRecording) return formatTimerClock(recordElapsedSec);
+		if (selectedRecording) {
+			if (playingId === selectedRecording.id && playbackTime > 0) return formatTimerClock(playbackTime);
+			return formatTimerClock(selectedRecording.duration);
+		}
+		return "00:00";
+	}, [
+		isActivelyRecording,
+		recordElapsedSec,
+		selectedRecording,
+		playingId,
+		playbackTime
+	]);
+	const supportsFolderPicker = typeof window !== "undefined" && typeof window.showSaveFilePicker === "function";
+	const radialTicks = (0, import_react.useMemo)(() => {
+		const cx = 160;
+		const cy = 160;
+		return Array.from({ length: TICK_COUNT }, (_, idx) => {
+			const rad = (idx / TICK_COUNT * 360 - 90) * Math.PI / 180;
+			const isMajor = idx % 8 === 0;
+			const outerR = 152;
+			const innerR = isMajor ? 136 : 141;
+			return {
+				idx,
+				rad,
+				x1: cx + Math.cos(rad) * innerR,
+				y1: cy + Math.sin(rad) * innerR,
+				x2: cx + Math.cos(rad) * outerR,
+				y2: cy + Math.sin(rad) * outerR,
+				isMajor
+			};
+		});
+	}, []);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-6",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: statusNotice && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+				initial: {
+					opacity: 0,
+					y: -8
+				},
+				animate: {
+					opacity: 1,
+					y: 0
+				},
+				exit: {
+					opacity: 0,
+					y: -8
+				},
+				className: `rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm ${statusNotice.type === "error" ? "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-200 border-rose-500/20" : statusNotice.type === "success" ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border-emerald-500/25" : "bg-white dark:bg-[#151815] text-[#111311] dark:text-[#F4F6F3] border-black/[0.06] dark:border-white/[0.08]"}`,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: statusNotice.message }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => setStatusNotice(null),
+					"aria-label": "Dismiss notification",
+					className: "p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-3.5 w-3.5" })
+				})]
+			}) }),
+			!micError && micPermissionState !== "granted" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mx-auto max-w-[440px] rounded-3xl bg-white dark:bg-[#151815] border border-black/[0.06] dark:border-white/[0.08] p-4 shadow-sm flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-3 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "h-10 w-10 rounded-2xl bg-[#FF3B1D]/12 text-[#FF3B1D] flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-5 w-5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs sm:text-sm font-extrabold text-[#111311] dark:text-[#F4F6F3] truncate",
+							children: "Microphone Permission"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] text-[#646A63] dark:text-[#9BA399] truncate",
+							children: micPermissionState === "denied" ? "Blocked — tap Allow or App Settings" : "Allow mic access to record voice memos"
+						})]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-1.5 shrink-0",
+					children: [Boolean(getNativePermissionsStatus()?.isNative) && micPermissionState === "denied" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => openNativeAppPermissionsSettings(),
+						className: "min-h-[36px] px-3 rounded-xl bg-[#F4F5F2] dark:bg-[#1E221D] text-xs font-bold text-[#111311] dark:text-[#F4F6F3]",
+						children: "App Settings"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => void handleAllowMicPermission(),
+						className: "min-h-[36px] px-3.5 rounded-xl bg-[#FF3B1D] text-white text-xs font-bold hover:bg-[#E83215] transition active:scale-95",
+						children: "Allow Mic"
+					})]
+				})]
+			}),
+			micError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-3xl bg-rose-50 dark:bg-rose-950/40 border border-rose-500/25 p-4 flex items-start gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "h-10 w-10 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicOff, { className: "h-5 w-5" })
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex-1 min-w-0",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-sm font-extrabold text-rose-800 dark:text-rose-200",
+							children: "Microphone Access Required"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-0.5 text-xs text-rose-700/90 dark:text-rose-200/80",
+							children: micError
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-2.5 flex flex-wrap gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										setMicError(null);
+										handleAllowMicPermission();
+									},
+									className: "min-h-[36px] px-3.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition",
+									children: "Allow Microphone"
+								}),
+								Boolean(getNativePermissionsStatus()?.isNative) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => openNativeAppPermissionsSettings(),
+									className: "min-h-[36px] px-3.5 rounded-xl bg-white dark:bg-[#151815] text-xs font-bold text-rose-700 dark:text-rose-200 border border-rose-500/20",
+									children: "Open App Settings"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setMicError(null),
+									className: "min-h-[36px] px-3 rounded-xl bg-white/80 dark:bg-black/30 text-xs font-semibold text-rose-800 dark:text-rose-200",
+									children: "Dismiss"
+								})
+							]
+						})
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "mx-auto max-w-[440px] rounded-[36px] bg-[#FAFBF9] dark:bg-[#121512] border border-black/[0.06] dark:border-white/[0.08] shadow-[0_20px_60px_rgba(0,0,0,0.08)] overflow-hidden",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "px-6 pt-6 pb-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start justify-between gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#646A63] dark:text-[#9BA399]",
+								children: "Voice Recorder Pro · Offline"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+								className: "mt-0.5 text-[34px] sm:text-[38px] font-black uppercase leading-[0.92] tracking-[-0.04em] text-[#111311] dark:text-[#F4F6F3]",
+								children: [
+									"VOICE",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
+									"MEMOS"
+								]
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => handleToggleNoiseReduction(!noiseReductionOn),
+								"aria-pressed": noiseReductionOn,
+								className: `mt-1 px-3 py-2 rounded-2xl border text-left transition active:scale-[0.97] ${noiseReductionOn ? "bg-[#111311] dark:bg-accent-400 text-white dark:text-[#111311] border-[#111311] dark:border-accent-400 shadow-sm" : "bg-[#EFF1EC] dark:bg-[#1B1F1B] text-[#646A63] dark:text-[#9BA399] border-black/[0.06] dark:border-white/[0.08]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-[11px] font-extrabold uppercase tracking-wider",
+										children: ["NR ", noiseReductionOn ? "ON" : "OFF"]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: `text-[9px] font-medium mt-0.5 ${noiseReductionOn ? "text-white/75 dark:text-[#111311]/75" : "text-[#7A8078] dark:text-[#848C82]"}`,
+									children: noiseReductionOn ? "Voice Clarity" : "Raw Mic"
+								})]
+							})]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative px-4 pt-3 pb-4 flex flex-col items-center",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+								layout: true,
+								className: "relative z-20 w-[292px] h-[292px] sm:w-[310px] sm:h-[310px] rounded-full bg-white dark:bg-[#191D19] shadow-[0_18px_46px_rgba(0,0,0,0.09)] dark:shadow-[0_18px_50px_rgba(0,0,0,0.55)] border border-black/[0.05] dark:border-white/[0.07] flex items-center justify-center",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+									viewBox: "0 0 320 320",
+									className: "absolute inset-0 w-full h-full pointer-events-none",
+									"aria-hidden": "true",
+									children: radialTicks.map((tick) => {
+										const waveSample = liveWaveBars[Math.floor(tick.idx / TICK_COUNT * WAVE_BAR_COUNT)] || .12;
+										const liveActive = isActivelyRecording && waveSample > .24;
+										const progressActive = !isActivelyRecording && tick.idx / TICK_COUNT <= dialProgressRatio && dialProgressRatio > 0;
+										const cx = 160;
+										const cy = 160;
+										const dynamicInner = isActivelyRecording ? 144 - waveSample * 16 : progressActive ? 135 : tick.isMajor ? 138 : 142;
+										const x1 = cx + Math.cos(tick.rad) * dynamicInner;
+										const y1 = cy + Math.sin(tick.rad) * dynamicInner;
+										let strokeClass = "stroke-[#D7DBD4] dark:stroke-[#2D332D]";
+										if (liveActive) strokeClass = "stroke-[#FF3B1D]";
+										else if (progressActive) strokeClass = "stroke-[#111311] dark:stroke-accent-400";
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+											x1,
+											y1,
+											x2: tick.x2,
+											y2: tick.y2,
+											strokeWidth: progressActive || liveActive ? 2 : 1.35,
+											strokeLinecap: "round",
+											className: `${strokeClass} transition-colors duration-100`
+										}, tick.idx);
+									})
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative z-10 w-[212px] flex flex-col items-center text-center px-2",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-h-[42px] flex flex-col items-center justify-center",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-[15px] font-extrabold leading-tight text-[#111311] dark:text-[#F4F6F3] line-clamp-2",
+												children: isActivelyRecording ? recorderStatus === "paused" ? "Recording Paused" : "New Recording" : selectedRecording ? selectedRecording.title : "Ready to Record"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "mt-1 text-[10px] font-bold uppercase tracking-wider text-[#646A63] dark:text-[#9BA399]",
+												children: isActivelyRecording ? noiseReductionOn ? "Noise Reduction Active" : "Raw Mic Capture" : selectedRecording ? selectedRecording.activeVersion === "cleaned" && selectedRecording.cleanedBlob ? "Cleaned Audio" : selectedRecording.noiseReducedOnRecord ? "Recorded w/ NR" : "Original Audio" : micPermissionState === "denied" ? "Mic Permission Blocked" : "Tap Red Mic Below"
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-3 flex items-center justify-center gap-5",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
+													type: "button",
+													whileTap: { scale: .9 },
+													disabled: isActivelyRecording || !selectedRecording,
+													onClick: () => handleSkipSeconds(-10),
+													"aria-label": "Rewind 10 seconds",
+													className: "relative h-10 w-10 rounded-full flex items-center justify-center text-[#3D423C] dark:text-[#C5CCC3] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] disabled:opacity-30 transition",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-6 w-6 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "absolute text-[9px] font-black tracking-tighter mt-0.5",
+														children: "10"
+													})]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+													type: "button",
+													whileHover: { scale: 1.05 },
+													whileTap: { scale: .92 },
+													transition: {
+														type: "spring",
+														stiffness: 420,
+														damping: 24
+													},
+													onClick: () => {
+														if (recorderStatus === "recording") handlePauseRecording();
+														else if (recorderStatus === "paused") handleResumeRecording();
+														else if (selectedRecording) playOrToggleRecording(selectedRecording);
+														else handleStartRecording();
+													},
+													"aria-label": recorderStatus === "recording" ? "Pause recording" : recorderStatus === "paused" ? "Resume recording" : selectedRecording && playingId === selectedRecording.id && isAudioPlaying ? "Pause memo playback" : selectedRecording ? "Play memo" : "Start recording",
+													className: "h-[68px] w-[68px] rounded-full bg-[#111311] dark:bg-[#F4F6F3] text-white dark:text-[#111311] flex items-center justify-center shadow-[0_12px_26px_rgba(17,19,17,0.3)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.65)]",
+													children: recorderStatus === "recording" || !isActivelyRecording && selectedRecording && playingId === selectedRecording.id && isAudioPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-7 w-7 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-7 w-7 fill-current ml-0.5" })
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
+													type: "button",
+													whileTap: { scale: .9 },
+													disabled: isActivelyRecording || !selectedRecording,
+													onClick: () => handleSkipSeconds(10),
+													"aria-label": "Forward 10 seconds",
+													className: "relative h-10 w-10 rounded-full flex items-center justify-center text-[#3D423C] dark:text-[#C5CCC3] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] disabled:opacity-30 transition",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCw, { className: "h-6 w-6 stroke-[1.75]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "absolute text-[9px] font-black tracking-tighter mt-0.5",
+														children: "10"
+													})]
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "mt-3 text-base font-bold font-mono-tabular tracking-tight text-[#848A82] dark:text-[#9BA399]",
+											children: dialDisplayTimer
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: isActivelyRecording || !selectedRecording,
+											onClick: () => {
+												if (selectedRecording) setMenuRecordingId(selectedRecording.id);
+											},
+											"aria-label": "Recording options",
+											className: "mt-1.5 h-8 px-3 rounded-full flex items-center justify-center text-[#111311] dark:text-[#F4F6F3] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] disabled:opacity-25 transition",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Ellipsis, { className: "h-5 w-5" })
+										})
+									]
+								})]
+							}),
+							!isActivelyRecording && stackedBehindRecordings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "relative w-full flex flex-col items-center pointer-events-auto",
+								children: [stackedBehindRecordings[0] && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => handleSelectRecordingCard(stackedBehindRecordings[0]),
+									className: "relative z-10 -mt-[156px] w-[248px] h-[220px] rounded-full bg-white/95 dark:bg-[#171B17] border border-black/[0.06] dark:border-white/[0.07] shadow-[0_12px_28px_rgba(0,0,0,0.06)] flex flex-col items-center justify-end pb-5 px-8 text-center hover:border-accent-400/60 transition",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3] truncate max-w-[155px]",
+										children: stackedBehindRecordings[0].title
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[10px] font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
+										children: formatTimerClock(stackedBehindRecordings[0].duration)
+									})]
+								}), stackedBehindRecordings[1] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleSelectRecordingCard(stackedBehindRecordings[1]),
+									className: "relative z-[5] -mt-[146px] w-[204px] h-[190px] rounded-full bg-white/80 dark:bg-[#151815]/85 border border-black/[0.05] dark:border-white/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.04)] flex flex-col items-center justify-end pb-4 px-6 text-center hover:border-accent-400/60 transition",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] font-bold text-[#646A63] dark:text-[#9BA399] truncate max-w-[130px]",
+										children: stackedBehindRecordings[1].title
+									})
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "w-full px-3 mt-4",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "rounded-2xl bg-[#EFF1EC] dark:bg-[#1A1E1A] px-3 py-2.5 flex items-center gap-2.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AudioWaveform, { className: "h-4 w-4 text-[#646A63] dark:text-[#9BA399] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "flex-1 h-8 flex items-center justify-between gap-[2px]",
+										children: (isActivelyRecording ? liveWaveBars : selectedRecording?.waveformPeaks || liveWaveBars).map((amp, i) => {
+											const pct = Math.max(12, Math.min(100, Math.round(amp * 100)));
+											const isBarPlayed = !isActivelyRecording && selectedRecording && playingId === selectedRecording.id && i / WAVE_BAR_COUNT <= dialProgressRatio;
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												disabled: isActivelyRecording || !selectedRecording,
+												onClick: () => {
+													if (!selectedRecording || isActivelyRecording) return;
+													const dur = playbackDuration > 0 ? playbackDuration : selectedRecording.duration;
+													playOrToggleRecording(selectedRecording, false, i / WAVE_BAR_COUNT * dur);
+												},
+												"aria-label": `Waveform segment ${i + 1}`,
+												className: "flex-1 h-full flex items-center justify-center group disabled:cursor-default",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: `w-full rounded-full transition-all duration-100 ${isActivelyRecording ? recorderStatus === "paused" ? "bg-amber-500/70" : "bg-[#FF3B1D]" : isBarPlayed ? "bg-[#111311] dark:bg-accent-400" : "bg-[#C4C9C0] dark:bg-[#353B34] group-hover:bg-[#8E948C]"}`,
+													style: { height: `${pct}%` }
+												})
+											}, i);
+										})
+									})]
+								})
+							}),
+							!isActivelyRecording && selectedRecording && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "w-full px-3 mt-2.5 flex flex-wrap items-center justify-between gap-2",
+								children: selectedRecording.cleanedBlob ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "w-full rounded-2xl bg-[#EFF1EC] dark:bg-[#1A1E1A] p-1 flex items-center gap-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => void handleSwitchVersion(selectedRecording, "original"),
+										className: `flex-1 min-h-[34px] rounded-xl text-xs font-bold transition ${selectedRecording.activeVersion === "original" ? "bg-white dark:bg-[#262B25] text-[#111311] dark:text-[#F4F6F3] shadow-xs" : "text-[#646A63] dark:text-[#9BA399]"}`,
+										children: "Original"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => void handleSwitchVersion(selectedRecording, "cleaned"),
+										className: `flex-1 min-h-[34px] rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition ${selectedRecording.activeVersion === "cleaned" ? "bg-[#111311] dark:bg-accent-400 text-white dark:text-[#111311] shadow-xs" : "text-[#646A63] dark:text-[#9BA399]"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cleaned (NR)" })]
+									})]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: Boolean(cleaningIds[selectedRecording.id]),
+									onClick: () => void handleCleanRecording(selectedRecording),
+									className: "w-full min-h-[38px] rounded-2xl bg-[#EFF1EC] dark:bg-[#1A1E1A] hover:bg-[#E4E7E0] dark:hover:bg-[#232823] text-xs font-bold text-[#111311] dark:text-[#F4F6F3] inline-flex items-center justify-center gap-2 transition disabled:opacity-60",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WandSparkles, { className: "h-3.5 w-3.5 text-[#FF3B1D]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: cleaningIds[selectedRecording.id] ? "Removing Background Noise..." : "Clean Recording (Post-Noise Reduction)" })]
+								})
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative mt-2 bg-[#0E100E] text-white px-6 pt-5 pb-6 rounded-t-[30px]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-center gap-6",
+							children: [
+								isActivelyRecording && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
+									initial: {
+										opacity: 0,
+										scale: .85
+									},
+									animate: {
+										opacity: 1,
+										scale: 1
+									},
+									type: "button",
+									onClick: handleCancelRecording,
+									"aria-label": "Discard recording",
+									className: "h-12 px-4 rounded-full bg-white/10 hover:bg-white/15 text-xs font-bold text-white/85 inline-flex items-center gap-1.5 transition",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Discard" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative h-[86px] w-[86px] flex items-center justify-center",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+										viewBox: "0 0 100 100",
+										className: `absolute inset-0 w-full h-full pointer-events-none ${recorderStatus === "recording" ? "animate-spin" : ""}`,
+										style: { animationDuration: "14s" },
+										"aria-hidden": "true",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+											cx: "50",
+											cy: "50",
+											r: "45",
+											fill: "none",
+											stroke: "rgba(255,255,255,0.6)",
+											strokeWidth: "2.4",
+											strokeDasharray: "2 4.2"
+										})
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+										type: "button",
+										whileHover: { scale: 1.05 },
+										whileTap: { scale: .92 },
+										transition: {
+											type: "spring",
+											stiffness: 420,
+											damping: 24
+										},
+										disabled: recorderStatus === "requesting" || recorderStatus === "saving",
+										onClick: () => {
+											if (isActivelyRecording) handleStopAndSaveRecording();
+											else handleStartRecording();
+										},
+										"aria-label": isActivelyRecording ? "Stop and save recording" : "Start voice recording",
+										className: "relative z-10 h-[66px] w-[66px] rounded-full bg-[#FF3B1D] hover:bg-[#FF4F33] text-white flex items-center justify-center shadow-[0_0_26px_rgba(255,59,29,0.55)] disabled:opacity-60 transition",
+										children: isActivelyRecording ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Square, { className: "h-6 w-6 fill-current rounded-sm" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "h-7 w-7" })
+									})]
+								}),
+								isActivelyRecording && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+									initial: {
+										opacity: 0,
+										scale: .85
+									},
+									animate: {
+										opacity: 1,
+										scale: 1
+									},
+									type: "button",
+									onClick: () => recorderStatus === "recording" ? handlePauseRecording() : handleResumeRecording(),
+									"aria-label": recorderStatus === "recording" ? "Pause recording" : "Resume recording",
+									className: "h-12 px-4 rounded-full bg-white/10 hover:bg-white/15 text-xs font-bold text-white inline-flex items-center gap-1.5 transition",
+									children: recorderStatus === "recording" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pause" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Resume" })] })
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-3 text-center text-xs font-medium text-white/65",
+							children: recorderStatus === "requesting" ? "Requesting microphone permission..." : recorderStatus === "saving" ? "Saving recording locally..." : recorderStatus === "recording" ? `Recording live (${noiseReductionOn ? "Noise Reduction ON" : "Original Audio"}) · Tap red button to save` : recorderStatus === "paused" ? "Paused · Tap Resume or Stop to save" : "Tap to record a new voice memo"
+						})]
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06]",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-center justify-between gap-2 mb-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+						className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+						children: [
+							"My Recordings (",
+							recordings.length,
+							")"
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+						children: "Stored privately offline on your device · Export as MP3, WAV, AAC or M4A"
+					})] }), recordings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F5F2] dark:bg-[#1E221D] text-xs font-bold text-[#646A63] dark:text-[#9BA399]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "100% Offline" })]
+					})]
+				}), recordings.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-8 text-center",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "mx-auto h-12 w-12 rounded-2xl bg-[#FF3B1D]/15 text-[#FF3B1D] flex items-center justify-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "h-6 w-6" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "mt-3 text-sm font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "No voice recordings yet"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1 text-xs text-[#646A63] dark:text-[#9BA399] max-w-sm mx-auto",
+							children: "Tap the red microphone button above to record crisp audio with real-time Noise Reduction."
+						})
+					]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "space-y-3",
+					children: recordings.map((rec) => {
+						const isSelected = selectedRecording?.id === rec.id;
+						const isThisPlaying = playingId === rec.id && isAudioPlaying;
+						const isCleaning = Boolean(cleaningIds[rec.id]);
+						const isBusyExport = exportBusyKey?.startsWith(rec.id);
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: `rounded-2xl p-4 border transition ${isSelected ? "bg-[#FAFBF8] dark:bg-[#1A1E1A] border-[#111311]/20 dark:border-accent-400/40 shadow-sm" : "bg-[#F4F5F2] dark:bg-[#1B1F1B] border-transparent hover:border-black/[0.08] dark:hover:border-white/[0.1]"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-start gap-3",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+										type: "button",
+										whileTap: { scale: .92 },
+										onClick: () => void playOrToggleRecording(rec),
+										"aria-label": isThisPlaying ? `Pause ${rec.title}` : `Play ${rec.title}`,
+										className: `h-11 w-11 rounded-full flex items-center justify-center shrink-0 transition ${isThisPlaying ? "bg-[#FF3B1D] text-white shadow-md" : "bg-[#111311] dark:bg-[#F4F6F3] text-white dark:text-[#111311]"}`,
+										children: isThisPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current ml-0.5" })
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										onClick: () => handleSelectRecordingCard(rec),
+										className: "flex-1 min-w-0 cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center gap-2",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+													className: "text-sm sm:text-base font-extrabold text-[#111311] dark:text-[#F4F6F3] truncate",
+													children: rec.title
+												}),
+												rec.cleanedBlob && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+													children: rec.activeVersion === "cleaned" ? "Cleaned Active" : "Cleaned Ready"
+												}),
+												rec.noiseReducedOnRecord && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/[0.06] dark:bg-white/[0.1] text-[#646A63] dark:text-[#C5CCC3]",
+													children: "NR Mic"
+												})
+											]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "mt-0.5 text-xs font-medium text-[#646A63] dark:text-[#9BA399]",
+											children: [
+												formatRecordDate(rec.createdAt),
+												" ·",
+												" ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono-tabular font-bold",
+													children: formatTimerClock(rec.duration)
+												})
+											]
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1 shrink-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => handleOpenRename(rec),
+											"aria-label": `Rename ${rec.title}`,
+											className: "h-9 w-9 rounded-xl flex items-center justify-center text-[#646A63] dark:text-[#9BA399] hover:bg-black/5 dark:hover:bg-white/10 transition",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "h-4 w-4" })
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => setConfirmDeleteId(rec.id),
+											"aria-label": `Delete ${rec.title}`,
+											className: "h-9 w-9 rounded-xl flex items-center justify-center text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+										})]
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-3 pt-3 border-t border-black/[0.05] dark:border-white/[0.06] flex flex-wrap items-center gap-2",
+								children: [
+									rec.cleanedBlob ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "inline-flex rounded-xl bg-black/[0.05] dark:bg-white/[0.07] p-0.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => void handleSwitchVersion(rec, "original"),
+											className: `px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${rec.activeVersion === "original" ? "bg-white dark:bg-[#282E27] text-[#111311] dark:text-white shadow-xs" : "text-[#646A63] dark:text-[#9BA399]"}`,
+											children: "Original"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => void handleSwitchVersion(rec, "cleaned"),
+											className: `px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${rec.activeVersion === "cleaned" ? "bg-[#111311] dark:bg-accent-400 text-white dark:text-[#111311] shadow-xs" : "text-[#646A63] dark:text-[#9BA399]"}`,
+											children: "Cleaned ✨"
+										})]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: isCleaning,
+										onClick: () => void handleCleanRecording(rec),
+										className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#232823] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/[0.08] inline-flex items-center gap-1.5 hover:border-[#FF3B1D]/50 disabled:opacity-60 transition",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WandSparkles, { className: "h-3.5 w-3.5 text-[#FF3B1D]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: isCleaning ? "Cleaning..." : "Clean Noise" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: Boolean(isBusyExport),
+										onClick: () => void handleExportRecording(rec, "mp3", false),
+										className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#232823] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/[0.08] inline-flex items-center gap-1.5 hover:border-accent-400 disabled:opacity-55 transition",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: exportBusyKey === `${rec.id}_mp3_dl` ? "Encoding..." : "MP3" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: Boolean(isBusyExport),
+										onClick: () => void handleExportRecording(rec, "wav", false),
+										className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#232823] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/[0.08] inline-flex items-center gap-1.5 hover:border-accent-400 disabled:opacity-55 transition",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 text-sky-600 dark:text-sky-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: exportBusyKey === `${rec.id}_wav_dl` ? "Saving..." : "WAV" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: Boolean(isBusyExport),
+										onClick: () => void handleExportRecording(rec, "aac", false),
+										className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#232823] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/[0.08] inline-flex items-center gap-1.5 hover:border-accent-400 disabled:opacity-55 transition",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 text-violet-600 dark:text-violet-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: exportBusyKey === `${rec.id}_aac_dl` ? "Encoding..." : "AAC" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: Boolean(isBusyExport),
+										onClick: () => void handleExportRecording(rec, "m4a", false),
+										className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#232823] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/[0.08] inline-flex items-center gap-1.5 hover:border-accent-400 disabled:opacity-55 transition",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 text-amber-600 dark:text-amber-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: exportBusyKey === `${rec.id}_m4a_dl` ? "Muxing..." : "M4A" })]
+									}),
+									supportsFolderPicker && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: Boolean(isBusyExport),
+										onClick: () => void handleExportRecording(rec, "mp3", true),
+										className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#232823] text-[11px] font-bold text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/[0.08] inline-flex items-center gap-1.5 hover:border-accent-400 disabled:opacity-55 transition",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Folder" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: Boolean(isBusyExport),
+										onClick: () => void handleShareRecording(rec, "mp3"),
+										className: "min-h-[34px] px-3 rounded-xl bg-[#111311] dark:bg-accent-400 text-[11px] font-bold text-white dark:text-[#111311] inline-flex items-center gap-1.5 hover:opacity-90 disabled:opacity-55 transition ml-auto",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: exportBusyKey === `${rec.id}_share` ? "Preparing..." : "Share" })]
+									})
+								]
+							})]
+						}, rec.id);
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: menuRecording && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+				initial: { opacity: 0 },
+				animate: { opacity: 1 },
+				exit: { opacity: 0 },
+				onClick: () => setMenuRecordingId(null),
+				className: "fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-6",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+					initial: {
+						opacity: 0,
+						y: 28,
+						scale: .96
+					},
+					animate: {
+						opacity: 1,
+						y: 0,
+						scale: 1
+					},
+					exit: {
+						opacity: 0,
+						y: 24,
+						scale: .96
+					},
+					onClick: (e) => e.stopPropagation(),
+					className: "w-full max-w-md rounded-3xl bg-white dark:bg-[#151815] p-5 shadow-2xl border border-black/[0.06] dark:border-white/10",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-3 mb-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-base font-extrabold text-[#111311] dark:text-[#F4F6F3] truncate",
+								children: menuRecording.title
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xs text-[#646A63] dark:text-[#9BA399]",
+								children: [
+									formatRecordDate(menuRecording.createdAt),
+									" ·",
+									" ",
+									formatTimerClock(menuRecording.duration)
+								]
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setMenuRecordingId(null),
+							className: "h-9 w-9 rounded-full bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center justify-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => handleOpenRename(menuRecording),
+								className: "min-h-[44px] px-4 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center gap-3 text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Rename Recording" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									const target = menuRecording;
+									setMenuRecordingId(null);
+									handleCleanRecording(target);
+								},
+								className: "min-h-[44px] px-4 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center gap-3 text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WandSparkles, { className: "h-4 w-4 text-[#FF3B1D]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: menuRecording.cleanedBlob ? "Re-apply Noise Reduction" : "Clean Recording (Remove Noise)" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 gap-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											const target = menuRecording;
+											setMenuRecordingId(null);
+											handleExportRecording(target, "mp3", false);
+										},
+										className: "min-h-[44px] px-3.5 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-accent-600 dark:text-accent-300 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export MP3" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											const target = menuRecording;
+											setMenuRecordingId(null);
+											handleExportRecording(target, "wav", false);
+										},
+										className: "min-h-[44px] px-3.5 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export WAV" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											const target = menuRecording;
+											setMenuRecordingId(null);
+											handleExportRecording(target, "aac", false);
+										},
+										className: "min-h-[44px] px-3.5 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-violet-600 dark:text-violet-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export AAC" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											const target = menuRecording;
+											setMenuRecordingId(null);
+											handleExportRecording(target, "m4a", false);
+										},
+										className: "min-h-[44px] px-3.5 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export M4A" })]
+									})
+								]
+							}),
+							supportsFolderPicker && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									const target = menuRecording;
+									setMenuRecordingId(null);
+									handleExportRecording(target, "mp3", true);
+								},
+								className: "min-h-[44px] px-4 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] flex items-center gap-3 text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Save to Selected Folder" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									const target = menuRecording;
+									setMenuRecordingId(null);
+									handleShareRecording(target, "mp3");
+								},
+								className: "min-h-[44px] px-4 rounded-2xl bg-[#111311] dark:bg-accent-400 text-white dark:text-[#111311] flex items-center gap-3 text-sm font-bold",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Share Audio File" })]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									const id = menuRecording.id;
+									setMenuRecordingId(null);
+									setConfirmDeleteId(id);
+								},
+								className: "min-h-[44px] px-4 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 flex items-center gap-3 text-sm font-bold",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Delete Recording" })]
+							})
+						]
+					})]
+				})
+			}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: renameTargetId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+				initial: { opacity: 0 },
+				animate: { opacity: 1 },
+				exit: { opacity: 0 },
+				onClick: () => setRenameTargetId(null),
+				className: "fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.form, {
+					initial: {
+						opacity: 0,
+						scale: .94
+					},
+					animate: {
+						opacity: 1,
+						scale: 1
+					},
+					exit: {
+						opacity: 0,
+						scale: .94
+					},
+					onClick: (e) => e.stopPropagation(),
+					onSubmit: (e) => void handleSaveRename(e),
+					className: "w-full max-w-sm rounded-3xl bg-white dark:bg-[#151815] p-5 shadow-2xl border border-black/[0.06] dark:border-white/10",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "text-base font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "Rename Voice Memo"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "text",
+							autoFocus: true,
+							maxLength: 60,
+							value: renameDraft,
+							onChange: (e) => setRenameDraft(e.target.value),
+							placeholder: "Enter recording name",
+							className: "mt-3 w-full rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] px-4 py-3 text-sm font-semibold text-[#111311] dark:text-[#F4F6F3] border border-black/[0.06] dark:border-white/10 focus:outline-none focus:border-accent-400"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-4 flex items-center justify-end gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setRenameTargetId(null),
+								className: "min-h-[40px] px-4 rounded-xl bg-[#F4F5F2] dark:bg-[#1E221D] text-xs font-bold text-[#646A63] dark:text-[#9BA399]",
+								children: "Cancel"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "submit",
+								className: "min-h-[40px] px-4 rounded-xl bg-[#111311] dark:bg-accent-400 text-white dark:text-[#111311] text-xs font-bold inline-flex items-center gap-1.5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Save" })]
+							})]
+						})
+					]
+				})
+			}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: confirmDeleteId && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+				initial: { opacity: 0 },
+				animate: { opacity: 1 },
+				exit: { opacity: 0 },
+				onClick: () => setConfirmDeleteId(null),
+				className: "fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+					initial: {
+						opacity: 0,
+						scale: .94
+					},
+					animate: {
+						opacity: 1,
+						scale: 1
+					},
+					exit: {
+						opacity: 0,
+						scale: .94
+					},
+					onClick: (e) => e.stopPropagation(),
+					className: "w-full max-w-sm rounded-3xl bg-white dark:bg-[#151815] p-5 shadow-2xl border border-black/[0.06] dark:border-white/10",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "text-base font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+							children: "Delete Recording?"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-1.5 text-xs text-[#646A63] dark:text-[#9BA399]",
+							children: "This will permanently remove this voice recording from your device storage."
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-4 flex items-center justify-end gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setConfirmDeleteId(null),
+								className: "min-h-[40px] px-4 rounded-xl bg-[#F4F5F2] dark:bg-[#1E221D] text-xs font-bold text-[#646A63] dark:text-[#9BA399]",
+								children: "Cancel"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => void handleDeleteRecording(confirmDeleteId),
+								className: "min-h-[40px] px-4 rounded-xl bg-rose-600 text-white text-xs font-bold",
+								children: "Delete"
+							})]
+						})
+					]
+				})
+			}) })
+		]
+	});
+};
 // src/App.tsx
 /**
 * @license
@@ -7443,12 +12109,14 @@ var SHORTCUT_ROUTES = /* @__PURE__ */ new Set([
 	"qr-code",
 	"typing",
 	"fancy-text",
+	"color-studio",
+	"voice-recorder",
 	"ilovepdf",
 	"vault",
 	"profile",
 	"settings"
 ]);
-var TimberCalculatorPage = import_react.lazy(() => __vitePreload(() => import("./feature-timber-DN2UPJC0.js").then((n) => n.t).then((m) => ({ default: m.TimberCalculatorPage })), __vite__mapDeps([3,1,4,5,6])));
+var TimberCalculatorPage = import_react.lazy(() => __vitePreload(() => import("./feature-timber-DRyIVyzE.js").then((n) => n.t).then((m) => ({ default: m.TimberCalculatorPage })), __vite__mapDeps([3,1,4,5,6])));
 function getInitialRoute() {
 	if (typeof window === "undefined") return "home";
 	const param = new URLSearchParams(window.location.search).get("route");
@@ -7556,7 +12224,7 @@ var AppContent = () => {
 		let active = true;
 		let handle = null;
 		__vitePreload(async () => {
-			const { App: CapApp } = await import("./vendor-capacitor-C-QbASlS.js").then((n) => n.t);
+			const { App: CapApp } = await import("./vendor-capacitor-DCupJJfO.js").then((n) => n.t);
 			return { App: CapApp };
 		}, __vite__mapDeps([7,1,3,4,5,6])).then(({ App: CapApp }) => {
 			if (!active) return;
@@ -7766,10 +12434,15 @@ var AppContent = () => {
 				"aio_qr_scan_history_v1",
 				"aio_currency_pair_v1",
 				"aio_audio_volume",
-				"aio_my_music_manifest_v1"
+				"aio_my_music_manifest_v1",
+				"aio_color_studio_favorites_v1"
 			].forEach((key) => localStorage.removeItem(key));
 		} catch {}
-		await Promise.all([dbService.clearAllData(), vaultDbService.clearEntireVault()]);
+		await Promise.all([
+			dbService.clearAllData(),
+			vaultDbService.clearEntireVault(),
+			voiceRecorderDbService.clearAllRecordings()
+		]);
 		preferencesService.clearAllPreferences();
 		setNotes([]);
 		setPrefs(preferencesService.getPreferences());
@@ -7935,6 +12608,8 @@ var AppContent = () => {
 							activeRoute === "qr-code" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QrCodePage, {}),
 							activeRoute === "typing" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypingPage, {}),
 							activeRoute === "fancy-text" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FancyTextPage, {}),
+							activeRoute === "color-studio" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorStudioPage, {}),
+							activeRoute === "voice-recorder" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VoiceRecorderPage, {}),
 							activeRoute === "ilovepdf" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ILovePdfPage, {}),
 							activeRoute === "vault" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VaultPage, {
 								userName: prefs.userName,

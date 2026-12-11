@@ -10,6 +10,8 @@ import {
   Images,
   Keyboard,
   MapPin,
+  Mic,
+  Palette,
   QrCode,
   Settings,
   ShieldCheck,
@@ -33,6 +35,8 @@ export type QuickActionType =
   | 'open-qr-code'
   | 'open-typing'
   | 'open-fancy-text'
+  | 'open-color-studio'
+  | 'open-voice-recorder'
   | 'open-vault'
   | 'open-settings';
 
@@ -81,6 +85,22 @@ const DOCK_ACTIONS: {
     subtitle: '40 font styles',
     Icon: Sparkles,
     accent: 'bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/50 dark:text-fuchsia-300',
+  },
+  {
+    id: 'open-color-studio',
+    route: 'color-studio',
+    label: 'Color Studio',
+    subtitle: 'Picker & palettes',
+    Icon: Palette,
+    accent: 'bg-pink-50 text-pink-700 dark:bg-pink-950/50 dark:text-pink-300',
+  },
+  {
+    id: 'open-voice-recorder',
+    route: 'voice-recorder',
+    label: 'Voice Pro',
+    subtitle: 'Noise-free mic',
+    Icon: Mic,
+    accent: 'bg-orange-50 text-[#FF3B1D] dark:bg-orange-950/50 dark:text-orange-400',
   },
   {
     id: 'open-ilovepdf',

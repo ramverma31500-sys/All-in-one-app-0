@@ -1,5 +1,5 @@
 import { r as __exportAll } from "./rolldown-runtime-DQp2zzRu.js";
-import { i as __vitePreload } from "./feature-timber-DN2UPJC0.js";
+import { i as __vitePreload } from "./feature-timber-DRyIVyzE.js";
 // node_modules/@capacitor/core/dist/index.js
 /*! Capacitor: https://capacitorjs.com/ - MIT License */
 var ExceptionCode;

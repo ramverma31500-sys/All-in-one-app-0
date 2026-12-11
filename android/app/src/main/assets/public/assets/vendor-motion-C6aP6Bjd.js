@@ -1,5 +1,5 @@
 import { a as __toESM } from "./rolldown-runtime-DQp2zzRu.js";
-import { Ct as velocityPerSecond, Dt as clamp, Et as invariant, Mt as require_react, Ot as useIsomorphicLayoutEffect, St as frameData, Tt as noop, _t as JSAnimation, bt as cancelFrame, ct as resize, dt as isHTMLElement, ft as isMotionValue, gt as supportsViewTimeline, ht as supportsScrollTimeline, kt as useConstant, lt as cancelMicrotask, mt as motionValue, pt as collectMotionValues, st as MotionConfigContext, ut as microtask, vt as defaultOffset$1, wt as progress, xt as frame, yt as interpolate } from "./feature-music-B6aGh6yp.js";
+import { At as invariant, Ct as interpolate, Dt as velocityPerSecond, Et as frameData, It as require_react, Mt as useIsomorphicLayoutEffect, Nt as useConstant, Ot as progress, St as defaultOffset$1, Tt as frame, _t as collectMotionValues, bt as supportsViewTimeline, dt as MotionConfigContext, ft as resize, gt as isMotionValue, ht as isHTMLElement, jt as clamp, kt as noop, mt as microtask, pt as cancelMicrotask, vt as motionValue, wt as cancelFrame, xt as JSAnimation, yt as supportsScrollTimeline } from "./feature-music-CktxBnTu.js";
 // node_modules/motion-dom/dist/es/scroll/observe.mjs
 function observeTimeline(update, timeline) {
 	let prevProgress;

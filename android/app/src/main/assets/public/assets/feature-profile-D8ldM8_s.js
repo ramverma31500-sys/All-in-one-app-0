@@ -1,6 +1,6 @@
 import { a as __toESM } from "./rolldown-runtime-DQp2zzRu.js";
-import { $ as Download, A as openNativeNotificationSettings, B as SlidersHorizontal, H as RotateCcw, Mt as require_react, O as getNativePermissionsStatus, P as X, Q as FolderOpen, R as TriangleAlert, V as Search, W as Plus, Y as LoaderCircle, Z as Heart, _ as useAudioPlayer, at as motion, b as preloadAppLogoDataUrl, et as Clock, it as createLucideIcon, j as requestNativeAllPermissions, jt as require_jsx_runtime, nt as CircleAlert, o as formatBytes, ot as AnimatePresence, q as Music2, r as ConfirmDialog, rt as ChevronDown, tt as CircleCheck, v as buildMediaArtwork, x as dbService, y as getActiveMediaOwner, z as Trash2 } from "./feature-music-B6aGh6yp.js";
-import { A as Keyboard, B as Check, D as Palette, E as PenLine, F as FileText, H as ArrowLeft, I as FileArchive, M as Image$1, N as House, P as HardDrive, R as Copy, S as ShieldCheck, T as RefreshCw, U as LayoutGroup, V as BellRing, b as Square, d as saveVaultPermissions, f as getLocalNotificationPermission, j as Info, k as Lock, l as isNotificationPermissionAllowed, m as sendLocalDeviceNotification, p as requestLocalNotificationPermission, s as getVaultPermissions, v as Video, w as Settings, x as SquareCheckBig, z as ChevronRight } from "./feature-productivity-CVlsP-HW.js";
+import { A as openNativeAppPermissionsSettings, B as TriangleAlert, Ft as require_jsx_runtime, G as RotateCcw, H as SlidersHorizontal, I as X, It as require_react, M as requestNativeAllPermissions, N as requestNativeMicrophonePermission, O as getNativePermissionsStatus, Q as LoaderCircle, V as Trash2, W as Search, X as Music2, _ as useAudioPlayer, at as CircleAlert, b as preloadAppLogoDataUrl, ct as createLucideIcon, et as Heart, it as CircleCheck, j as openNativeNotificationSettings, lt as motion, nt as Download, o as formatBytes, q as Plus, r as ConfirmDialog, rt as Clock, st as ChevronDown, tt as FolderOpen, ut as AnimatePresence, v as buildMediaArtwork, x as dbService, y as getActiveMediaOwner } from "./feature-music-CktxBnTu.js";
+import { A as Keyboard, B as Check, D as Palette, E as PenLine, F as FileText, H as ArrowLeft, I as FileArchive, M as Image$1, N as House, P as HardDrive, R as Copy, S as ShieldCheck, T as RefreshCw, U as LayoutGroup, V as BellRing, b as Square, d as saveVaultPermissions, f as getLocalNotificationPermission, j as Info, k as Lock, l as isNotificationPermissionAllowed, m as sendLocalDeviceNotification, p as requestLocalNotificationPermission, s as getVaultPermissions, v as Video, w as Settings, x as SquareCheckBig, z as ChevronRight } from "./feature-productivity-DcfXK3Aw.js";
 // src/hooks/usePWAInstall.ts
 var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 if (typeof window !== "undefined") {
@@ -399,6 +399,30 @@ var MessageSquareHeart = createLucideIcon("message-square-heart", [["path", {
 	d: "M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5",
 	key: "1faxuh"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Mic = createLucideIcon("mic", [
+	["path", {
+		d: "M12 19v3",
+		key: "npa21l"
+	}],
+	["path", {
+		d: "M19 10v2a7 7 0 0 1-14 0v-2",
+		key: "1vc78b"
+	}],
+	["rect", {
+		x: "9",
+		y: "2",
+		width: "6",
+		height: "13",
+		rx: "3",
+		key: "s6n7sd"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -4519,6 +4543,7 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 	const [vaultPerms, setVaultPerms] = (0, import_react.useState)(() => getVaultPermissions());
 	const [notifPerm, setNotifPerm] = (0, import_react.useState)(() => getLocalNotificationPermission());
 	const [cameraPerm, setCameraPerm] = (0, import_react.useState)("default");
+	const [micPerm, setMicPerm] = (0, import_react.useState)("default");
 	const [musicNotifReady, setMusicNotifReady] = (0, import_react.useState)(() => {
 		try {
 			return localStorage.getItem("aio_music_notif_ready") === "true";
@@ -4565,6 +4590,7 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 			} catch {}
 		}
 		if (nativeStatus.camera) setCameraPerm("granted");
+		if (nativeStatus.microphone) setMicPerm("granted");
 		if (nativeStatus.media) {
 			const updated = saveVaultPermissions({
 				...getVaultPermissions(),
@@ -4602,7 +4628,19 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 				}
 			} catch {}
 		};
+		const checkMicrophone = async () => {
+			try {
+				if (typeof navigator !== "undefined" && navigator.permissions?.query) {
+					const res = await navigator.permissions.query({ name: "microphone" });
+					if (!active) return;
+					if (res.state === "granted") setMicPerm("granted");
+					else if (res.state === "denied") setMicPerm("denied");
+					else setMicPerm("default");
+				}
+			} catch {}
+		};
 		checkCamera();
+		checkMicrophone();
 		return () => {
 			active = false;
 			window.removeEventListener("aio-native-permissions-result", onNativeResult);
@@ -4709,6 +4747,41 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 			}
 		}
 	};
+	const handleAllowMicrophone = async (silent = false) => {
+		const nativeNow = getNativePermissionsStatus();
+		if (nativeNow?.isNative) {
+			if (nativeNow.microphone) {
+				setMicPerm("granted");
+				if (!silent) showPermFeedback("success", "Microphone permission allowed! Voice Recorder Pro is ready.");
+				return true;
+			}
+			const res = await requestNativeMicrophonePermission();
+			syncNativePermsState(res);
+			if (res?.microphone) {
+				setMicPerm("granted");
+				if (!silent) showPermFeedback("success", "Microphone permission allowed! Voice Recorder Pro is ready.");
+				return true;
+			}
+			setMicPerm("denied");
+			if (!silent) showPermFeedback("warning", "Microphone permission is disabled in Android settings. Tap App Settings below to enable Microphone.");
+			return false;
+		}
+		if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+			setMicPerm("denied");
+			if (!silent) showPermFeedback("warning", "Microphone hardware is not accessible in this browser or device.");
+			return false;
+		}
+		try {
+			(await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach((t) => t.stop());
+			setMicPerm("granted");
+			if (!silent) showPermFeedback("success", "Microphone permission allowed! Voice Recorder Pro is ready.");
+			return true;
+		} catch {
+			setMicPerm("denied");
+			if (!silent) showPermFeedback("warning", "Microphone permission was denied. Please allow Microphone access in browser or device settings.");
+			return false;
+		}
+	};
 	const handleAllowVaultPermission = async (field, label, silent = false) => {
 		const nativeNow = getNativePermissionsStatus();
 		if (nativeNow?.isNative && !nativeNow.media) {
@@ -4742,9 +4815,9 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 					notificationsFallback: Boolean(res?.notifications)
 				});
 				setVaultPerms(nextVault);
-				if (res?.notifications && res?.camera && res?.media) {
-					sendLocalDeviceNotification("ALL IN ONE APP", "All permissions are active! Alarms, Music Controls & File Downloads ready.", "aio-settings-all-allowed");
-					showPermFeedback("success", "All 6 permissions allowed! Alarms, Music notification controls, Camera & Downloads are active.");
+				if (res?.notifications && res?.camera && res?.microphone && res?.media) {
+					sendLocalDeviceNotification("ALL IN ONE APP", "All permissions are active! Alarms, Music, Camera, Microphone & Downloads ready.", "aio-settings-all-allowed");
+					showPermFeedback("success", "All 7 permissions allowed! Alarms, Music controls, Camera, Microphone & Downloads are active.");
 				} else showPermFeedback("warning", res?.notificationsEnabledInOs === false ? "Notifications are turned off in Android system settings. Tap Notification Settings below to enable them." : "Permissions updated! Tap Allow on any pending item above.");
 				return;
 			}
@@ -4762,10 +4835,11 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 			});
 			setVaultPerms(nextVault);
 			const cOk = await handleAllowCamera(true);
-			if (nOk && cOk) {
+			const mOk = await handleAllowMicrophone(true);
+			if (nOk && cOk && mOk) {
 				sendLocalDeviceNotification("ALL IN ONE APP", "All app permissions are now allowed.", "aio-settings-all-allowed");
-				showPermFeedback("success", "All 6 permissions allowed! Alarms, Music controls, Camera, Photos, Videos & Files are active.");
-			} else showPermFeedback("warning", "Storage & Media permissions allowed. Check device/browser settings for any blocked Notification or Camera prompt.");
+				showPermFeedback("success", "All 7 permissions allowed! Alarms, Music controls, Camera, Microphone, Photos, Videos & Files are active.");
+			} else showPermFeedback("warning", "Storage & Media permissions allowed. Check device/browser settings for any blocked Notification, Camera, or Microphone prompt.");
 		} finally {
 			setIsAllowingAll(false);
 		}
@@ -4796,6 +4870,15 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 			blocked: cameraPerm === "denied",
 			Icon: Camera,
 			onAllow: () => void handleAllowCamera(false)
+		},
+		{
+			id: "microphone",
+			title: "Microphone (Voice Pro)",
+			description: "Record audio & apply offline noise reduction",
+			allowed: micPerm === "granted",
+			blocked: micPerm === "denied",
+			Icon: Mic,
+			onAllow: () => void handleAllowMicrophone(false)
 		},
 		{
 			id: "photos",
@@ -4999,15 +5082,23 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 						children: isAllowingAll ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4 w-4 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Allowing All Permissions..." })] }) : allPermissionsAllowed ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "All Permissions Allowed (Re-verify)" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Allow All Permissions" })] })
 					}),
 					isNativeApp && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 flex items-center justify-between gap-3",
+						className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 flex flex-wrap items-center justify-between gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-[11px] leading-snug text-[#646A63] dark:text-[#9BA399]",
-							children: nativeSdkInt !== void 0 && nativeSdkInt < 33 ? "Android 12 & below: OS \"App permissions\" lists Camera & Storage only. Notifications are managed under App Notification Settings." : "Open Android App Notification Settings to check alert channels & music controls."
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => openNativeNotificationSettings(),
-							className: "shrink-0 min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer",
-							children: "Notif Settings"
+							className: "text-[11px] leading-snug text-[#646A63] dark:text-[#9BA399] flex-1 min-w-[180px]",
+							children: nativeSdkInt !== void 0 && nativeSdkInt < 33 ? "Android 12 & below: OS \"App permissions\" lists Camera, Microphone & Storage. Notifications live under Notif Settings." : "Open Android Settings to manage Microphone, Camera, Storage or Notification channels."
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => openNativeAppPermissionsSettings(),
+								className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer",
+								children: "App Settings"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => openNativeNotificationSettings(),
+								className: "min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer",
+								children: "Notif Settings"
+							})]
 						})]
 					})
 				]
@@ -5133,4 +5224,4 @@ var SettingsPage = ({ themeMode, themeAccent, themeSoftness, clockFormat, onChan
 		]
 	});
 };
-export { QrCode as A, WifiOff as C, Sun as D, Trees as E, Compass as F, Camera as I, Calculator as L, MapPin as M, Flashlight as N, Sparkles as O, FileType2 as P, ArrowRight as R, Wifi as S, UserCheck as T, DeveloperCredit as _, ResetAppPage as a, PWAInstallButton as b, PrivacyPolicyPage as c, EditProfilePage as d, DownloadAppPage as f, getInstalledAppVersion as g, checkForOnlineAppUpdate as h, ShareAppPage as i, Moon as j, Smartphone as k, HowToUsePage as l, AboutAppPage as m, TermsPage as n, RateAppPage as o, AppVersionPage as p, StorageDataPage as r, preferencesService as s, SettingsPage as t, FaqPage as u, ProfilePage as v, User as w, useOnlineStatus as x, getThemeAccentTokens as y, AlarmClock as z };
+export { Share2 as A, ArrowRight as B, WifiOff as C, Sun as D, Trees as E, Flashlight as F, FileType2 as I, Compass as L, Moon as M, Mic as N, Sparkles as O, MapPin as P, Camera as R, Wifi as S, UserCheck as T, AlarmClock as V, DeveloperCredit as _, ResetAppPage as a, PWAInstallButton as b, PrivacyPolicyPage as c, EditProfilePage as d, DownloadAppPage as f, getInstalledAppVersion as g, checkForOnlineAppUpdate as h, ShareAppPage as i, QrCode as j, Smartphone as k, HowToUsePage as l, AboutAppPage as m, TermsPage as n, RateAppPage as o, AppVersionPage as p, StorageDataPage as r, preferencesService as s, SettingsPage as t, FaqPage as u, ProfilePage as v, User as w, useOnlineStatus as x, getThemeAccentTokens as y, Calculator as z };

@@ -18,6 +18,8 @@ export type AppRoute =
   | 'qr-code'
   | 'typing'
   | 'fancy-text'
+  | 'color-studio'
+  | 'voice-recorder'
   | 'ilovepdf'
   | 'vault'
   | 'profile'
@@ -90,10 +92,23 @@ export type SongMetadata = Omit<SongRecord, 'blob'>;
 
 export interface ActivityItem {
   id: string;
-  type: 'music' | 'note' | 'flashlight' | 'clock' | 'states' | 'timber' | 'calculator' | 'pdf' | 'vault' | 'profile' | 'system';
+  type: 'music' | 'voice' | 'note' | 'flashlight' | 'clock' | 'states' | 'timber' | 'calculator' | 'pdf' | 'vault' | 'profile' | 'system';
   title: string;
   detail: string;
   timestamp: number;
+}
+
+export interface VoiceRecordingRecord {
+  id: string;
+  title: string;
+  createdAt: number;
+  updatedAt: number;
+  duration: number;
+  originalBlob: Blob;
+  cleanedBlob?: Blob | null;
+  noiseReducedOnRecord: boolean;
+  activeVersion: 'original' | 'cleaned';
+  waveformPeaks: number[];
 }
 
 export interface SavedPdfRecord {

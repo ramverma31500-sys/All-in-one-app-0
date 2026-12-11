@@ -3,6 +3,7 @@ export interface NativePermissionsStatus {
   notifications: boolean;
   notificationsEnabledInOs?: boolean;
   camera: boolean;
+  microphone: boolean;
   media: boolean;
   allGranted: boolean;
   sdkInt?: number;
@@ -11,6 +12,8 @@ export interface NativePermissionsStatus {
 interface AndroidNativeJavascriptInterface {
   getPermissionsStatus?: () => string;
   requestAllPermissions?: () => void;
+  requestMicrophonePermission?: () => void;
+  openAppPermissionsSettings?: () => void;
   openAppNotificationSettings?: () => void;
   updateMusicNotification?: (
     title: string,
@@ -63,6 +66,7 @@ export function getNativePermissionsStatus(): NativePermissionsStatus | null {
           ? parsed.notificationsEnabledInOs
           : Boolean(parsed.notifications),
       camera: Boolean(parsed.camera),
+      microphone: Boolean(parsed.microphone),
       media: Boolean(parsed.media),
       allGranted: Boolean(parsed.allGranted),
       sdkInt: typeof parsed.sdkInt === 'number' ? parsed.sdkInt : undefined,
@@ -81,6 +85,55 @@ export function openNativeNotificationSettings(): boolean {
   } catch {
     return false;
   }
+}
+
+export function openNativeAppPermissionsSettings(): boolean {
+  const bridge = getBridge();
+  if (!bridge?.openAppPermissionsSettings) return false;
+  try {
+    bridge.openAppPermissionsSettings();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function requestNativeMicrophonePermission(
+  timeoutMs = 15000
+): Promise<NativePermissionsStatus | null> {
+  const bridge = getBridge();
+  if (!bridge?.requestMicrophonePermission) {
+    return requestNativeAllPermissions(timeoutMs);
+  }
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const cleanup = () => {
+      window.removeEventListener('aio-native-permissions-result', onResult as EventListener);
+      window.clearTimeout(timer);
+    };
+    const finish = (status: NativePermissionsStatus | null) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(status);
+    };
+
+    const onResult = (ev: CustomEvent<NativePermissionsStatus>) => {
+      finish(ev?.detail ?? getNativePermissionsStatus());
+    };
+
+    const timer = window.setTimeout(() => {
+      finish(getNativePermissionsStatus());
+    }, timeoutMs);
+
+    window.addEventListener('aio-native-permissions-result', onResult as EventListener);
+    try {
+      bridge.requestMicrophonePermission?.();
+    } catch {
+      finish(getNativePermissionsStatus());
+    }
+  });
 }
 
 export function requestNativeAllPermissions(timeoutMs = 15000): Promise<NativePermissionsStatus | null> {

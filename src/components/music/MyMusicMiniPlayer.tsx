@@ -4,6 +4,13 @@ import { Heart, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react';
 import { useMyMusic, useMyMusicProgress } from '../../contexts/MyMusicContext';
 import { MyMusicIcon } from './MyMusicIcon';
 
+const TRANSPORT_SPRING = {
+  type: 'spring' as const,
+  stiffness: 480,
+  damping: 22,
+  mass: 0.68,
+};
+
 export const MyMusicMiniPlayer: React.FC = () => {
   const {
     currentTrack,
@@ -49,14 +56,14 @@ export const MyMusicMiniPlayer: React.FC = () => {
               }
             }}
             aria-label={`My Music playing ${currentTrack.title} ${currentTrack.artist}. Tap to expand.`}
-            className="mx-auto max-w-xl pointer-events-auto relative overflow-hidden rounded-2xl bg-[#111311] dark:bg-[#1E221D] text-white shadow-[0_10px_28px_rgba(0,0,0,0.22)] border border-white/10 px-3 py-2.5 flex items-center gap-2.5 sm:gap-3 cursor-pointer"
+            className="mx-auto max-w-xl pointer-events-auto relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#25262A] to-[#17181C] text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] border border-white/[0.08] px-3 py-2.5 flex items-center gap-2 sm:gap-3 cursor-pointer"
           >
             {currentTrack.coverUrl ? (
               <img
                 src={currentTrack.coverUrl}
                 alt={`${currentTrack.title} cover`}
                 referrerPolicy="no-referrer"
-                className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shrink-0 bg-black/20"
+                className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shrink-0 bg-black/20 border border-white/10"
               />
             ) : (
               <MyMusicIcon variant="badge" className="h-10 w-10 sm:h-11 sm:w-11 shrink-0" />
@@ -64,72 +71,101 @@ export const MyMusicMiniPlayer: React.FC = () => {
 
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold truncate text-white">{currentTrack.title}</p>
-              <p className="text-xs truncate text-white/65">
+              <p className="text-xs truncate text-[#8C9099]">
                 {currentTrack.artist} · {currentTrack.category}
               </p>
             </div>
 
             <div
-              className="flex items-center gap-0.5 shrink-0"
+              className="flex items-center gap-1 shrink-0"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => toggleFavorite(currentTrack.id)}
                 aria-label={fav ? 'Remove from favorites' : 'Add to favorites'}
-                className={`h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition ${
+                className={`h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition cursor-pointer ${
                   fav ? 'text-rose-400' : 'text-white/70 hover:bg-white/10'
                 }`}
               >
                 <Heart className={`h-4 w-4 ${fav ? 'fill-current' : ''}`} />
               </button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.08, x: -2 }}
+                whileTap={{ scale: 0.88, x: -4 }}
+                transition={TRANSPORT_SPRING}
                 onClick={() => void playPrevious()}
                 aria-label="Previous song"
-                className="hidden sm:flex h-10 w-10 rounded-full text-white/80 hover:bg-white/10 items-center justify-center active:scale-95 transition"
+                className="flex h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_14px_rgba(59,130,246,0.55)] items-center justify-center transition-colors cursor-pointer"
               >
-                <SkipBack className="h-4 w-4" />
-              </button>
+                <SkipBack className="h-4 w-4 fill-current" />
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.88 }}
+                transition={TRANSPORT_SPRING}
                 onClick={() => void togglePlayPause()}
                 aria-label={isPlaying ? 'Pause' : 'Play'}
-                className="h-10 w-10 sm:h-[42px] sm:w-[42px] rounded-full bg-accent-300 text-[#111311] flex items-center justify-center active:scale-95 transition"
+                className="h-10 w-10 sm:h-[42px] sm:w-[42px] rounded-full bg-[#1F2533] border border-blue-400/55 text-white shadow-[0_0_20px_rgba(59,130,246,0.75)] flex items-center justify-center transition-colors cursor-pointer"
               >
-                {isPlaying ? (
-                  <Pause className="h-4 w-4 fill-current" />
-                ) : (
-                  <Play className="h-4 w-4 fill-current ml-0.5" />
-                )}
-              </button>
+                <AnimatePresence mode="wait" initial={false}>
+                  {isPlaying ? (
+                    <motion.span
+                      key="mini-pause"
+                      initial={{ scale: 0.55, opacity: 0, rotate: -20 }}
+                      animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                      exit={{ scale: 0.55, opacity: 0, rotate: 20 }}
+                      transition={TRANSPORT_SPRING}
+                      className="flex items-center justify-center"
+                    >
+                      <Pause className="h-4 w-4 fill-current" />
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="mini-play"
+                      initial={{ scale: 0.55, opacity: 0, rotate: 20 }}
+                      animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                      exit={{ scale: 0.55, opacity: 0, rotate: -20 }}
+                      transition={TRANSPORT_SPRING}
+                      className="flex items-center justify-center"
+                    >
+                      <Play className="h-4 w-4 fill-current ml-0.5" />
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.08, x: 2 }}
+                whileTap={{ scale: 0.88, x: 4 }}
+                transition={TRANSPORT_SPRING}
                 onClick={() => void playNext()}
                 aria-label="Next song"
-                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full text-white/80 hover:bg-white/10 flex items-center justify-center active:scale-95 transition"
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_14px_rgba(59,130,246,0.55)] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <SkipForward className="h-4 w-4" />
-              </button>
+                <SkipForward className="h-4 w-4 fill-current" />
+              </motion.button>
 
               <button
                 type="button"
                 onClick={stopMyMusic}
                 aria-label="Close mini player"
                 title="Close player"
-                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full text-white/70 hover:text-white hover:bg-white/10 flex items-center justify-center active:scale-95 transition"
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full text-white/70 hover:text-white hover:bg-white/10 flex items-center justify-center active:scale-95 transition cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Slim progress bar */}
-            <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/15">
+            <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/10">
               <div
-                className="h-full bg-accent-300 transition-[width] duration-150"
+                className="h-full bg-blue-400 transition-[width] duration-150"
                 style={{ width: `${progressPct}%` }}
               />
             </div>

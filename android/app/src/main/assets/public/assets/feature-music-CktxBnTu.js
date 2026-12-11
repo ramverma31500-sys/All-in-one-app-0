@@ -9931,6 +9931,16 @@ var ChevronDown = createLucideIcon("chevron-down", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronLeft = createLucideIcon("chevron-left", [["path", {
+	d: "m15 18-6-6 6-6",
+	key: "1wnfg3"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleAlert = createLucideIcon("circle-alert", [
 	["circle", {
 		cx: "12",
@@ -10009,6 +10019,32 @@ var Download = createLucideIcon("download", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var EllipsisVertical = createLucideIcon("ellipsis-vertical", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "1",
+		key: "41hilf"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "5",
+		r: "1",
+		key: "gxeob9"
+	}],
+	["circle", {
+		cx: "12",
+		cy: "19",
+		r: "1",
+		key: "lyex9k"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var FolderOpen = createLucideIcon("folder-open", [["path", {
 	d: "m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2",
 	key: "usdka0"
@@ -10041,36 +10077,6 @@ var Layers = createLucideIcon("layers", [
 	["path", {
 		d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
 		key: "kqbvx6"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ListMusic = createLucideIcon("list-music", [
-	["path", {
-		d: "M16 5H3",
-		key: "m91uny"
-	}],
-	["path", {
-		d: "M11 12H3",
-		key: "51ecnj"
-	}],
-	["path", {
-		d: "M11 19H3",
-		key: "zflm78"
-	}],
-	["path", {
-		d: "M21 16V5",
-		key: "yxg4q8"
-	}],
-	["circle", {
-		cx: "18",
-		cy: "16",
-		r: "3",
-		key: "1hluhg"
 	}]
 ]);
 /**
@@ -10528,6 +10534,7 @@ function getNativePermissionsStatus() {
 			notifications: Boolean(parsed.notifications),
 			notificationsEnabledInOs: typeof parsed.notificationsEnabledInOs === "boolean" ? parsed.notificationsEnabledInOs : Boolean(parsed.notifications),
 			camera: Boolean(parsed.camera),
+			microphone: Boolean(parsed.microphone),
 			media: Boolean(parsed.media),
 			allGranted: Boolean(parsed.allGranted),
 			sdkInt: typeof parsed.sdkInt === "number" ? parsed.sdkInt : void 0
@@ -10545,6 +10552,45 @@ function openNativeNotificationSettings() {
 	} catch {
 		return false;
 	}
+}
+function openNativeAppPermissionsSettings() {
+	const bridge = getBridge();
+	if (!bridge?.openAppPermissionsSettings) return false;
+	try {
+		bridge.openAppPermissionsSettings();
+		return true;
+	} catch {
+		return false;
+	}
+}
+function requestNativeMicrophonePermission(timeoutMs = 15e3) {
+	const bridge = getBridge();
+	if (!bridge?.requestMicrophonePermission) return requestNativeAllPermissions(timeoutMs);
+	return new Promise((resolve) => {
+		let settled = false;
+		const cleanup = () => {
+			window.removeEventListener("aio-native-permissions-result", onResult);
+			window.clearTimeout(timer);
+		};
+		const finish = (status) => {
+			if (settled) return;
+			settled = true;
+			cleanup();
+			resolve(status);
+		};
+		const onResult = (ev) => {
+			finish(ev?.detail ?? getNativePermissionsStatus());
+		};
+		const timer = window.setTimeout(() => {
+			finish(getNativePermissionsStatus());
+		}, timeoutMs);
+		window.addEventListener("aio-native-permissions-result", onResult);
+		try {
+			bridge.requestMicrophonePermission?.();
+		} catch {
+			finish(getNativePermissionsStatus());
+		}
+	});
 }
 function requestNativeAllPermissions(timeoutMs = 15e3) {
 	const bridge = getBridge();
@@ -13474,6 +13520,12 @@ var MiniPlayer = () => {
 	}, "user-music-mini-player") });
 };
 // src/components/music/MyMusicMiniPlayer.tsx
+var TRANSPORT_SPRING$2 = {
+	type: "spring",
+	stiffness: 480,
+	damping: 22,
+	mass: .68
+};
 var MyMusicMiniPlayer = () => {
 	const { currentTrack, isPlaying, isPlayerOpen, isActiveMiniPlayer, setIsPlayerOpen, togglePlayPause, playNext, playPrevious, toggleFavorite, isFavorite, stopMyMusic } = useMyMusic();
 	const { currentTime, duration } = useMyMusicProgress();
@@ -13507,13 +13559,13 @@ var MyMusicMiniPlayer = () => {
 				}
 			},
 			"aria-label": `My Music playing ${currentTrack.title} ${currentTrack.artist}. Tap to expand.`,
-			className: "mx-auto max-w-xl pointer-events-auto relative overflow-hidden rounded-2xl bg-[#111311] dark:bg-[#1E221D] text-white shadow-[0_10px_28px_rgba(0,0,0,0.22)] border border-white/10 px-3 py-2.5 flex items-center gap-2.5 sm:gap-3 cursor-pointer",
+			className: "mx-auto max-w-xl pointer-events-auto relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#25262A] to-[#17181C] text-white shadow-[0_16px_36px_rgba(0,0,0,0.45)] border border-white/[0.08] px-3 py-2.5 flex items-center gap-2 sm:gap-3 cursor-pointer",
 			children: [
 				currentTrack.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 					src: currentTrack.coverUrl,
 					alt: `${currentTrack.title} cover`,
 					referrerPolicy: "no-referrer",
-					className: "h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shrink-0 bg-black/20"
+					className: "h-10 w-10 sm:h-11 sm:w-11 rounded-xl object-cover shrink-0 bg-black/20 border border-white/10"
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MyMusicIcon, {
 					variant: "badge",
 					className: "h-10 w-10 sm:h-11 sm:w-11 shrink-0"
@@ -13524,7 +13576,7 @@ var MyMusicMiniPlayer = () => {
 						className: "text-sm font-bold truncate text-white",
 						children: currentTrack.title
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs truncate text-white/65",
+						className: "text-xs truncate text-[#8C9099]",
 						children: [
 							currentTrack.artist,
 							" · ",
@@ -13533,51 +13585,114 @@ var MyMusicMiniPlayer = () => {
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-0.5 shrink-0",
+					className: "flex items-center gap-1 shrink-0",
 					onClick: (e) => e.stopPropagation(),
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => toggleFavorite(currentTrack.id),
 							"aria-label": fav ? "Remove from favorites" : "Add to favorites",
-							className: `h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition ${fav ? "text-rose-400" : "text-white/70 hover:bg-white/10"}`,
+							className: `h-9 w-9 sm:h-10 sm:w-10 rounded-full flex items-center justify-center transition cursor-pointer ${fav ? "text-rose-400" : "text-white/70 hover:bg-white/10"}`,
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4 w-4 ${fav ? "fill-current" : ""}` })
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
 							type: "button",
+							whileHover: {
+								scale: 1.08,
+								x: -2
+							},
+							whileTap: {
+								scale: .88,
+								x: -4
+							},
+							transition: TRANSPORT_SPRING$2,
 							onClick: () => void playPrevious(),
 							"aria-label": "Previous song",
-							className: "hidden sm:flex h-10 w-10 rounded-full text-white/80 hover:bg-white/10 items-center justify-center active:scale-95 transition",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-4 w-4" })
+							className: "flex h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_14px_rgba(59,130,246,0.55)] items-center justify-center transition-colors cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-4 w-4 fill-current" })
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
 							type: "button",
+							whileHover: { scale: 1.08 },
+							whileTap: { scale: .88 },
+							transition: TRANSPORT_SPRING$2,
 							onClick: () => void togglePlayPause(),
 							"aria-label": isPlaying ? "Pause" : "Play",
-							className: "h-10 w-10 sm:h-[42px] sm:w-[42px] rounded-full bg-accent-300 text-[#111311] flex items-center justify-center active:scale-95 transition",
-							children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current ml-0.5" })
+							className: "h-10 w-10 sm:h-[42px] sm:w-[42px] rounded-full bg-[#1F2533] border border-blue-400/55 text-white shadow-[0_0_20px_rgba(59,130,246,0.75)] flex items-center justify-center transition-colors cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, {
+								mode: "wait",
+								initial: false,
+								children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.span, {
+									initial: {
+										scale: .55,
+										opacity: 0,
+										rotate: -20
+									},
+									animate: {
+										scale: 1,
+										opacity: 1,
+										rotate: 0
+									},
+									exit: {
+										scale: .55,
+										opacity: 0,
+										rotate: 20
+									},
+									transition: TRANSPORT_SPRING$2,
+									className: "flex items-center justify-center",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" })
+								}, "mini-pause") : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.span, {
+									initial: {
+										scale: .55,
+										opacity: 0,
+										rotate: 20
+									},
+									animate: {
+										scale: 1,
+										opacity: 1,
+										rotate: 0
+									},
+									exit: {
+										scale: .55,
+										opacity: 0,
+										rotate: -20
+									},
+									transition: TRANSPORT_SPRING$2,
+									className: "flex items-center justify-center",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current ml-0.5" })
+								}, "mini-play")
+							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
 							type: "button",
+							whileHover: {
+								scale: 1.08,
+								x: 2
+							},
+							whileTap: {
+								scale: .88,
+								x: 4
+							},
+							transition: TRANSPORT_SPRING$2,
 							onClick: () => void playNext(),
 							"aria-label": "Next song",
-							className: "h-9 w-9 sm:h-10 sm:w-10 rounded-full text-white/80 hover:bg-white/10 flex items-center justify-center active:scale-95 transition",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-4 w-4" })
+							className: "h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_14px_rgba(59,130,246,0.55)] flex items-center justify-center transition-colors cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-4 w-4 fill-current" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: stopMyMusic,
 							"aria-label": "Close mini player",
 							title: "Close player",
-							className: "h-9 w-9 sm:h-10 sm:w-10 rounded-full text-white/70 hover:text-white hover:bg-white/10 flex items-center justify-center active:scale-95 transition",
+							className: "h-9 w-9 sm:h-10 sm:w-10 rounded-full text-white/70 hover:text-white hover:bg-white/10 flex items-center justify-center active:scale-95 transition cursor-pointer",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "absolute bottom-0 left-0 right-0 h-[3px] bg-white/15",
+					className: "absolute bottom-0 left-0 right-0 h-[3px] bg-white/10",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-full bg-accent-300 transition-[width] duration-150",
+						className: "h-full bg-blue-400 transition-[width] duration-150",
 						style: { width: `${progressPct}%` }
 					})
 				})
@@ -13637,6 +13752,12 @@ function formatRelativeTime(timestamp) {
 	});
 }
 // src/components/music/MyMusicNowPlayingModal.tsx
+var TRANSPORT_SPRING$1 = {
+	type: "spring",
+	stiffness: 480,
+	damping: 22,
+	mass: .68
+};
 function formatDb$1(value) {
 	if (value > 0) return `+${value} dB`;
 	return `${value} dB`;
@@ -13663,6 +13784,7 @@ var MyMusicNowPlayingModal = () => {
 	]);
 	const effectiveDuration = currentTrack && duration > 0 ? duration : currentTrack?.duration || 0;
 	const progressPct = effectiveDuration > 0 ? Math.min(100, currentTime / effectiveDuration * 100) : 0;
+	const remainingTime = Math.max(0, effectiveDuration - currentTime);
 	const fav = currentTrack ? isFavorite(currentTrack.id) : false;
 	const queueIds = bottomSongs.map((t) => t.id);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: isPlayerOpen && currentTrack && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
@@ -13674,12 +13796,12 @@ var MyMusicNowPlayingModal = () => {
 			stiffness: 320,
 			damping: 32
 		},
-		className: "fixed inset-0 z-50 bg-[#F4F5F2] dark:bg-[#0C0E0C] overflow-y-auto pt-safe pb-safe",
+		className: "fixed inset-0 z-50 bg-gradient-to-b from-[#26272A] via-[#1A1B1E] to-[#111214] text-[#F3F4F6] overflow-y-auto pt-safe pb-safe",
 		role: "dialog",
 		"aria-modal": "true",
 		"aria-label": "My Music Player",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mx-auto w-full max-w-2xl px-4 sm:px-6 pt-4 pb-10 space-y-6",
+			className: "mx-auto w-full max-w-xl px-4 sm:px-6 pt-4 pb-10 space-y-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 					className: "flex items-center justify-between gap-3",
@@ -13688,31 +13810,32 @@ var MyMusicNowPlayingModal = () => {
 							type: "button",
 							onClick: () => setIsPlayerOpen(false),
 							"aria-label": "Minimize player",
-							className: "min-h-[44px] min-w-[44px] rounded-full bg-white dark:bg-[#151815] flex items-center justify-center text-[#111311] dark:text-[#F4F6F3] shadow-sm border border-black/[0.05] dark:border-white/10 active:scale-95 transition shrink-0",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-5 w-5" })
+							className: "h-11 w-11 rounded-full bg-[#222327] border border-white/[0.06] shadow-[6px_6px_14px_rgba(0,0,0,0.6),-4px_-4px_10px_rgba(255,255,255,0.03)] flex items-center justify-center text-[#E5E7EB] hover:text-white active:scale-95 transition shrink-0 cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "h-5 w-5" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "text-center min-w-0 flex-1 px-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-xs font-bold text-accent-600 dark:text-accent-300 truncate",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4D6DC] truncate",
+								children: currentTrack.album || currentTrack.category || "MY MUSIC"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "mt-0.5 text-[11px] font-medium text-[#8C9099] truncate",
 								children: ["My Music · ", currentTrack.category]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs font-medium text-[#646A63] dark:text-[#9BA399] truncate",
-								children: currentTrack.album
 							})]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
-							onClick: () => toggleFavorite(currentTrack.id),
-							"aria-label": fav ? "Remove from favorites" : "Save to favorites",
-							className: `min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center shadow-sm border transition active:scale-95 shrink-0 ${fav ? "bg-accent-100 border-accent-400 text-accent-700 dark:bg-accent-900 dark:text-accent-300" : "bg-white dark:bg-[#151815] border-black/[0.05] dark:border-white/10 text-[#646A63] dark:text-[#9BA399]"}`,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-5 w-5 ${fav ? "fill-current" : ""}` })
+							onClick: () => setIsMixTabOpen(true),
+							"aria-label": "Open Mix Equalizer",
+							"aria-expanded": isMixTabOpen,
+							className: `h-11 w-11 rounded-full border flex items-center justify-center shadow-[6px_6px_14px_rgba(0,0,0,0.6),-4px_-4px_10px_rgba(255,255,255,0.03)] active:scale-95 transition shrink-0 cursor-pointer ${mixEnabled ? "bg-blue-500/20 border-blue-400/50 text-blue-300 shadow-[0_0_16px_rgba(59,130,246,0.45)]" : "bg-[#222327] border-white/[0.06] text-[#E5E7EB] hover:text-white"}`,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EllipsisVertical, { className: "h-5 w-5" })
 						})
 					]
 				}),
 				playbackError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					role: "alert",
-					className: "rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-3.5 flex items-start justify-between gap-3 text-sm text-red-700 dark:text-red-300",
+					className: "rounded-2xl bg-red-950/60 border border-red-500/30 p-3.5 flex items-start justify-between gap-3 text-sm text-red-200",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-start gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-5 w-5 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: playbackError })]
@@ -13720,119 +13843,250 @@ var MyMusicNowPlayingModal = () => {
 						type: "button",
 						onClick: clearPlaybackError,
 						"aria-label": "Dismiss playback error",
-						className: "min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center hover:bg-red-100 dark:hover:bg-red-900/50",
+						className: "min-h-[36px] min-w-[36px] rounded-xl flex items-center justify-center hover:bg-red-900/40 cursor-pointer",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.06)] border border-black/[0.04] dark:border-white/[0.06] space-y-6",
+					className: "rounded-[32px] bg-gradient-to-b from-[#232428] to-[#16171A] p-5 sm:p-7 shadow-[18px_22px_48px_rgba(0,0,0,0.72),-8px_-8px_24px_rgba(255,255,255,0.03)] border border-white/[0.06] space-y-6",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex flex-col items-center",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "relative flex items-center justify-center",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `absolute inset-2 rounded-3xl bg-accent-300/30 blur-2xl transition-opacity duration-500 ${isPlaying ? "opacity-100" : "opacity-25"}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
-									animate: { scale: isPlaying ? 1 : .96 },
-									transition: { duration: .25 },
-									className: "relative h-56 w-56 sm:h-64 sm:w-64 rounded-3xl overflow-hidden bg-[#111311] dark:bg-[#1E221D] shadow-[0_20px_50px_rgba(0,0,0,0.18)] border-4 border-white dark:border-white/10 flex items-center justify-center",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+								animate: { scale: isPlaying ? 1 : .97 },
+								transition: { duration: .25 },
+								className: "relative h-56 w-56 sm:h-64 sm:w-64 rounded-[28px] overflow-hidden bg-[#141517] shadow-[14px_18px_40px_rgba(0,0,0,0.85),-6px_-6px_18px_rgba(255,255,255,0.04)] border border-white/[0.08] flex items-center justify-center p-1.5",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "h-full w-full rounded-[22px] overflow-hidden bg-[#101113] flex items-center justify-center",
 									children: currentTrack.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 										src: currentTrack.coverUrl,
 										alt: `${currentTrack.title} album cover`,
 										referrerPolicy: "no-referrer",
 										className: "h-full w-full object-cover"
 									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "h-full w-full bg-gradient-to-br from-accent-200 via-accent-400 to-accent-600 flex items-center justify-center p-10",
+										className: "h-full w-full bg-gradient-to-br from-[#2B2E36] via-[#1C1E23] to-[#121316] flex items-center justify-center p-10",
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MyMusicIcon, {
 											variant: "glyph",
-											className: "h-24 w-24 text-[#111311]"
+											className: "h-24 w-24 text-blue-400"
 										})
 									})
-								})]
+								})
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "mt-6 w-full text-center px-1",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-										className: "text-xl sm:text-2xl font-extrabold tracking-tight text-[#111311] dark:text-[#F4F6F3] leading-snug line-clamp-2 text-balance",
-										children: currentTrack.title
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-1.5 text-sm sm:text-base font-semibold text-[#646A63] dark:text-[#9BA399] truncate",
-										children: currentTrack.artist
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-1 text-xs text-[#646A63] dark:text-[#9BA399]",
-										children: mediaSessionSupported ? "ALL IN ONE APP · made by ❤️ DIPANSHU" : "Offline Playback · made by ❤️ DIPANSHU"
-									})
-								]
+								className: "mt-6 w-full text-center px-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "text-xl sm:text-2xl font-bold tracking-tight text-[#F5F6F8] leading-snug line-clamp-2 text-balance",
+									children: currentTrack.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-1.5 text-sm font-medium text-[#9296A0] truncate",
+									children: currentTrack.artist
+								})]
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							type: "range",
-							min: 0,
-							max: effectiveDuration || 100,
-							step: .1,
-							value: Math.min(currentTime, effectiveDuration || 100),
-							onChange: (e) => seekTo(Number(e.target.value)),
-							style: { background: `linear-gradient(to right, var(--aio-accent-400) ${progressPct}%, rgba(128,128,128,0.22) ${progressPct}%)` },
-							className: "lime-range w-full h-1.5 rounded-full",
-							"aria-label": "Seek song position"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-2 flex items-center justify-between text-xs font-semibold font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDuration(currentTime) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDuration(effectiveDuration) })]
-						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center justify-between gap-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: toggleShuffle,
-									"aria-label": isShuffle ? "Disable shuffle" : "Enable shuffle",
-									"aria-pressed": isShuffle,
-									className: `min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center transition ${isShuffle ? "bg-accent-100 text-accent-700 dark:bg-accent-900 dark:text-accent-300" : "bg-[#F4F5F2] dark:bg-[#1E221D] text-[#646A63] dark:text-[#9BA399] hover:text-[#111311] dark:hover:text-white"}`,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-5 w-5" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => void playPrevious(),
-									"aria-label": "Previous song",
-									className: "min-h-[52px] min-w-[52px] rounded-full bg-[#F4F5F2] dark:bg-[#1E221D] text-[#111311] dark:text-[#F4F6F3] flex items-center justify-center active:scale-95 transition",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-6 w-6 fill-current" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
-									type: "button",
-									whileTap: { scale: .93 },
-									onClick: () => void togglePlayPause(),
-									"aria-label": isPlaying ? "Pause" : "Play",
-									className: "h-[74px] w-[74px] sm:h-20 sm:w-20 rounded-full bg-accent-300 text-[#111311] flex items-center justify-center shadow-lg shadow-accent-300/30 hover:bg-accent-400 transition",
-									children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-8 w-8 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-8 w-8 fill-current ml-1" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => void playNext(),
-									"aria-label": "Next song",
-									className: "min-h-[52px] min-w-[52px] rounded-full bg-[#F4F5F2] dark:bg-[#1E221D] text-[#111311] dark:text-[#F4F6F3] flex items-center justify-center active:scale-95 transition",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-6 w-6 fill-current" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: cycleRepeat,
-									"aria-label": `Repeat mode: ${repeatMode}`,
-									className: `min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center transition ${repeatMode !== "off" ? "bg-accent-100 text-accent-700 dark:bg-accent-900 dark:text-accent-300" : "bg-[#F4F5F2] dark:bg-[#1E221D] text-[#646A63] dark:text-[#9BA399] hover:text-[#111311] dark:hover:text-white"}`,
-									children: repeatMode === "one" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat1, { className: "h-5 w-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-5 w-5" })
+							className: "px-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "relative flex items-center",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "range",
+									min: 0,
+									max: effectiveDuration || 100,
+									step: .1,
+									value: Math.min(currentTime, effectiveDuration || 100),
+									onChange: (e) => seekTo(Number(e.target.value)),
+									style: { background: `linear-gradient(to right, #D8DCE6 ${progressPct}%, rgba(255,255,255,0.12) ${progressPct}%)` },
+									className: "lime-range w-full h-1.5 rounded-full cursor-pointer",
+									"aria-label": "Seek song position"
 								})
-							]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-2.5 flex items-center justify-between text-[11px] font-semibold font-mono-tabular text-[#8C9099]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatDuration(currentTime) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: effectiveDuration > 0 ? `-${formatDuration(remainingTime)}` : "0:00" })]
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex justify-center py-1",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "relative h-[238px] w-[238px] sm:h-[260px] sm:w-[260px] rounded-full bg-gradient-to-b from-[#28292D] via-[#1F2024] to-[#17181B] shadow-[16px_20px_42px_rgba(0,0,0,0.85),-8px_-8px_22px_rgba(255,255,255,0.04)] border border-white/[0.06] flex items-center justify-center",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "absolute top-3.5 left-1/2 -translate-x-1/2",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+											type: "button",
+											whileHover: { scale: 1.08 },
+											whileTap: { scale: .88 },
+											transition: TRANSPORT_SPRING$1,
+											onClick: toggleShuffle,
+											"aria-label": isShuffle ? "Disable shuffle" : "Enable shuffle",
+											"aria-pressed": isShuffle,
+											className: `h-11 w-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${isShuffle ? "bg-blue-500/20 text-blue-400 border border-blue-400/40 shadow-[0_0_16px_rgba(59,130,246,0.5)]" : "text-[#C8CCD4] hover:text-white"}`,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4.5 w-4.5" })
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "absolute left-3.5 top-1/2 -translate-y-1/2",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+											type: "button",
+											whileHover: {
+												scale: 1.08,
+												x: -2
+											},
+											whileTap: {
+												scale: .88,
+												x: -5
+											},
+											transition: TRANSPORT_SPRING$1,
+											onClick: () => void playPrevious(),
+											"aria-label": "Previous song",
+											className: "h-12 w-12 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_22px_rgba(59,130,246,0.65),0_6px_14px_rgba(37,99,235,0.5)] hover:bg-[#232834] flex items-center justify-center transition-colors cursor-pointer",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-5 w-5 fill-current" })
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "absolute right-3.5 top-1/2 -translate-y-1/2",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+											type: "button",
+											whileHover: {
+												scale: 1.08,
+												x: 2
+											},
+											whileTap: {
+												scale: .88,
+												x: 5
+											},
+											transition: TRANSPORT_SPRING$1,
+											onClick: () => void playNext(),
+											"aria-label": "Next song",
+											className: "h-12 w-12 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_22px_rgba(59,130,246,0.65),0_6px_14px_rgba(37,99,235,0.5)] hover:bg-[#232834] flex items-center justify-center transition-colors cursor-pointer",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-5 w-5 fill-current" })
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "absolute bottom-3 left-1/2 -translate-x-1/2",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+											type: "button",
+											whileHover: { scale: 1.08 },
+											whileTap: { scale: .88 },
+											animate: { scale: isPlaying ? 1.03 : 1 },
+											transition: TRANSPORT_SPRING$1,
+											onClick: () => void togglePlayPause(),
+											"aria-label": isPlaying ? "Pause" : "Play",
+											className: "h-14 w-14 rounded-full bg-[#1F2533] border border-blue-400/55 text-white shadow-[0_0_28px_rgba(59,130,246,0.8),0_8px_18px_rgba(37,99,235,0.55)] hover:bg-[#252D3F] flex items-center justify-center transition-colors cursor-pointer",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, {
+												mode: "wait",
+												initial: false,
+												children: isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.span, {
+													initial: {
+														scale: .55,
+														opacity: 0,
+														rotate: -20
+													},
+													animate: {
+														scale: 1,
+														opacity: 1,
+														rotate: 0
+													},
+													exit: {
+														scale: .55,
+														opacity: 0,
+														rotate: 20
+													},
+													transition: TRANSPORT_SPRING$1,
+													className: "flex items-center justify-center",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-6 w-6 fill-current" })
+												}, "wheel-pause") : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.span, {
+													initial: {
+														scale: .55,
+														opacity: 0,
+														rotate: 20
+													},
+													animate: {
+														scale: 1,
+														opacity: 1,
+														rotate: 0
+													},
+													exit: {
+														scale: .55,
+														opacity: 0,
+														rotate: -20
+													},
+													transition: TRANSPORT_SPRING$1,
+													className: "flex items-center justify-center",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-6 w-6 fill-current ml-0.5" })
+												}, "wheel-play")
+											})
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+										type: "button",
+										whileHover: { scale: 1.04 },
+										whileTap: { scale: .92 },
+										transition: TRANSPORT_SPRING$1,
+										onClick: () => void togglePlayPause(),
+										"aria-label": isPlaying ? "Pause playback" : "Resume playback",
+										className: `h-[86px] w-[86px] sm:h-[94px] sm:w-[94px] rounded-full bg-gradient-to-b from-[#151619] to-[#202126] shadow-[inset_6px_6px_14px_rgba(0,0,0,0.85),inset_-4px_-4px_10px_rgba(255,255,255,0.04)] border transition-colors flex items-center justify-center cursor-pointer ${isPlaying ? "border-blue-400/40 shadow-[inset_6px_6px_14px_rgba(0,0,0,0.85),0_0_20px_rgba(59,130,246,0.35)]" : "border-white/[0.06]"}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.span, {
+											animate: { scale: isPlaying ? [
+												1,
+												1.25,
+												1
+											] : 1 },
+											transition: isPlaying ? {
+												repeat: Infinity,
+												duration: 1.8,
+												ease: "easeInOut"
+											} : TRANSPORT_SPRING$1,
+											className: "h-3 w-3 rounded-full bg-blue-400/75 shadow-[0_0_12px_rgba(59,130,246,0.85)]"
+										})
+									})
+								]
+							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5",
+							className: "space-y-3 pt-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex-1 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] px-4 py-3 flex items-center gap-3",
+								className: "flex items-center gap-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => toggleFavorite(currentTrack.id),
+										"aria-label": fav ? "Remove from favorites" : "Save to favorites",
+										className: `min-h-[44px] px-3.5 rounded-2xl border flex items-center justify-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer ${fav ? "bg-rose-500/20 border-rose-400/50 text-rose-300" : "bg-[#1D1E22] border-white/[0.06] text-[#B8BCC6] hover:text-white"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4 w-4 ${fav ? "fill-current" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: fav ? "Saved" : "Favorite" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: cycleRepeat,
+										"aria-label": `Repeat mode: ${repeatMode}`,
+										className: `min-h-[44px] px-3.5 rounded-2xl border flex items-center justify-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer ${repeatMode !== "off" ? "bg-blue-500/20 border-blue-400/50 text-blue-300" : "bg-[#1D1E22] border-white/[0.06] text-[#B8BCC6] hover:text-white"}`,
+										children: [repeatMode === "one" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat1, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "capitalize",
+											children: repeatMode === "off" ? "Repeat" : repeatMode
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setIsMixTabOpen(true),
+										"aria-label": "Open Mix Equalizer",
+										"aria-expanded": isMixTabOpen,
+										className: `ml-auto min-h-[44px] px-4 rounded-2xl border flex items-center justify-center gap-1.5 text-xs font-bold transition active:scale-95 cursor-pointer ${mixEnabled ? "bg-blue-500/20 border-blue-400/50 text-blue-300 shadow-[0_0_16px_rgba(59,130,246,0.35)]" : "bg-[#1D1E22] border-white/[0.06] text-[#E5E7EB] hover:border-blue-400/40"}`,
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-4 w-4 shrink-0" }),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mix" }),
+											mixEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] font-extrabold uppercase tracking-wide",
+												children: "ON"
+											})
+										]
+									})
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "rounded-2xl bg-[#191A1E] border border-white/[0.05] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.6)] px-3.5 py-2.5 flex items-center gap-3",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => setVolume(volume > 0 ? 0 : .9),
 										"aria-label": volume === 0 ? "Unmute" : "Mute",
-										className: "min-h-[40px] min-w-[40px] flex items-center justify-center text-[#646A63] dark:text-[#9BA399]",
-										children: volume === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "h-5 w-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-5 w-5" })
+										className: "min-h-[36px] min-w-[36px] flex items-center justify-center text-[#9A9FA8] hover:text-white cursor-pointer",
+										children: volume === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "h-4.5 w-4.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-4.5 w-4.5" })
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										type: "range",
@@ -13841,56 +14095,42 @@ var MyMusicNowPlayingModal = () => {
 										step: .01,
 										value: volume,
 										onChange: (e) => setVolume(Number(e.target.value)),
-										style: { background: `linear-gradient(to right, var(--aio-accent-400) ${volume * 100}%, rgba(128,128,128,0.22) ${volume * 100}%)` },
-										className: "lime-range flex-1 h-1.5 rounded-full",
+										style: { background: `linear-gradient(to right, #3B82F6 ${volume * 100}%, rgba(255,255,255,0.14) ${volume * 100}%)` },
+										className: "lime-range flex-1 h-1.5 rounded-full cursor-pointer",
 										"aria-label": "Volume"
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "text-xs font-mono-tabular font-semibold text-[#646A63] dark:text-[#9BA399] w-10 text-right",
+										className: "text-xs font-mono-tabular font-semibold text-[#9A9FA8] w-10 text-right",
 										children: [Math.round(volume * 100), "%"]
 									})
 								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => setIsMixTabOpen(true),
-								"aria-label": "Open Mix Equalizer",
-								"aria-expanded": isMixTabOpen,
-								className: `min-h-[52px] px-4 rounded-2xl border flex items-center justify-center gap-2 text-sm font-bold transition active:scale-95 shrink-0 ${mixEnabled ? "bg-accent-100 border-accent-400 text-accent-700 dark:bg-accent-900 dark:border-accent-400/60 dark:text-accent-300" : "bg-[#F4F5F2] dark:bg-[#1E221D] border-black/[0.04] dark:border-white/[0.08] text-[#111311] dark:text-[#F4F6F3] hover:border-accent-400"}`,
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-4 w-4 shrink-0" }),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mix" }),
-									mixEnabled && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[11px] font-extrabold uppercase tracking-wide",
-										children: "ON"
-									})
-								]
 							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-center text-[11px] font-semibold tracking-wide text-[#7E828C]",
+							children: mediaSessionSupported ? "ALL IN ONE APP · made by ❤️ DIPANSHU" : "Offline Playback · made by ❤️ DIPANSHU"
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-					className: "rounded-3xl bg-white dark:bg-[#151815] p-5 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-4",
+					className: "rounded-[28px] bg-gradient-to-b from-[#202125] to-[#141518] p-4 sm:p-5 shadow-[12px_16px_36px_rgba(0,0,0,0.65)] border border-white/[0.06] space-y-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex flex-wrap items-center justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ListMusic, { className: "h-5 w-5 text-accent-600 dark:text-accent-300" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "text-base font-extrabold text-[#111311] dark:text-[#F4F6F3]",
-									children: "All Songs"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									className: "text-xs font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
-									children: [
-										"(",
-										bottomSongs.length,
-										")"
-									]
-								})
-							]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-sm font-extrabold uppercase tracking-[0.14em] text-[#E5E7EB]",
+								children: "Up Next"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-xs font-mono-tabular text-[#8C9099]",
+								children: [
+									"(",
+									bottomSongs.length,
+									")"
+								]
+							})]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "inline-flex items-center gap-1 p-1 rounded-xl bg-[#EFECE6] dark:bg-[#1E221D]",
+							className: "inline-flex items-center gap-1 p-1 rounded-xl bg-[#131417] border border-white/[0.05]",
 							children: [
 								{
 									id: "all",
@@ -13909,43 +14149,38 @@ var MyMusicNowPlayingModal = () => {
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => setQueueTab(item.id),
-									className: `min-h-[36px] px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${active ? "bg-white dark:bg-[#151815] text-[#111311] dark:text-[#F4F6F3] shadow-sm" : "text-[#646A63] dark:text-[#9BA399]"}`,
+									className: `min-h-[34px] px-3 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer ${active ? "bg-[#282A30] text-white shadow-sm" : "text-[#8C9099] hover:text-white"}`,
 									children: item.label
 								}, item.id);
 							})
 						})]
 					}), bottomSongs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-5 text-center text-xs text-[#646A63] dark:text-[#9BA399]",
+						className: "rounded-2xl bg-[#16171A] p-5 text-center text-xs text-[#8C9099]",
 						children: queueTab === "favorites" ? "Tap the heart icon on any song to add it to Favorites." : "Your recently played songs will appear here."
 					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "divide-y divide-black/[0.05] dark:divide-white/[0.06] -mx-1",
-						children: bottomSongs.map((track) => {
+						className: "space-y-1.5",
+						children: bottomSongs.map((track, idx) => {
 							const isRowActive = currentTrack.id === track.id;
 							const isRowFav = isFavorite(track.id);
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: `px-2.5 py-2.5 rounded-2xl flex items-center gap-3 transition ${isRowActive ? "bg-accent-100/70 dark:bg-accent-900/60" : "hover:bg-black/[0.02] dark:hover:bg-white/[0.03]"}`,
+								className: `px-3 py-2.5 rounded-2xl flex items-center gap-3 transition ${isRowActive ? "bg-[#26282E] shadow-[6px_8px_18px_rgba(0,0,0,0.45),-3px_-3px_10px_rgba(255,255,255,0.03)] border border-white/[0.07]" : "hover:bg-white/[0.03]"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => {
 										if (isRowActive) togglePlayPause();
 										else playTrack(track.id, queueIds, true);
 									},
-									className: "min-w-0 flex-1 flex items-center gap-3 text-left min-h-[44px]",
-									children: [track.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-										src: track.coverUrl,
-										alt: `${track.title} cover`,
-										referrerPolicy: "no-referrer",
-										className: "h-11 w-11 rounded-xl object-cover shrink-0 bg-[#EFECE6] dark:bg-[#1E221D]"
-									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MyMusicIcon, {
-										variant: "badge",
-										className: "h-11 w-11 shrink-0"
+									className: "min-w-0 flex-1 flex items-center gap-3 text-left min-h-[44px] cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `w-5 text-center text-xs font-bold font-mono-tabular shrink-0 ${isRowActive ? "text-blue-400" : "text-[#737780]"}`,
+										children: idx + 1
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "min-w-0 flex-1",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: `text-sm font-bold truncate ${isRowActive ? "text-accent-700 dark:text-accent-300" : "text-[#111311] dark:text-[#F4F6F3]"}`,
+											className: `text-sm font-bold truncate ${isRowActive ? "text-white" : "text-[#D6D8DE]"}`,
 											children: track.title
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "text-xs text-[#646A63] dark:text-[#9BA399] truncate",
+											className: "text-xs text-[#8C9099] truncate",
 											children: [
 												track.artist,
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -13964,21 +14199,24 @@ var MyMusicNowPlayingModal = () => {
 										})]
 									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-1 shrink-0",
+									className: "flex items-center gap-1.5 shrink-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: () => toggleFavorite(track.id),
 										"aria-label": isRowFav ? "Remove from favorites" : "Save to favorites",
-										className: `min-h-[40px] min-w-[40px] rounded-full flex items-center justify-center transition ${isRowFav ? "text-rose-500 bg-rose-50 dark:bg-rose-950/40" : "text-[#646A63] dark:text-[#9BA399] hover:bg-black/5 dark:hover:bg-white/10"}`,
+										className: `min-h-[38px] min-w-[38px] rounded-full flex items-center justify-center transition cursor-pointer ${isRowFav ? "text-rose-400 bg-rose-500/15" : "text-[#8C9099] hover:text-white"}`,
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4 w-4 ${isRowFav ? "fill-current" : ""}` })
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
 										type: "button",
+										whileHover: { scale: 1.07 },
+										whileTap: { scale: .88 },
+										transition: TRANSPORT_SPRING$1,
 										onClick: () => {
 											if (isRowActive) togglePlayPause();
 											else playTrack(track.id, queueIds, true);
 										},
 										"aria-label": isRowActive && isPlaying ? "Pause" : "Play",
-										className: `min-h-[40px] min-w-[40px] rounded-full flex items-center justify-center transition ${isRowActive && isPlaying ? "bg-accent-300 text-[#111311]" : "bg-[#F4F5F2] dark:bg-[#1E221D] text-[#111311] dark:text-[#F4F6F3]"}`,
+										className: `min-h-[38px] min-w-[38px] rounded-full flex items-center justify-center border transition-colors cursor-pointer ${isRowActive && isPlaying ? "bg-[#1F2737] border-blue-400/55 text-white shadow-[0_0_18px_rgba(59,130,246,0.75)]" : "bg-[#22242A] border-blue-400/30 text-white shadow-[0_0_12px_rgba(59,130,246,0.45)] hover:shadow-[0_0_16px_rgba(59,130,246,0.65)]"}`,
 										children: isRowActive && isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current ml-0.5" })
 									})]
 								})]
@@ -13992,7 +14230,7 @@ var MyMusicNowPlayingModal = () => {
 			animate: { opacity: 1 },
 			exit: { opacity: 0 },
 			transition: { duration: .16 },
-			className: "fixed inset-0 z-[60] bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4",
+			className: "fixed inset-0 z-[60] bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4",
 			onClick: () => setIsMixTabOpen(false),
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
 				initial: {
@@ -14016,22 +14254,22 @@ var MyMusicNowPlayingModal = () => {
 				"aria-modal": "true",
 				"aria-label": "Mix Equalizer Tab",
 				onClick: (e) => e.stopPropagation(),
-				className: "w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.28)] border border-black/[0.06] dark:border-white/10 space-y-5 pb-safe",
+				className: "w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#1D1E22] text-[#F3F4F6] p-5 sm:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] border border-white/10 space-y-5 pb-safe",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center justify-between gap-3",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3 min-w-0",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "h-11 w-11 rounded-2xl bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 flex items-center justify-center shrink-0",
+								className: "h-11 w-11 rounded-2xl bg-blue-500/15 border border-blue-400/35 text-blue-300 flex items-center justify-center shrink-0",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-5 w-5" })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "text-base font-extrabold text-[#111311] dark:text-[#F4F6F3] truncate",
+									className: "text-base font-extrabold text-white truncate",
 									children: "Mix Equalizer"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs text-[#646A63] dark:text-[#9BA399] truncate",
+									className: "text-xs text-[#9A9FA8] truncate",
 									children: mixEnabled ? "Treble & Bass Active" : "Mix is currently OFF"
 								})]
 							})]
@@ -14042,13 +14280,13 @@ var MyMusicNowPlayingModal = () => {
 								onClick: toggleMixEnabled,
 								"aria-pressed": mixEnabled,
 								"aria-label": mixEnabled ? "Turn Mix Off" : "Turn Mix On",
-								className: `min-h-[40px] px-3.5 rounded-xl flex items-center gap-1.5 text-xs font-extrabold transition active:scale-95 ${mixEnabled ? "bg-accent-300 text-[#111311] shadow-sm" : "bg-[#EFECE6] dark:bg-[#1E221D] text-[#646A63] dark:text-[#9BA399]"}`,
+								className: `min-h-[40px] px-3.5 rounded-xl flex items-center gap-1.5 text-xs font-extrabold transition active:scale-95 cursor-pointer ${mixEnabled ? "bg-blue-500 text-white shadow-[0_0_16px_rgba(59,130,246,0.55)]" : "bg-[#28292E] text-[#9A9FA8]"}`,
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Power, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: mixEnabled ? "ON" : "OFF" })]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setIsMixTabOpen(false),
 								"aria-label": "Close Mix tab",
-								className: "min-h-[40px] min-w-[40px] rounded-full bg-[#F4F5F2] dark:bg-[#1E221D] text-[#111311] dark:text-[#F4F6F3] flex items-center justify-center hover:opacity-85 active:scale-95 transition",
+								className: "min-h-[40px] min-w-[40px] rounded-full bg-[#28292E] text-white flex items-center justify-center hover:opacity-85 active:scale-95 transition cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
 							})]
 						})]
@@ -14056,15 +14294,15 @@ var MyMusicNowPlayingModal = () => {
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "space-y-4",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-2.5",
+							className: "rounded-2xl bg-[#151619] border border-white/[0.06] p-4 space-y-2.5",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+										className: "text-sm font-bold text-white",
 										children: "Bass"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `text-xs font-mono-tabular font-bold ${mixEnabled ? "text-accent-700 dark:text-accent-300" : "text-[#646A63] dark:text-[#9BA399]"}`,
+										className: `text-xs font-mono-tabular font-bold ${mixEnabled ? "text-blue-400" : "text-[#8C9099]"}`,
 										children: formatDb$1(bassLevel)
 									})]
 								}),
@@ -14075,12 +14313,12 @@ var MyMusicNowPlayingModal = () => {
 									step: 1,
 									value: bassLevel,
 									onChange: (e) => setBassLevel(Number(e.target.value)),
-									style: { background: `linear-gradient(to right, ${mixEnabled ? "var(--aio-accent-400)" : "#8E948C"} ${(bassLevel + 12) / 24 * 100}%, rgba(128,128,128,0.22) ${(bassLevel + 12) / 24 * 100}%)` },
-									className: "lime-range w-full h-1.5 rounded-full",
+									style: { background: `linear-gradient(to right, ${mixEnabled ? "#3B82F6" : "#6B7280"} ${(bassLevel + 12) / 24 * 100}%, rgba(255,255,255,0.14) ${(bassLevel + 12) / 24 * 100}%)` },
+									className: "lime-range w-full h-1.5 rounded-full cursor-pointer",
 									"aria-label": "Bass level"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
+									className: "flex items-center justify-between text-[11px] font-mono-tabular text-[#8C9099]",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "-12 dB" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "0 dB" }),
@@ -14089,15 +14327,15 @@ var MyMusicNowPlayingModal = () => {
 								})
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 space-y-2.5",
+							className: "rounded-2xl bg-[#151619] border border-white/[0.06] p-4 space-y-2.5",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
+										className: "text-sm font-bold text-white",
 										children: "Treble"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `text-xs font-mono-tabular font-bold ${mixEnabled ? "text-accent-700 dark:text-accent-300" : "text-[#646A63] dark:text-[#9BA399]"}`,
+										className: `text-xs font-mono-tabular font-bold ${mixEnabled ? "text-blue-400" : "text-[#8C9099]"}`,
 										children: formatDb$1(trebleLevel)
 									})]
 								}),
@@ -14108,12 +14346,12 @@ var MyMusicNowPlayingModal = () => {
 									step: 1,
 									value: trebleLevel,
 									onChange: (e) => setTrebleLevel(Number(e.target.value)),
-									style: { background: `linear-gradient(to right, ${mixEnabled ? "var(--aio-accent-400)" : "#8E948C"} ${(trebleLevel + 12) / 24 * 100}%, rgba(128,128,128,0.22) ${(trebleLevel + 12) / 24 * 100}%)` },
-									className: "lime-range w-full h-1.5 rounded-full",
+									style: { background: `linear-gradient(to right, ${mixEnabled ? "#3B82F6" : "#6B7280"} ${(trebleLevel + 12) / 24 * 100}%, rgba(255,255,255,0.14) ${(trebleLevel + 12) / 24 * 100}%)` },
+									className: "lime-range w-full h-1.5 rounded-full cursor-pointer",
 									"aria-label": "Treble level"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between text-[11px] font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
+									className: "flex items-center justify-between text-[11px] font-mono-tabular text-[#8C9099]",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "-12 dB" }),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "0 dB" }),
@@ -14128,12 +14366,12 @@ var MyMusicNowPlayingModal = () => {
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
 							onClick: resetMixLevels,
-							className: "min-h-[46px] px-4 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] text-sm font-bold text-[#111311] dark:text-[#F4F6F3] flex items-center justify-center gap-1.5 hover:opacity-85 active:scale-95 transition",
+							className: "min-h-[46px] px-4 rounded-2xl bg-[#28292E] text-sm font-bold text-white flex items-center justify-center gap-1.5 hover:opacity-85 active:scale-95 transition cursor-pointer",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Reset" })]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setIsMixTabOpen(false),
-							className: "flex-1 min-h-[46px] px-4 rounded-2xl bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311] text-sm font-extrabold flex items-center justify-center hover:opacity-90 active:scale-95 transition",
+							className: "flex-1 min-h-[46px] px-4 rounded-2xl bg-blue-500 text-white text-sm font-extrabold shadow-[0_0_20px_rgba(59,130,246,0.5)] flex items-center justify-center hover:bg-blue-600 active:scale-95 transition cursor-pointer",
 							children: "Close"
 						})]
 					})
@@ -14851,8 +15089,14 @@ var MusicPlayerPage = () => {
 	});
 };
 // src/pages/MyMusicPage.tsx
+var TRANSPORT_SPRING = {
+	type: "spring",
+	stiffness: 480,
+	damping: 22,
+	mass: .68
+};
 var MyMusicPage = () => {
-	const { tracks, categories, isLoadingLibrary, currentTrack, isPlaying, isShuffle, repeatMode, favoriteTracks, recentTracks, playbackError, mediaSessionSupported, cachedTrackIds, isCachingOffline, clearPlaybackError, cacheAllTracksOffline, playTrack, playShuffleAll, togglePlayPause, toggleShuffle, cycleRepeat, toggleFavorite, isFavorite, setIsPlayerOpen } = useMyMusic();
+	const { tracks, categories, isLoadingLibrary, currentTrack, isPlaying, isShuffle, repeatMode, favoriteTracks, recentTracks, playbackError, mediaSessionSupported, cachedTrackIds, isCachingOffline, clearPlaybackError, cacheAllTracksOffline, playTrack, playShuffleAll, togglePlayPause, playNext, playPrevious, toggleShuffle, cycleRepeat, toggleFavorite, isFavorite, setIsPlayerOpen } = useMyMusic();
 	const [tab, setTab] = (0, import_react.useState)("all");
 	const [selectedCategory, setSelectedCategory] = (0, import_react.useState)("All");
 	const [search, setSearch] = (0, import_react.useState)("");
@@ -14883,6 +15127,9 @@ var MyMusicPage = () => {
 		search
 	]);
 	const activeQueueIds = (0, import_react.useMemo)(() => displayedTracks.map((t) => t.id), [displayedTracks]);
+	const featuredTrack = currentTrack || displayedTracks[0] || tracks[0] || null;
+	const featuredFav = featuredTrack ? isFavorite(featuredTrack.id) : false;
+	const allSavedOffline = tracks.length > 0 && cachedTrackIds.size >= tracks.length;
 	const handleOpenAndPlayTrack = (trackId) => {
 		if (currentTrack?.id === trackId) {
 			setIsPlayerOpen(true);
@@ -14892,24 +15139,20 @@ var MyMusicPage = () => {
 		playTrack(trackId, activeQueueIds, true);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "space-y-5",
+		className: "space-y-4",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-				className: "rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06]",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-3.5 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MyMusicIcon, {
-							variant: "badge",
-							className: "h-14 w-14 shrink-0 shadow-sm"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-[30px] bg-gradient-to-b from-[#26272B] via-[#1B1C20] to-[#131417] text-[#F3F4F6] p-5 sm:p-6 shadow-[0_18px_44px_rgba(0,0,0,0.28)] border border-white/[0.06] space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-								className: "text-xl sm:text-2xl font-extrabold tracking-tight text-[#111311] dark:text-[#F4F6F3] truncate",
-								children: "My Music"
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4D6DC] truncate",
+								children: selectedCategory !== "All" ? `MY MUSIC · ${selectedCategory}` : "MY MUSIC · LIBRARY"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "mt-0.5 text-xs sm:text-sm text-[#646A63] dark:text-[#9BA399]",
+								className: "mt-0.5 text-xs text-[#8C9099] truncate",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-mono-tabular",
@@ -14938,76 +15181,194 @@ var MyMusicPage = () => {
 									" Favorites"
 								]
 							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								if (currentTrack) setIsPlayerOpen(true);
+								else if (featuredTrack) playTrack(featuredTrack.id, activeQueueIds, true);
+							},
+							"aria-label": "Open full player",
+							className: "h-10 w-10 rounded-full bg-[#222328] border border-white/[0.06] shadow-[4px_4px_12px_rgba(0,0,0,0.55),-3px_-3px_8px_rgba(255,255,255,0.03)] flex items-center justify-center text-[#D4D6DC] hover:text-white active:scale-95 transition shrink-0 cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EllipsisVertical, { className: "h-4.5 w-4.5" })
 						})]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-wrap items-center gap-2 shrink-0",
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-center gap-5 sm:gap-8 py-1",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									if (featuredTrack) toggleFavorite(featuredTrack.id);
+									else setTab("favorites");
+								},
+								"aria-label": featuredFav ? "Remove featured song from favorites" : "Save featured song to favorites",
+								className: `h-12 w-12 rounded-full border flex items-center justify-center shadow-[6px_8px_18px_rgba(0,0,0,0.65),-4px_-4px_10px_rgba(255,255,255,0.04)] active:scale-95 transition cursor-pointer ${featuredFav ? "bg-rose-500/20 border-rose-400/50 text-rose-400" : "bg-[#212226] border-white/[0.06] text-[#C8CCD4] hover:text-white"}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4.5 w-4.5 ${featuredFav ? "fill-current" : ""}` })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									if (currentTrack) setIsPlayerOpen(true);
+									else if (featuredTrack) playTrack(featuredTrack.id, activeQueueIds, true);
+								},
+								"aria-label": featuredTrack ? `Open player for ${featuredTrack.title}` : "My Music artwork",
+								className: "h-28 w-28 sm:h-32 sm:w-32 rounded-[24px] overflow-hidden bg-[#151619] p-1.5 shadow-[12px_16px_34px_rgba(0,0,0,0.8),-6px_-6px_16px_rgba(255,255,255,0.04)] border border-white/[0.08] flex items-center justify-center active:scale-97 transition cursor-pointer shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "h-full w-full rounded-[18px] overflow-hidden bg-[#101113] flex items-center justify-center",
+									children: featuredTrack?.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: featuredTrack.coverUrl,
+										alt: `${featuredTrack.title} album cover`,
+										referrerPolicy: "no-referrer",
+										className: "h-full w-full object-cover"
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "h-full w-full bg-gradient-to-br from-[#2B2E36] via-[#1C1E23] to-[#121316] flex items-center justify-center p-5",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MyMusicIcon, {
+											variant: "glyph",
+											className: "h-14 w-14 text-blue-400"
+										})
+									})
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									if (!allSavedOffline && !isCachingOffline && tracks.length > 0) cacheAllTracksOffline();
+								},
+								"aria-label": allSavedOffline ? "All songs saved offline" : "Save all songs offline",
+								className: `h-12 w-12 rounded-full border flex items-center justify-center shadow-[6px_8px_18px_rgba(0,0,0,0.65),-4px_-4px_10px_rgba(255,255,255,0.04)] active:scale-95 transition cursor-pointer ${allSavedOffline ? "bg-blue-500/20 border-blue-400/50 text-blue-300" : "bg-[#212226] border-white/[0.06] text-[#C8CCD4] hover:text-white"}`,
+								children: isCachingOffline ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-4.5 w-4.5 animate-spin text-blue-400" }) : allSavedOffline ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-4.5 w-4.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4.5 w-4.5" })
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2.5 pt-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: toggleShuffle,
 								"aria-pressed": isShuffle,
 								"aria-label": "Toggle shuffle",
-								className: `min-h-[44px] px-4 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 border transition whitespace-nowrap ${isShuffle ? "bg-accent-100 dark:bg-accent-900 border-accent-400 text-accent-700 dark:text-accent-300" : "bg-[#F4F5F2] dark:bg-[#1E221D] border-transparent text-[#111311] dark:text-[#F4F6F3]"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Shuffle" })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								className: `min-h-[40px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition cursor-pointer ${isShuffle ? "bg-blue-500/20 border-blue-400/50 text-blue-300" : "bg-[#212227] border-white/[0.06] text-[#B8BCC6] hover:text-white"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Shuffle" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: cycleRepeat,
 								"aria-label": `Repeat mode: ${repeatMode}`,
-								className: `min-h-[44px] px-4 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 border transition whitespace-nowrap ${repeatMode !== "off" ? "bg-accent-100 dark:bg-accent-900 border-accent-400 text-accent-700 dark:text-accent-300" : "bg-[#F4F5F2] dark:bg-[#1E221D] border-transparent text-[#111311] dark:text-[#F4F6F3]"}`,
-								children: [repeatMode === "one" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat1, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: repeatMode === "one" ? "Repeat One" : repeatMode === "all" ? "Repeat All" : "Repeat Off" })]
-							}),
-							displayedTracks.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
-								type: "button",
-								whileTap: { scale: .96 },
-								onClick: () => void playShuffleAll(activeQueueIds, true),
-								className: "min-h-[44px] px-5 rounded-full bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-sm whitespace-nowrap",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Play All" })]
-							})
-						]
-					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-3 flex flex-wrap items-center justify-between gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-						className: "text-xs text-[#646A63] dark:text-[#9BA399] inline-flex flex-wrap items-center gap-1.5",
+								className: `min-h-[40px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition cursor-pointer ${repeatMode !== "off" ? "bg-blue-500/20 border-blue-400/50 text-blue-300" : "bg-[#212227] border-white/[0.06] text-[#B8BCC6] hover:text-white"}`,
+								children: [repeatMode === "one" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat1, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Repeat, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "capitalize",
+									children: repeatMode === "off" ? "Repeat" : repeatMode
+								})]
+							})]
+						}), displayedTracks.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 ml-auto",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+									type: "button",
+									whileHover: {
+										scale: 1.08,
+										x: -2
+									},
+									whileTap: {
+										scale: .88,
+										x: -5
+									},
+									transition: TRANSPORT_SPRING,
+									onClick: () => void playPrevious(),
+									"aria-label": "Previous song",
+									className: "h-10 w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_16px_rgba(59,130,246,0.58),0_4px_12px_rgba(37,99,235,0.45)] flex items-center justify-center transition-colors cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipBack, { className: "h-4 w-4 fill-current" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+									type: "button",
+									whileHover: { scale: 1.05 },
+									whileTap: { scale: .9 },
+									transition: TRANSPORT_SPRING,
+									onClick: () => {
+										if (currentTrack) togglePlayPause();
+										else playShuffleAll(activeQueueIds, true);
+									},
+									className: "min-h-[42px] px-4 rounded-full bg-[#1F2533] border border-blue-400/55 text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-[0_0_22px_rgba(59,130,246,0.72),0_6px_16px_rgba(37,99,235,0.5)] hover:bg-[#252D3F] transition-colors cursor-pointer whitespace-nowrap",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, {
+										mode: "wait",
+										initial: false,
+										children: currentTrack && isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.span, {
+											initial: {
+												scale: .6,
+												opacity: 0,
+												rotate: -18
+											},
+											animate: {
+												scale: 1,
+												opacity: 1,
+												rotate: 0
+											},
+											exit: {
+												scale: .6,
+												opacity: 0,
+												rotate: 18
+											},
+											transition: TRANSPORT_SPRING,
+											className: "inline-flex items-center gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-3.5 w-3.5 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pause" })]
+										}, "page-pause") : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.span, {
+											initial: {
+												scale: .6,
+												opacity: 0,
+												rotate: 18
+											},
+											animate: {
+												scale: 1,
+												opacity: 1,
+												rotate: 0
+											},
+											exit: {
+												scale: .6,
+												opacity: 0,
+												rotate: -18
+											},
+											transition: TRANSPORT_SPRING,
+											className: "inline-flex items-center gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-3.5 w-3.5 fill-current" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: currentTrack ? "Resume" : "Play All" })]
+										}, "page-play")
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+									type: "button",
+									whileHover: {
+										scale: 1.08,
+										x: 2
+									},
+									whileTap: {
+										scale: .88,
+										x: 5
+									},
+									transition: TRANSPORT_SPRING,
+									onClick: () => void playNext(),
+									"aria-label": "Next song",
+									className: "h-10 w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_16px_rgba(59,130,246,0.58),0_4px_12px_rgba(37,99,235,0.45)] flex items-center justify-center transition-colors cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SkipForward, { className: "h-4 w-4 fill-current" })
+								})
+							]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-[11px] text-[#8C9099] text-center",
 						children: [
-							isLoadingLibrary ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin text-accent-600 dark:text-accent-300 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Loading offline music library..." })] }) : tracks.length > 0 && cachedTrackIds.size >= tracks.length ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-3.5 w-3.5 text-accent-600 dark:text-accent-300 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-semibold text-accent-700 dark:text-accent-300",
-								children: [
-									"All ",
-									tracks.length,
-									" songs saved offline"
-								]
-							})] }) : isCachingOffline ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin text-accent-600 dark:text-accent-300 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-								"Saving songs offline (",
-								cachedTrackIds.size,
-								"/",
-								tracks.length,
-								")..."
-							] })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-								"Offline ready: ",
-								cachedTrackIds.size,
-								"/",
-								tracks.length,
-								" songs"
-							] }),
+							isLoadingLibrary ? "Loading offline music library..." : allSavedOffline ? `All ${tracks.length} songs saved offline` : isCachingOffline ? `Saving songs offline (${cachedTrackIds.size}/${tracks.length})...` : `Offline ready: ${cachedTrackIds.size}/${tracks.length} songs`,
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								"aria-hidden": "true",
-								children: "·"
+								children: " · "
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: mediaSessionSupported ? "Background playback & lock screen controls active" : "Background playback active inside app" })
+							mediaSessionSupported ? "Background & lock screen controls active" : "Background playback active"
 						]
-					}), tracks.length > 0 && cachedTrackIds.size < tracks.length && !isCachingOffline && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-						type: "button",
-						onClick: () => void cacheAllTracksOffline(),
-						className: "min-h-[36px] px-3 rounded-xl bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Save All Offline" })]
-					})]
-				})]
+					})
+				]
 			}),
 			playbackError && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				role: "alert",
-				className: "rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-3.5 flex items-start justify-between gap-3 text-sm text-red-700 dark:text-red-300",
+				className: "rounded-2xl bg-red-950/80 border border-red-500/35 p-3.5 flex items-start justify-between gap-3 text-sm text-red-200",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-start gap-2.5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-5 w-5 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: playbackError })]
@@ -15015,36 +15376,36 @@ var MyMusicPage = () => {
 					type: "button",
 					onClick: clearPlaybackError,
 					"aria-label": "Dismiss playback error",
-					className: "min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center hover:bg-red-100 dark:hover:bg-red-900/50",
+					className: "min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center hover:bg-red-900/40 cursor-pointer",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
 				})]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "space-y-3",
+				className: "rounded-[28px] bg-gradient-to-b from-[#202125] to-[#141518] text-[#F3F4F6] p-4 sm:p-5 shadow-[0_14px_34px_rgba(0,0,0,0.22)] border border-white/[0.06] space-y-4",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "relative",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-4 w-4 text-[#8E948C] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-4 w-4 text-[#8C9099] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								type: "search",
 								value: search,
 								onChange: (e) => setSearch(e.target.value),
 								placeholder: "Search songs, artists, albums, or categories...",
 								"aria-label": "Search Music",
-								className: "w-full min-h-[48px] rounded-2xl bg-white dark:bg-[#151815] pl-11 pr-10 text-sm font-medium text-[#111311] dark:text-[#F4F6F3] placeholder:text-[#8E948C] shadow-sm border border-black/[0.04] dark:border-white/[0.06] focus:border-accent-400 focus:outline-none transition"
+								className: "w-full min-h-[46px] rounded-2xl bg-[#141518] border border-white/[0.06] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.65)] pl-11 pr-10 text-sm font-medium text-white placeholder:text-[#7E828C] focus:border-blue-400/60 focus:outline-none transition"
 							}),
 							search && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setSearch(""),
 								"aria-label": "Clear search",
-								className: "min-h-[40px] min-w-[40px] absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#646A63] dark:text-[#9BA399]",
+								className: "min-h-[40px] min-w-[40px] absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#9A9FA8] hover:text-white cursor-pointer",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#EFECE6] dark:bg-[#1E221D]",
+						className: "flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-[#131417] border border-white/[0.05]",
 						children: [
 							{
 								id: "all",
@@ -15060,14 +15421,14 @@ var MyMusicPage = () => {
 							},
 							{
 								id: "recent",
-								label: "Recently Played"
+								label: "Recent"
 							}
 						].map((item) => {
 							const active = tab === item.id;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setTab(item.id),
-								className: `min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 flex-1 sm:flex-none ${active ? "bg-white dark:bg-[#151815] text-[#111311] dark:text-[#F4F6F3] shadow-sm" : "text-[#646A63] dark:text-[#9BA399] hover:text-[#111311] dark:hover:text-white"}`,
+								className: `min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 flex-1 sm:flex-none cursor-pointer ${active ? "bg-[#282A30] text-white shadow-sm" : "text-[#8C9099] hover:text-white"}`,
 								children: item.label
 							}, item.id);
 						})
@@ -15078,142 +15439,129 @@ var MyMusicPage = () => {
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => setSelectedCategory(cat),
-								className: `min-h-[40px] px-4 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${selectedCategory === cat ? "bg-accent-300 text-[#111311] shadow-sm" : "bg-white dark:bg-[#151815] text-[#646A63] dark:text-[#9BA399] border border-black/[0.05] dark:border-white/[0.08]"}`,
+								className: `min-h-[38px] px-4 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${selectedCategory === cat ? "bg-blue-500/20 border border-blue-400/50 text-blue-300 shadow-[0_0_12px_rgba(59,130,246,0.35)]" : "bg-[#17181C] text-[#9A9FA8] border border-white/[0.05] hover:text-white"}`,
 								children: cat
 							}, cat);
 						})
-					})
-				]
-			}),
-			isLoadingLibrary ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-3xl bg-white dark:bg-[#151815] p-10 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06]",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-7 w-7 mx-auto animate-spin text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "mt-3 text-sm font-semibold text-[#646A63] dark:text-[#9BA399]",
-					children: "Scanning bundled offline music library..."
-				})]
-			}) : tab === "categories" ? categoryCounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyAssetStructureCard, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5",
-				children: categoryCounts.map(({ name, count }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
-					type: "button",
-					whileHover: { y: -2 },
-					whileTap: { scale: .98 },
-					onClick: () => {
-						setSelectedCategory(name);
-						setTab("all");
-					},
-					className: "rounded-3xl bg-white dark:bg-[#151815] p-5 text-left shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] hover:border-accent-400 transition flex items-center gap-4",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "h-12 w-12 rounded-2xl bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "h-6 w-6" })
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0 flex-1",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "text-base font-extrabold text-[#111311] dark:text-[#F4F6F3] truncate",
-							children: name
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "mt-0.5 text-xs font-mono-tabular text-[#646A63] dark:text-[#9BA399]",
-							children: [
-								count,
-								" ",
-								count === 1 ? "Song" : "Songs"
-							]
-						})]
-					})]
-				}, name))
-			}) : tracks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyAssetStructureCard, {}) : displayedTracks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "rounded-3xl bg-white dark:bg-[#151815] p-8 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-2",
-				children: [
-					tab === "favorites" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "h-7 w-7 mx-auto text-[#8E948C]" }) : tab === "recent" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-7 w-7 mx-auto text-[#8E948C]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-7 w-7 mx-auto text-[#8E948C]" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-sm font-bold text-[#111311] dark:text-[#F4F6F3]",
-						children: tab === "favorites" ? "No favorite songs saved yet" : tab === "recent" ? "No recently played songs yet" : "No matching songs found"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-xs text-[#646A63] dark:text-[#9BA399]",
-						children: tab === "favorites" ? "Tap the heart button on any song to save it to Favorites." : tab === "recent" ? "Play any song from All Songs to view your listening history here." : "Try searching with a different song title, artist, or category."
-					})
-				]
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "rounded-3xl bg-white dark:bg-[#151815] divide-y divide-black/[0.05] dark:divide-white/[0.06] shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] overflow-hidden",
-				children: displayedTracks.map((track) => {
-					const isActive = currentTrack?.id === track.id;
-					const fav = isFavorite(track.id);
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: `p-3.5 sm:px-5 flex items-center gap-3.5 transition ${isActive ? "bg-accent-100/65 dark:bg-accent-900/55" : "hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					isLoadingLibrary ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-[#16171B] p-10 text-center border border-white/[0.05]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "h-7 w-7 mx-auto animate-spin text-blue-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "mt-3 text-sm font-semibold text-[#9A9FA8]",
+							children: "Scanning bundled offline music library..."
+						})]
+					}) : tab === "categories" ? categoryCounts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyAssetStructureCard, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3",
+						children: categoryCounts.map(({ name, count }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
 							type: "button",
-							onClick: () => handleOpenAndPlayTrack(track.id),
-							className: "min-w-0 flex-1 flex items-center gap-3.5 text-left min-h-[52px]",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "relative shrink-0",
-								children: [track.coverUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-									src: track.coverUrl,
-									alt: `${track.title} album cover`,
-									referrerPolicy: "no-referrer",
-									className: "h-14 w-14 rounded-2xl object-cover bg-[#EFECE6] dark:bg-[#1E221D] shadow-sm"
-								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MyMusicIcon, {
-									variant: "badge",
-									className: "h-14 w-14 shadow-sm"
-								}), isActive && isPlaying && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-									"aria-hidden": "true",
-									className: "absolute inset-0 rounded-2xl bg-[#111311]/45 flex items-end justify-center gap-1 pb-3",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 h-3 rounded-full bg-accent-300 animate-pulse" }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 h-4.5 rounded-full bg-accent-300 animate-pulse [animation-delay:150ms]" }),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-1 h-2.5 rounded-full bg-accent-300 animate-pulse [animation-delay:300ms]" })
-									]
-								})]
+							whileHover: { y: -2 },
+							whileTap: { scale: .98 },
+							onClick: () => {
+								setSelectedCategory(name);
+								setTab("all");
+							},
+							className: "rounded-2xl bg-[#1B1C21] p-4 text-left shadow-[6px_8px_18px_rgba(0,0,0,0.45)] border border-white/[0.06] hover:border-blue-400/40 transition flex items-center gap-3.5 cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "h-11 w-11 rounded-xl bg-blue-500/15 border border-blue-400/30 text-blue-300 flex items-center justify-center shrink-0",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Layers, { className: "h-5 w-5" })
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "min-w-0 flex-1",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: `text-sm sm:text-base font-bold truncate ${isActive ? "text-accent-700 dark:text-accent-300" : "text-[#111311] dark:text-[#F4F6F3]"}`,
-									children: track.title
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "text-sm font-extrabold text-white truncate",
+									children: name
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "mt-0.5 text-xs text-[#646A63] dark:text-[#9BA399] truncate",
+									className: "mt-0.5 text-xs font-mono-tabular text-[#8C9099]",
 									children: [
-										track.artist,
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											"aria-hidden": "true",
-											children: " · "
-										}),
-										track.category,
-										track.duration > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											"aria-hidden": "true",
-											children: " · "
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono-tabular",
-											children: formatDuration(track.duration)
-										})] })
+										count,
+										" ",
+										count === 1 ? "Song" : "Songs"
 									]
 								})]
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 shrink-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => toggleFavorite(track.id),
-								"aria-label": fav ? `Remove ${track.title} from favorites` : `Add ${track.title} to favorites`,
-								className: `min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center transition ${fav ? "text-rose-500 bg-rose-50 dark:bg-rose-950/40" : "text-[#646A63] dark:text-[#9BA399] hover:bg-black/5 dark:hover:bg-white/10"}`,
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4 w-4 ${fav ? "fill-current" : ""}` })
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => {
-									if (isActive && isPlaying) togglePlayPause();
-									else handleOpenAndPlayTrack(track.id);
-								},
-								"aria-label": isActive && isPlaying ? `Pause ${track.title}` : `Play ${track.title}`,
-								className: `min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center transition ${isActive && isPlaying ? "bg-accent-300 text-[#111311] shadow-sm" : "bg-[#F4F5F2] dark:bg-[#1E221D] text-[#111311] dark:text-[#F4F6F3] hover:bg-accent-300 hover:text-[#111311]"}`,
-								children: isActive && isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current ml-0.5" })
-							})]
-						})]
-					}, track.id);
-				})
+						}, name))
+					}) : tracks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyAssetStructureCard, {}) : displayedTracks.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "rounded-2xl bg-[#16171B] p-8 text-center border border-white/[0.05] space-y-2",
+						children: [
+							tab === "favorites" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "h-7 w-7 mx-auto text-[#7E828C]" }) : tab === "recent" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-7 w-7 mx-auto text-[#7E828C]" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-7 w-7 mx-auto text-[#7E828C]" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-bold text-white",
+								children: tab === "favorites" ? "No favorite songs saved yet" : tab === "recent" ? "No recently played songs yet" : "No matching songs found"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-[#8C9099]",
+								children: tab === "favorites" ? "Tap the heart button on any song to save it to Favorites." : tab === "recent" ? "Play any song from All Songs to view your listening history here." : "Try searching with a different song title, artist, or category."
+							})
+						]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "space-y-1.5",
+						children: displayedTracks.map((track, idx) => {
+							const isActive = currentTrack?.id === track.id;
+							const fav = isFavorite(track.id);
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `px-3 py-2.5 rounded-2xl flex items-center gap-3 transition ${isActive ? "bg-[#272930] shadow-[8px_10px_22px_rgba(0,0,0,0.55),-4px_-4px_12px_rgba(255,255,255,0.03)] border border-white/[0.08]" : "hover:bg-white/[0.03]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => handleOpenAndPlayTrack(track.id),
+									className: "min-w-0 flex-1 flex items-center gap-3 text-left min-h-[48px] cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `w-6 text-center text-xs font-bold font-mono-tabular shrink-0 ${isActive ? "text-blue-400" : "text-[#737780]"}`,
+										children: idx + 1
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: `text-sm font-bold truncate ${isActive ? "text-white" : "text-[#D6D8DE]"}`,
+											children: track.title
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "mt-0.5 text-xs text-[#8C9099] truncate",
+											children: [
+												track.artist,
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"aria-hidden": "true",
+													children: " · "
+												}),
+												track.category,
+												track.duration > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"aria-hidden": "true",
+													children: " · "
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono-tabular",
+													children: formatDuration(track.duration)
+												})] })
+											]
+										})]
+									})]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5 shrink-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => toggleFavorite(track.id),
+										"aria-label": fav ? `Remove ${track.title} from favorites` : `Add ${track.title} to favorites`,
+										className: `min-h-[40px] min-w-[40px] rounded-full flex items-center justify-center transition cursor-pointer ${fav ? "text-rose-400 bg-rose-500/15" : "text-[#8C9099] hover:text-white"}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: `h-4 w-4 ${fav ? "fill-current" : ""}` })
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.button, {
+										type: "button",
+										whileHover: { scale: 1.08 },
+										whileTap: { scale: .88 },
+										transition: TRANSPORT_SPRING,
+										onClick: () => {
+											if (isActive && isPlaying) togglePlayPause();
+											else handleOpenAndPlayTrack(track.id);
+										},
+										"aria-label": isActive && isPlaying ? `Pause ${track.title}` : `Play ${track.title}`,
+										className: `min-h-[42px] min-w-[42px] rounded-full flex items-center justify-center border transition-colors cursor-pointer ${isActive && isPlaying ? "bg-[#1F2737] border-blue-400/60 text-white shadow-[0_0_20px_rgba(59,130,246,0.78)]" : "bg-[#202228] border-blue-400/35 text-white shadow-[0_0_14px_rgba(59,130,246,0.48)] hover:shadow-[0_0_18px_rgba(59,130,246,0.7)]"}`,
+										children: isActive && isPlaying ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "h-4 w-4 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "h-4 w-4 fill-current ml-0.5" })
+									})]
+								})]
+							}, track.id);
+						})
+					})
+				]
 			})
 		]
 	});
 };
 var EmptyAssetStructureCard = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-	className: "rounded-3xl bg-white dark:bg-[#151815] p-6 sm:p-8 text-center shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5",
+	className: "rounded-2xl bg-[#18191D] p-6 sm:p-8 text-center border border-white/[0.06] space-y-5",
 	children: [
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			className: "mx-auto flex justify-center",
@@ -15225,36 +15573,36 @@ var EmptyAssetStructureCard = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "max-w-md mx-auto space-y-1.5",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-				className: "text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]",
+				className: "text-lg font-extrabold text-white",
 				children: "Offline Music Asset Library Ready"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-xs sm:text-sm text-[#646A63] dark:text-[#9BA399] leading-relaxed",
+				className: "text-xs sm:text-sm text-[#8C9099] leading-relaxed",
 				children: "No bundled MP3 files are added yet. Add your MP3 tracks directly into the app bundle so every user receives the exact same offline library with zero internet required."
 			})]
 		}),
 		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "max-w-lg mx-auto rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 text-left space-y-3",
+			className: "max-w-lg mx-auto rounded-2xl bg-[#121316] border border-white/[0.05] p-4 text-left space-y-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2 text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "h-4 w-4 text-accent-600 dark:text-accent-300" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bundled Asset Structure" })]
+					className: "flex items-center gap-2 text-xs font-extrabold text-white",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderOpen, { className: "h-4 w-4 text-blue-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bundled Asset Structure" })]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "space-y-2 text-xs font-mono-tabular text-[#4E544D] dark:text-[#B4BCB2]",
+					className: "space-y-2 text-xs font-mono-tabular text-[#B8BCC6]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "rounded-xl bg-white dark:bg-[#151815] px-3 py-2",
+						className: "rounded-xl bg-[#1C1D22] border border-white/[0.05] px-3 py-2",
 						children: "src/assets/music/<Category>/<Artist - Song>.mp3"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "rounded-xl bg-white dark:bg-[#151815] px-3 py-2",
+						className: "rounded-xl bg-[#1C1D22] border border-white/[0.05] px-3 py-2",
 						children: "public/music/library.json + public/music/tracks/*.mp3"
 					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs text-[#646A63] dark:text-[#9BA399] leading-relaxed",
+					className: "text-xs text-[#8C9099] leading-relaxed",
 					children: "Embedded ID3 Song Name, Artist Name, Album Cover, Categories, Favorites, Shuffle, Repeat, Mini Player, and Lock Screen Controls activate automatically as soon as MP3 files are bundled."
 				})
 			]
 		})
 	]
 });
-export { Download as $, openNativeNotificationSettings as A, LayoutGroupContext as At, SlidersHorizontal as B, BackNavigationProvider as C, velocityPerSecond as Ct, downloadFileWithNativeFallback as D, clamp as Dt, cancelNativeAlarm as E, invariant as Et, VolumeX as F, Play as G, RotateCcw as H, Volume2 as I, Maximize2 as J, Pause as K, Upload as L, scheduleNativeAlarm as M, require_react as Mt, showNativeDeviceNotification as N, getNativePermissionsStatus as O, useIsomorphicLayoutEffect as Ot, X as P, FolderOpen as Q, TriangleAlert as R, MyMusicIcon as S, frameData as St, useRegisterBackHandler as T, noop as Tt, Power as U, Search as V, Plus as W, Layers as X, LoaderCircle as Y, Heart as Z, useAudioPlayer as _, JSAnimation as _t, MyMusicNowPlayingModal as a, motion as at, preloadAppLogoDataUrl as b, cancelFrame as bt, formatNoteDateTime as c, resize as ct, MiniPlayer as d, isHTMLElement as dt, Clock as et, ArtworkThumb as f, isMotionValue as ft, AudioPlayerProvider as g, supportsViewTimeline as gt, useMyMusic as h, supportsScrollTimeline as ht, NowPlayingModal as i, createLucideIcon as it, requestNativeAllPermissions as j, require_jsx_runtime as jt, isAndroidNativeBridgeAvailable as k, useConstant as kt, formatRelativeTime as l, cancelMicrotask as lt, clearMyMusicLocalState as m, motionValue as mt, MusicPlayerPage as n, CircleAlert as nt, formatBytes as o, AnimatePresence as ot, MyMusicProvider as p, collectMotionValues as pt, Music2 as q, ConfirmDialog as r, ChevronDown as rt, formatDuration as s, MotionConfigContext as st, MyMusicPage as t, CircleCheck as tt, MyMusicMiniPlayer as u, microtask as ut, buildMediaArtwork as v, defaultOffset as vt, useBackNavigation as w, progress as wt, dbService as x, frame as xt, getActiveMediaOwner as y, interpolate as yt, Trash2 as z };
+export { Layers as $, openNativeAppPermissionsSettings as A, invariant as At, TriangleAlert as B, BackNavigationProvider as C, interpolate as Ct, downloadFileWithNativeFallback as D, velocityPerSecond as Dt, cancelNativeAlarm as E, frameData as Et, showNativeDeviceNotification as F, require_jsx_runtime as Ft, RotateCcw as G, SlidersHorizontal as H, X as I, require_react as It, Play as J, Power as K, VolumeX as L, requestNativeAllPermissions as M, useIsomorphicLayoutEffect as Mt, requestNativeMicrophonePermission as N, useConstant as Nt, getNativePermissionsStatus as O, progress as Ot, scheduleNativeAlarm as P, LayoutGroupContext as Pt, LoaderCircle as Q, Volume2 as R, MyMusicIcon as S, defaultOffset as St, useRegisterBackHandler as T, frame as Tt, Shuffle as U, Trash2 as V, Search as W, Music2 as X, Pause as Y, Maximize2 as Z, useAudioPlayer as _, collectMotionValues as _t, MyMusicNowPlayingModal as a, CircleAlert as at, preloadAppLogoDataUrl as b, supportsViewTimeline as bt, formatNoteDateTime as c, createLucideIcon as ct, MiniPlayer as d, MotionConfigContext as dt, Heart as et, ArtworkThumb as f, resize as ft, AudioPlayerProvider as g, isMotionValue as gt, useMyMusic as h, isHTMLElement as ht, NowPlayingModal as i, CircleCheck as it, openNativeNotificationSettings as j, clamp as jt, isAndroidNativeBridgeAvailable as k, noop as kt, formatRelativeTime as l, motion as lt, clearMyMusicLocalState as m, microtask as mt, MusicPlayerPage as n, Download as nt, formatBytes as o, ChevronLeft as ot, MyMusicProvider as p, cancelMicrotask as pt, Plus as q, ConfirmDialog as r, Clock as rt, formatDuration as s, ChevronDown as st, MyMusicPage as t, FolderOpen as tt, MyMusicMiniPlayer as u, AnimatePresence as ut, buildMediaArtwork as v, motionValue as vt, useBackNavigation as w, cancelFrame as wt, dbService as x, JSAnimation as xt, getActiveMediaOwner as y, supportsScrollTimeline as yt, Upload as z };

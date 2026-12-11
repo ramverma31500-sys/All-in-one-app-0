@@ -33,6 +33,7 @@ import { useFlashlight } from './hooks/useFlashlight';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { useTheme } from './hooks/useTheme';
 import { AllCalculatorPage } from './pages/AllCalculatorPage';
+import { ColorStudioPage } from './pages/ColorStudioPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FancyTextPage } from './pages/FancyTextPage';
 import { FlashlightPage } from './pages/FlashlightPage';
@@ -65,6 +66,7 @@ import { StopwatchPage } from './pages/time/StopwatchPage';
 import { TimerPage } from './pages/time/TimerPage';
 import { WorldClockPage } from './pages/time/WorldClockPage';
 import { VaultPage } from './pages/VaultPage';
+import { VoiceRecorderPage } from './pages/VoiceRecorderPage';
 import {
   AppUpdateCheckResult,
   checkForOnlineAppUpdate,
@@ -72,6 +74,7 @@ import {
 } from './services/appUpdate';
 import { dbService } from './services/db';
 import { vaultDbService } from './services/vaultDb';
+import { voiceRecorderDbService } from './services/voiceRecorderDb';
 import {
   clearVaultPermissions,
   hasSeenEntryNotifPrompt,
@@ -108,6 +111,8 @@ const SHORTCUT_ROUTES = new Set<AppRoute>([
   'qr-code',
   'typing',
   'fancy-text',
+  'color-studio',
+  'voice-recorder',
   'ilovepdf',
   'vault',
   'profile',
@@ -493,11 +498,16 @@ const AppContent: React.FC = () => {
         'aio_currency_pair_v1',
         'aio_audio_volume',
         'aio_my_music_manifest_v1',
+        'aio_color_studio_favorites_v1',
       ].forEach((key) => localStorage.removeItem(key));
     } catch {
       // Ignore
     }
-    await Promise.all([dbService.clearAllData(), vaultDbService.clearEntireVault()]);
+    await Promise.all([
+      dbService.clearAllData(),
+      vaultDbService.clearEntireVault(),
+      voiceRecorderDbService.clearAllRecordings(),
+    ]);
     preferencesService.clearAllPreferences();
     setNotes([]);
     setPrefs(preferencesService.getPreferences());
@@ -704,6 +714,10 @@ const AppContent: React.FC = () => {
             {activeRoute === 'typing' && <TypingPage />}
 
             {activeRoute === 'fancy-text' && <FancyTextPage />}
+
+            {activeRoute === 'color-studio' && <ColorStudioPage />}
+
+            {activeRoute === 'voice-recorder' && <VoiceRecorderPage />}
 
             {activeRoute === 'ilovepdf' && <ILovePdfPage />}
 

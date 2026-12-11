@@ -7,6 +7,7 @@ import {
   Check,
   FolderOpen,
   Loader2,
+  Mic,
   Music2,
   ShieldCheck,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ import {
   NativePermissionsStatus,
   openNativeNotificationSettings,
   requestNativeAllPermissions,
+  requestNativeMicrophonePermission,
 } from '../../utils/androidBridge';
 import {
   getLocalNotificationPermission,
@@ -43,6 +45,7 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
   });
 
   const [cameraStatus, setCameraStatus] = useState<PermStatus>('pending');
+  const [micStatus, setMicStatus] = useState<PermStatus>('pending');
 
   const [filesStatus, setFilesStatus] = useState<PermStatus>(() => {
     const saved = getVaultPermissions();
@@ -93,6 +96,9 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
 
     if (nativeStatus.camera) {
       setCameraStatus('granted');
+    }
+    if (nativeStatus.microphone) {
+      setMicStatus('granted');
     }
     if (nativeStatus.media) {
       setFilesStatus('granted');
@@ -145,7 +151,22 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
         // Ignore browsers that do not support camera query
       }
     };
+    const checkMicrophone = async () => {
+      try {
+        if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
+          const res = await navigator.permissions.query({
+            name: 'microphone' as PermissionName,
+          });
+          if (!active) return;
+          if (res.state === 'granted') setMicStatus('granted');
+          else if (res.state === 'denied') setMicStatus('denied');
+        }
+      } catch {
+        // Ignore browsers that do not support microphone query
+      }
+    };
     void checkCamera();
+    void checkMicrophone();
     return () => {
       active = false;
       window.removeEventListener('aio-native-permissions-result', onNativeResult as EventListener);
@@ -266,6 +287,36 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     }
   }, [syncFromNativeStatus]);
 
+  const requestMicrophone = useCallback(async (): Promise<PermStatus> => {
+    const nativeStatus = getNativePermissionsStatus();
+    if (nativeStatus?.isNative) {
+      if (nativeStatus.microphone) {
+        setMicStatus('granted');
+        return 'granted';
+      }
+      const res = await requestNativeMicrophonePermission();
+      syncFromNativeStatus(res);
+      if (res?.microphone) {
+        setMicStatus('granted');
+        return 'granted';
+      }
+    }
+
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      setMicStatus('denied');
+      return 'denied';
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+      setMicStatus('granted');
+      return 'granted';
+    } catch {
+      setMicStatus('denied');
+      return 'denied';
+    }
+  }, [syncFromNativeStatus]);
+
   const requestFilesAndStorage = useCallback(async (): Promise<PermStatus> => {
     const nativeStatus = getNativePermissionsStatus();
     if (nativeStatus?.isNative && !nativeStatus.media) {
@@ -313,11 +364,14 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
         }
 
         const everyNativeGranted = Boolean(
-          nativeResult?.notifications && nativeResult?.camera && nativeResult?.media
+          nativeResult?.notifications &&
+            nativeResult?.camera &&
+            nativeResult?.microphone &&
+            nativeResult?.media
         );
         setStatusMessage(
           everyNativeGranted
-            ? 'All Permissions Allowed! Notifications, Music Controls, Camera & Files ready.'
+            ? 'All Permissions Allowed! Notifications, Music, Camera, Microphone & Files ready.'
             : 'Permissions Updated! Continuing to app setup...'
         );
       } else {
@@ -325,10 +379,11 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
         await requestMusicNotif();
         await requestFilesAndStorage();
         const c = await requestCamera();
+        const m = await requestMicrophone();
 
-        if (n === 'granted' && c === 'granted') {
+        if (n === 'granted' && c === 'granted' && m === 'granted') {
           setStatusMessage(
-            'All Permissions Allowed! Notifications, Music Controls, Camera & Files ready.'
+            'All Permissions Allowed! Notifications, Music, Camera, Microphone & Files ready.'
           );
         } else {
           setStatusMessage('Permissions Updated! Continuing to app setup...');
@@ -351,6 +406,7 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
     notifStatus === 'granted' &&
     musicNotifStatus === 'granted' &&
     cameraStatus === 'granted' &&
+    micStatus === 'granted' &&
     filesStatus === 'granted';
 
   const renderBadge = (status: PermStatus, onAllow: () => void, label: string) => {
@@ -491,6 +547,28 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
                 cameraStatus,
                 () => void requestCamera(),
                 'Camera and Torch'
+              )}
+            </div>
+
+            {/* 3b. Microphone (Voice Recorder Pro) */}
+            <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-white dark:bg-[#151815] flex items-center justify-center text-[#111311] dark:text-accent-300 shadow-xs">
+                  <Mic className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-[#111311] dark:text-[#F4F6F3] truncate">
+                    Microphone Access
+                  </p>
+                  <p className="text-xs text-[#646A63] dark:text-[#9BA399] truncate">
+                    Voice Recorder Pro &amp; noise reduction
+                  </p>
+                </div>
+              </div>
+              {renderBadge(
+                micStatus,
+                () => void requestMicrophone(),
+                'Microphone Access'
               )}
             </div>
 

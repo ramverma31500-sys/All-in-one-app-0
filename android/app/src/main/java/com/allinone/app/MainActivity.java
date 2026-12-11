@@ -293,6 +293,11 @@ public class MainActivity extends BridgeActivity {
             == PackageManager.PERMISSION_GRANTED;
     }
 
+    private boolean hasMicrophonePermission() {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            == PackageManager.PERMISSION_GRANTED;
+    }
+
     private boolean hasMediaPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             return ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_AUDIO)
@@ -309,13 +314,15 @@ public class MainActivity extends BridgeActivity {
         try {
             boolean notif = hasNotificationPermission();
             boolean camera = hasCameraPermission();
+            boolean microphone = hasMicrophonePermission();
             boolean media = hasMediaPermission();
             obj.put("isNative", true);
             obj.put("notifications", notif);
             obj.put("notificationsEnabledInOs", areNotificationsEnabledInOs());
             obj.put("camera", camera);
+            obj.put("microphone", microphone);
             obj.put("media", media);
-            obj.put("allGranted", notif && camera && media);
+            obj.put("allGranted", notif && camera && microphone && media);
             obj.put("sdkInt", Build.VERSION.SDK_INT);
         } catch (Exception ignored) {
             // Ignore JSON build error
@@ -726,6 +733,9 @@ public class MainActivity extends BridgeActivity {
                 if (!hasCameraPermission()) {
                     needed.add(Manifest.permission.CAMERA);
                 }
+                if (!hasMicrophonePermission()) {
+                    needed.add(Manifest.permission.RECORD_AUDIO);
+                }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     if (
                         ContextCompat.checkSelfPermission(
@@ -779,6 +789,34 @@ public class MainActivity extends BridgeActivity {
                         needed.toArray(new String[0]),
                         REQ_ALL_PERMISSIONS
                     );
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void requestMicrophonePermission() {
+            runOnUiThread(() -> {
+                if (hasMicrophonePermission()) {
+                    dispatchPermissionsResultToJs();
+                } else {
+                    ActivityCompat.requestPermissions(
+                        MainActivity.this,
+                        new String[] { Manifest.permission.RECORD_AUDIO },
+                        REQ_ALL_PERMISSIONS
+                    );
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openAppPermissionsSettings() {
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        .setData(Uri.fromParts("package", getPackageName(), null));
+                    startActivity(intent);
+                } catch (Exception ignored) {
+                    // Ignore
                 }
             });
         }

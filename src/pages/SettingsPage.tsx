@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   Info,
   Loader2,
+  Mic,
   Moon,
   Music2,
   RotateCcw,
@@ -35,8 +36,10 @@ import { ClockFormat, ThemeAccentId, ThemeMode, ThemeSoftness } from '../types/a
 import {
   getNativePermissionsStatus,
   NativePermissionsStatus,
+  openNativeAppPermissionsSettings,
   openNativeNotificationSettings,
   requestNativeAllPermissions,
+  requestNativeMicrophonePermission,
 } from '../utils/androidBridge';
 import { formatBytes } from '../utils/formatters';
 import {
@@ -92,6 +95,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     getLocalNotificationPermission()
   );
   const [cameraPerm, setCameraPerm] = useState<'granted' | 'denied' | 'default'>('default');
+  const [micPerm, setMicPerm] = useState<'granted' | 'denied' | 'default'>('default');
   const [musicNotifReady, setMusicNotifReady] = useState<boolean>(() => {
     try {
       return localStorage.getItem('aio_music_notif_ready') === 'true';
@@ -149,6 +153,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     if (nativeStatus.camera) {
       setCameraPerm('granted');
     }
+    if (nativeStatus.microphone) {
+      setMicPerm('granted');
+    }
     if (nativeStatus.media) {
       const updated = saveVaultPermissions({
         ...getVaultPermissions(),
@@ -197,7 +204,23 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         // Ignore browsers without Permissions API camera query
       }
     };
+    const checkMicrophone = async () => {
+      try {
+        if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
+          const res = await navigator.permissions.query({
+            name: 'microphone' as PermissionName,
+          });
+          if (!active) return;
+          if (res.state === 'granted') setMicPerm('granted');
+          else if (res.state === 'denied') setMicPerm('denied');
+          else setMicPerm('default');
+        }
+      } catch {
+        // Ignore browsers without Permissions API microphone query
+      }
+    };
     void checkCamera();
+    void checkMicrophone();
     return () => {
       active = false;
       window.removeEventListener('aio-native-permissions-result', onNativeResult as EventListener);
@@ -385,6 +408,63 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     }
   };
 
+  const handleAllowMicrophone = async (silent = false): Promise<boolean> => {
+    const nativeNow = getNativePermissionsStatus();
+    if (nativeNow?.isNative) {
+      if (nativeNow.microphone) {
+        setMicPerm('granted');
+        if (!silent) {
+          showPermFeedback('success', 'Microphone permission allowed! Voice Recorder Pro is ready.');
+        }
+        return true;
+      }
+      const res = await requestNativeMicrophonePermission();
+      syncNativePermsState(res);
+      if (res?.microphone) {
+        setMicPerm('granted');
+        if (!silent) {
+          showPermFeedback('success', 'Microphone permission allowed! Voice Recorder Pro is ready.');
+        }
+        return true;
+      }
+      setMicPerm('denied');
+      if (!silent) {
+        showPermFeedback(
+          'warning',
+          'Microphone permission is disabled in Android settings. Tap App Settings below to enable Microphone.'
+        );
+      }
+      return false;
+    }
+
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      setMicPerm('denied');
+      if (!silent) {
+        showPermFeedback('warning', 'Microphone hardware is not accessible in this browser or device.');
+      }
+      return false;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((t) => t.stop());
+      setMicPerm('granted');
+      if (!silent) {
+        showPermFeedback('success', 'Microphone permission allowed! Voice Recorder Pro is ready.');
+      }
+      return true;
+    } catch {
+      setMicPerm('denied');
+      if (!silent) {
+        showPermFeedback(
+          'warning',
+          'Microphone permission was denied. Please allow Microphone access in browser or device settings.'
+        );
+      }
+      return false;
+    }
+  };
+
   const handleAllowVaultPermission = async (
     field: 'photos' | 'videos' | 'allFiles',
     label: string,
@@ -433,15 +513,15 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         });
         setVaultPerms(nextVault);
 
-        if (res?.notifications && res?.camera && res?.media) {
+        if (res?.notifications && res?.camera && res?.microphone && res?.media) {
           void sendLocalDeviceNotification(
             'ALL IN ONE APP',
-            'All permissions are active! Alarms, Music Controls & File Downloads ready.',
+            'All permissions are active! Alarms, Music, Camera, Microphone & Downloads ready.',
             'aio-settings-all-allowed'
           );
           showPermFeedback(
             'success',
-            'All 6 permissions allowed! Alarms, Music notification controls, Camera & Downloads are active.'
+            'All 7 permissions allowed! Alarms, Music controls, Camera, Microphone & Downloads are active.'
           );
         } else {
           showPermFeedback(
@@ -472,8 +552,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       });
       setVaultPerms(nextVault);
       const cOk = await handleAllowCamera(true);
+      const mOk = await handleAllowMicrophone(true);
 
-      if (nOk && cOk) {
+      if (nOk && cOk && mOk) {
         void sendLocalDeviceNotification(
           'ALL IN ONE APP',
           'All app permissions are now allowed.',
@@ -481,12 +562,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         );
         showPermFeedback(
           'success',
-          'All 6 permissions allowed! Alarms, Music controls, Camera, Photos, Videos & Files are active.'
+          'All 7 permissions allowed! Alarms, Music controls, Camera, Microphone, Photos, Videos & Files are active.'
         );
       } else {
         showPermFeedback(
           'warning',
-          'Storage & Media permissions allowed. Check device/browser settings for any blocked Notification or Camera prompt.'
+          'Storage & Media permissions allowed. Check device/browser settings for any blocked Notification, Camera, or Microphone prompt.'
         );
       }
     } finally {
@@ -498,6 +579,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     ? notifPerm === 'granted' && !notifBlockedInOs
     : isNotificationPermissionAllowed(vaultPerms);
   const isCameraAllowed = cameraPerm === 'granted';
+  const isMicrophoneAllowed = micPerm === 'granted';
 
   const permissionItems: {
     id: string;
@@ -533,6 +615,15 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       blocked: cameraPerm === 'denied',
       Icon: Camera,
       onAllow: () => void handleAllowCamera(false),
+    },
+    {
+      id: 'microphone',
+      title: 'Microphone (Voice Pro)',
+      description: 'Record audio & apply offline noise reduction',
+      allowed: isMicrophoneAllowed,
+      blocked: micPerm === 'denied',
+      Icon: Mic,
+      onAllow: () => void handleAllowMicrophone(false),
     },
     {
       id: 'photos',
@@ -800,19 +891,28 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         </button>
 
         {isNativeApp && (
-          <div className="rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 flex items-center justify-between gap-3">
-            <p className="text-[11px] leading-snug text-[#646A63] dark:text-[#9BA399]">
+          <div className="rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+            <p className="text-[11px] leading-snug text-[#646A63] dark:text-[#9BA399] flex-1 min-w-[180px]">
               {nativeSdkInt !== undefined && nativeSdkInt < 33
-                ? 'Android 12 & below: OS "App permissions" lists Camera & Storage only. Notifications are managed under App Notification Settings.'
-                : 'Open Android App Notification Settings to check alert channels & music controls.'}
+                ? 'Android 12 & below: OS "App permissions" lists Camera, Microphone & Storage. Notifications live under Notif Settings.'
+                : 'Open Android Settings to manage Microphone, Camera, Storage or Notification channels.'}
             </p>
-            <button
-              type="button"
-              onClick={() => openNativeNotificationSettings()}
-              className="shrink-0 min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer"
-            >
-              Notif Settings
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => openNativeAppPermissionsSettings()}
+                className="min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer"
+              >
+                App Settings
+              </button>
+              <button
+                type="button"
+                onClick={() => openNativeNotificationSettings()}
+                className="min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#151815] text-[11px] font-bold text-[#111311] dark:text-accent-300 shadow-xs hover:opacity-90 cursor-pointer"
+              >
+                Notif Settings
+              </button>
+            </div>
           </div>
         )}
       </section>

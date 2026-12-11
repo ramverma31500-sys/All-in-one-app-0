@@ -1,6 +1,6 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/vendor-html2canvas-DW0-3SsG.js","assets/rolldown-runtime-DQp2zzRu.js","assets/vendor-pdf-helpers-DewXzWjI.js","assets/vendor-misc-BcAR5FoB.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/vendor-html2canvas-DW0-3SsG.js","assets/rolldown-runtime-DQp2zzRu.js","assets/vendor-pdf-helpers-Cqyem2rM.js","assets/vendor-misc-B6UCUb3L.js"])))=>i.map(i=>d[i]);
 import { a as __toESM, r as __exportAll } from "./rolldown-runtime-DQp2zzRu.js";
-import { i as __vitePreload } from "./feature-timber-DN2UPJC0.js";
+import { i as __vitePreload } from "./feature-timber-DRyIVyzE.js";
 // node_modules/@babel/runtime/helpers/esm/typeof.js
 function _typeof(o) {
 	"@babel/helpers - typeof";
@@ -19351,7 +19351,7 @@ function le() {
 		});
 	}
 	function n() {
-		return (i.DOMPurify ? Promise.resolve(i.DOMPurify) : __vitePreload(() => import("./vendor-pdf-helpers-DewXzWjI.js").then((n) => n.t), __vite__mapDeps([2,1,3]))).catch(function(t) {
+		return (i.DOMPurify ? Promise.resolve(i.DOMPurify) : __vitePreload(() => import("./vendor-pdf-helpers-Cqyem2rM.js").then((n) => n.t), __vite__mapDeps([2,1,3]))).catch(function(t) {
 			return Promise.reject(/* @__PURE__ */ new Error("Could not load dompurify: " + t));
 		}).then(function(t) {
 			return t.default ? t.default : t;
@@ -20511,7 +20511,7 @@ function le() {
 		ignoreAnimation: !0,
 		ignoreDimensions: !0
 	}, d = this;
-	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./vendor-pdf-helpers-DewXzWjI.js").then((n) => n.n), __vite__mapDeps([2,1,3]))).catch(function(t) {
+	return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./vendor-pdf-helpers-Cqyem2rM.js").then((n) => n.n), __vite__mapDeps([2,1,3]))).catch(function(t) {
 		return Promise.reject(/* @__PURE__ */ new Error("Could not load canvg: " + t));
 	}).then(function(t) {
 		return t.default ? t.default : t;

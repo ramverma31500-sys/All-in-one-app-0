@@ -1,5 +1,5 @@
 import { a as __toESM } from "./rolldown-runtime-DQp2zzRu.js";
-import { $ as Download, At as LayoutGroupContext, D as downloadFileWithNativeFallback, F as VolumeX, G as Play, H as RotateCcw, I as Volume2, J as Maximize2, K as Pause, L as Upload, Mt as require_react, N as showNativeDeviceNotification, O as getNativePermissionsStatus, Ot as useIsomorphicLayoutEffect, P as X, Q as FolderOpen, R as TriangleAlert, T as useRegisterBackHandler, V as Search, W as Plus, Y as LoaderCircle, Z as Heart, at as motion, c as formatNoteDateTime, et as Clock, it as createLucideIcon, j as requestNativeAllPermissions, jt as require_jsx_runtime, k as isAndroidNativeBridgeAvailable, l as formatRelativeTime, nt as CircleAlert, o as formatBytes, ot as AnimatePresence, r as ConfirmDialog, s as formatDuration, tt as CircleCheck, xt as frame, z as Trash2 } from "./feature-music-B6aGh6yp.js";
+import { B as TriangleAlert, D as downloadFileWithNativeFallback, F as showNativeDeviceNotification, Ft as require_jsx_runtime, G as RotateCcw, I as X, It as require_react, J as Play, L as VolumeX, M as requestNativeAllPermissions, Mt as useIsomorphicLayoutEffect, O as getNativePermissionsStatus, Pt as LayoutGroupContext, Q as LoaderCircle, R as Volume2, T as useRegisterBackHandler, Tt as frame, V as Trash2, W as Search, Y as Pause, Z as Maximize2, at as CircleAlert, c as formatNoteDateTime, ct as createLucideIcon, et as Heart, it as CircleCheck, k as isAndroidNativeBridgeAvailable, l as formatRelativeTime, lt as motion, nt as Download, o as formatBytes, ot as ChevronLeft, q as Plus, r as ConfirmDialog, rt as Clock, s as formatDuration, tt as FolderOpen, ut as AnimatePresence, z as Upload } from "./feature-music-CktxBnTu.js";
 // node_modules/motion-dom/dist/es/projection/node/group.mjs
 var notify = (node) => !node.isLayoutDirty && node.willUpdate(false);
 function nodeGroup() {
@@ -186,16 +186,6 @@ var ChartColumn = createLucideIcon("chart-column", [
 var Check = createLucideIcon("check", [["path", {
 	d: "M20 6 9 17l-5-5",
 	key: "1gmf2c"
-}]]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var ChevronLeft = createLucideIcon("chevron-left", [["path", {
-	d: "m15 18-6-6 6-6",
-	key: "1wnfg3"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC

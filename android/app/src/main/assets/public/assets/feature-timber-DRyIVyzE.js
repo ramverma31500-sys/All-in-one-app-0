@@ -1,8 +1,8 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/feature-timber-diagram-D9WqTTJM.js","assets/rolldown-runtime-DQp2zzRu.js","assets/feature-music-B6aGh6yp.js","assets/feature-profile-BSRMP_r1.js","assets/feature-productivity-CVlsP-HW.js","assets/feature-timber-gallery-CMwOdyUc.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/feature-timber-diagram-DZnP7si6.js","assets/rolldown-runtime-DQp2zzRu.js","assets/feature-music-CktxBnTu.js","assets/feature-profile-D8ldM8_s.js","assets/feature-productivity-DcfXK3Aw.js","assets/feature-timber-gallery-Dr7Fq73O.js"])))=>i.map(i=>d[i]);
 import { a as __toESM, r as __exportAll, t as __commonJSMin } from "./rolldown-runtime-DQp2zzRu.js";
-import { H as RotateCcw, Mt as require_react, X as Layers, at as motion, it as createLucideIcon, jt as require_jsx_runtime, nt as CircleAlert, x as dbService } from "./feature-music-B6aGh6yp.js";
-import { E as Trees, L as Calculator, M as MapPin } from "./feature-profile-BSRMP_r1.js";
-import { B as Check, R as Copy } from "./feature-productivity-CVlsP-HW.js";
+import { $ as Layers, Ft as require_jsx_runtime, G as RotateCcw, It as require_react, at as CircleAlert, ct as createLucideIcon, lt as motion, x as dbService } from "./feature-music-CktxBnTu.js";
+import { E as Trees, P as MapPin, z as Calculator } from "./feature-profile-D8ldM8_s.js";
+import { B as Check, R as Copy } from "./feature-productivity-DcfXK3Aw.js";
 // node_modules/react-dom/cjs/react-dom.production.js
 /**
 * @license React
@@ -29088,8 +29088,8 @@ var AreaChart = /*#__PURE__*/ (0, import_react.forwardRef)((props, ref) => {
 // src/pages/TimberCalculatorPage.tsx
 var TimberCalculatorPage_exports = /* @__PURE__ */ __exportAll({ TimberCalculatorPage: () => TimberCalculatorPage });
 var import_jsx_runtime = require_jsx_runtime();
-var PassiveEnvelopeDiagram = import_react.lazy(() => __vitePreload(() => import("./feature-timber-diagram-D9WqTTJM.js").then((n) => n.t).then((m) => ({ default: m.PassiveEnvelopeDiagram })), __vite__mapDeps([0,1,2,3,4])));
-var TimberProjectGallery = import_react.lazy(() => __vitePreload(() => import("./feature-timber-gallery-CMwOdyUc.js").then((n) => n.t).then((m) => ({ default: m.TimberProjectGallery })), __vite__mapDeps([5,1,2,3,4])));
+var PassiveEnvelopeDiagram = import_react.lazy(() => __vitePreload(() => import("./feature-timber-diagram-DZnP7si6.js").then((n) => n.t).then((m) => ({ default: m.PassiveEnvelopeDiagram })), __vite__mapDeps([0,1,2,3,4])));
+var TimberProjectGallery = import_react.lazy(() => __vitePreload(() => import("./feature-timber-gallery-Dr7Fq73O.js").then((n) => n.t).then((m) => ({ default: m.TimberProjectGallery })), __vite__mapDeps([5,1,2,3,4])));
 var REGIONS = [
 	{
 		id: "pacific-nw",

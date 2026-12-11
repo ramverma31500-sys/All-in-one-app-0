@@ -1,10 +1,10 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/vendor-jspdf-CcfoQP-z.js","assets/rolldown-runtime-DQp2zzRu.js","assets/feature-timber-DN2UPJC0.js","assets/feature-music-B6aGh6yp.js","assets/feature-profile-BSRMP_r1.js","assets/feature-productivity-CVlsP-HW.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/vendor-jspdf-YhTa3Xcg.js","assets/rolldown-runtime-DQp2zzRu.js","assets/feature-timber-DRyIVyzE.js","assets/feature-music-CktxBnTu.js","assets/feature-profile-D8ldM8_s.js","assets/feature-productivity-DcfXK3Aw.js"])))=>i.map(i=>d[i]);
 import { a as __toESM, t as __commonJSMin } from "./rolldown-runtime-DQp2zzRu.js";
-import { $ as Download, D as downloadFileWithNativeFallback, H as RotateCcw, Mt as require_react, P as X, T as useRegisterBackHandler, W as Plus, Y as LoaderCircle, at as motion, it as createLucideIcon, jt as require_jsx_runtime, x as dbService, z as Trash2 } from "./feature-music-B6aGh6yp.js";
-import { i as __vitePreload } from "./feature-timber-DN2UPJC0.js";
-import { A as QrCode, I as Camera, L as Calculator } from "./feature-profile-BSRMP_r1.js";
-import { B as Check, D as Palette, F as FileText, H as ArrowLeft, L as Delete, R as Copy } from "./feature-productivity-CVlsP-HW.js";
-import { n as ArrowUpRight } from "./feature-timber-gallery-CMwOdyUc.js";
+import { D as downloadFileWithNativeFallback, Ft as require_jsx_runtime, G as RotateCcw, I as X, It as require_react, Q as LoaderCircle, T as useRegisterBackHandler, V as Trash2, ct as createLucideIcon, lt as motion, nt as Download, q as Plus, x as dbService } from "./feature-music-CktxBnTu.js";
+import { i as __vitePreload } from "./feature-timber-DRyIVyzE.js";
+import { R as Camera, j as QrCode, z as Calculator } from "./feature-profile-D8ldM8_s.js";
+import { B as Check, D as Palette, F as FileText, H as ArrowLeft, L as Delete, R as Copy } from "./feature-productivity-DcfXK3Aw.js";
+import { n as ArrowUpRight } from "./feature-timber-gallery-Dr7Fq73O.js";
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -3402,7 +3402,7 @@ function sanitizeFilename(raw, fallback) {
 async function imagesToPdf(images, options) {
 	if (images.length === 0) throw new Error("Add at least one image before creating a PDF.");
 	const { jsPDF } = await __vitePreload(async () => {
-		const { jsPDF } = await import("./vendor-jspdf-CcfoQP-z.js").then((n) => n.t);
+		const { jsPDF } = await import("./vendor-jspdf-YhTa3Xcg.js").then((n) => n.t);
 		return { jsPDF };
 	}, __vite__mapDeps([0,1,2,3,4,5]));
 	let doc = null;
@@ -3701,7 +3701,7 @@ async function richHtmlToPdf(options) {
 		}
 	}
 	const { jsPDF } = await __vitePreload(async () => {
-		const { jsPDF } = await import("./vendor-jspdf-CcfoQP-z.js").then((n) => n.t);
+		const { jsPDF } = await import("./vendor-jspdf-YhTa3Xcg.js").then((n) => n.t);
 		return { jsPDF };
 	}, __vite__mapDeps([0,1,2,3,4,5]));
 	const totalPages = canvases.length;
@@ -19254,4 +19254,4 @@ var QrCodePage = () => {
 		]
 	});
 };
-export { Type as i, ILovePdfPage as n, AllCalculatorPage as r, QrCodePage as t };
+export { ArrowLeftRight as a, Type as i, ILovePdfPage as n, AllCalculatorPage as r, QrCodePage as t };

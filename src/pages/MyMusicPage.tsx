@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -9,12 +9,15 @@ import {
   Heart,
   Layers,
   Loader2,
+  MoreVertical,
   Pause,
   Play,
   Repeat,
   Repeat1,
   Search,
   Shuffle,
+  SkipBack,
+  SkipForward,
   X,
 } from 'lucide-react';
 import { MyMusicIcon } from '../components/music/MyMusicIcon';
@@ -24,6 +27,13 @@ import { BundledTrack } from '../data/myMusicLibrary';
 import { formatDuration } from '../utils/formatters';
 
 type MyMusicTab = 'all' | 'categories' | 'favorites' | 'recent';
+
+const TRANSPORT_SPRING = {
+  type: 'spring' as const,
+  stiffness: 480,
+  damping: 22,
+  mass: 0.68,
+};
 
 export const MyMusicPage: React.FC = () => {
   const {
@@ -45,6 +55,8 @@ export const MyMusicPage: React.FC = () => {
     playTrack,
     playShuffleAll,
     togglePlayPause,
+    playNext,
+    playPrevious,
     toggleShuffle,
     cycleRepeat,
     toggleFavorite,
@@ -94,6 +106,10 @@ export const MyMusicPage: React.FC = () => {
     [displayedTracks]
   );
 
+  const featuredTrack = currentTrack || displayedTracks[0] || tracks[0] || null;
+  const featuredFav = featuredTrack ? isFavorite(featuredTrack.id) : false;
+  const allSavedOffline = tracks.length > 0 && cachedTrackIds.size >= tracks.length;
+
   const handleOpenAndPlayTrack = (trackId: string) => {
     if (currentTrack?.id === trackId) {
       setIsPlayerOpen(true);
@@ -106,41 +122,130 @@ export const MyMusicPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5">
-      {/* Header Banner */}
-      <section className="rounded-3xl bg-white dark:bg-[#151815] p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <MyMusicIcon variant="badge" className="h-14 w-14 shrink-0 shadow-sm" />
-            <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#111311] dark:text-[#F4F6F3] truncate">
-                My Music
-              </h1>
-              <p className="mt-0.5 text-xs sm:text-sm text-[#646A63] dark:text-[#9BA399]">
-                <span className="font-mono-tabular">{tracks.length}</span>{' '}
-                {tracks.length === 1 ? 'Song' : 'Songs'}
-                <span aria-hidden="true"> · </span>
-                <span className="font-mono-tabular">{categories.length}</span>{' '}
-                {categories.length === 1 ? 'Category' : 'Categories'}
-                <span aria-hidden="true"> · </span>
-                <span className="font-mono-tabular">{favoriteTracks.length}</span> Favorites
-              </p>
-            </div>
+    <div className="space-y-4">
+      {/* Matte Graphite Neumorphic Library Showcase Card (matches Right Screen in reference image) */}
+      <section className="rounded-[30px] bg-gradient-to-b from-[#26272B] via-[#1B1C20] to-[#131417] text-[#F3F4F6] p-5 sm:p-6 shadow-[0_18px_44px_rgba(0,0,0,0.28)] border border-white/[0.06] space-y-5">
+        {/* Top Row: Album/Library Title + Controls */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4D6DC] truncate">
+              {selectedCategory !== 'All' ? `MY MUSIC · ${selectedCategory}` : 'MY MUSIC · LIBRARY'}
+            </p>
+            <p className="mt-0.5 text-xs text-[#8C9099] truncate">
+              <span className="font-mono-tabular">{tracks.length}</span>{' '}
+              {tracks.length === 1 ? 'Song' : 'Songs'}
+              <span aria-hidden="true"> · </span>
+              <span className="font-mono-tabular">{categories.length}</span>{' '}
+              {categories.length === 1 ? 'Category' : 'Categories'}
+              <span aria-hidden="true"> · </span>
+              <span className="font-mono-tabular">{favoriteTracks.length}</span> Favorites
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              if (currentTrack) {
+                setIsPlayerOpen(true);
+              } else if (featuredTrack) {
+                void playTrack(featuredTrack.id, activeQueueIds, true);
+              }
+            }}
+            aria-label="Open full player"
+            className="h-10 w-10 rounded-full bg-[#222328] border border-white/[0.06] shadow-[4px_4px_12px_rgba(0,0,0,0.55),-3px_-3px_8px_rgba(255,255,255,0.03)] flex items-center justify-center text-[#D4D6DC] hover:text-white active:scale-95 transition shrink-0 cursor-pointer"
+          >
+            <MoreVertical className="h-4.5 w-4.5" />
+          </button>
+        </div>
+
+        {/* Center Showcase Trio: [Heart Button] — [Rounded Artwork] — [Offline Download Button] */}
+        <div className="flex items-center justify-center gap-5 sm:gap-8 py-1">
+          <button
+            type="button"
+            onClick={() => {
+              if (featuredTrack) {
+                toggleFavorite(featuredTrack.id);
+              } else {
+                setTab('favorites');
+              }
+            }}
+            aria-label={featuredFav ? 'Remove featured song from favorites' : 'Save featured song to favorites'}
+            className={`h-12 w-12 rounded-full border flex items-center justify-center shadow-[6px_8px_18px_rgba(0,0,0,0.65),-4px_-4px_10px_rgba(255,255,255,0.04)] active:scale-95 transition cursor-pointer ${
+              featuredFav
+                ? 'bg-rose-500/20 border-rose-400/50 text-rose-400'
+                : 'bg-[#212226] border-white/[0.06] text-[#C8CCD4] hover:text-white'
+            }`}
+          >
+            <Heart className={`h-4.5 w-4.5 ${featuredFav ? 'fill-current' : ''}`} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (currentTrack) {
+                setIsPlayerOpen(true);
+              } else if (featuredTrack) {
+                void playTrack(featuredTrack.id, activeQueueIds, true);
+              }
+            }}
+            aria-label={featuredTrack ? `Open player for ${featuredTrack.title}` : 'My Music artwork'}
+            className="h-28 w-28 sm:h-32 sm:w-32 rounded-[24px] overflow-hidden bg-[#151619] p-1.5 shadow-[12px_16px_34px_rgba(0,0,0,0.8),-6px_-6px_16px_rgba(255,255,255,0.04)] border border-white/[0.08] flex items-center justify-center active:scale-97 transition cursor-pointer shrink-0"
+          >
+            <div className="h-full w-full rounded-[18px] overflow-hidden bg-[#101113] flex items-center justify-center">
+              {featuredTrack?.coverUrl ? (
+                <img
+                  src={featuredTrack.coverUrl}
+                  alt={`${featuredTrack.title} album cover`}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="h-full w-full bg-gradient-to-br from-[#2B2E36] via-[#1C1E23] to-[#121316] flex items-center justify-center p-5">
+                  <MyMusicIcon variant="glyph" className="h-14 w-14 text-blue-400" />
+                </div>
+              )}
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (!allSavedOffline && !isCachingOffline && tracks.length > 0) {
+                void cacheAllTracksOffline();
+              }
+            }}
+            aria-label={allSavedOffline ? 'All songs saved offline' : 'Save all songs offline'}
+            className={`h-12 w-12 rounded-full border flex items-center justify-center shadow-[6px_8px_18px_rgba(0,0,0,0.65),-4px_-4px_10px_rgba(255,255,255,0.04)] active:scale-95 transition cursor-pointer ${
+              allSavedOffline
+                ? 'bg-blue-500/20 border-blue-400/50 text-blue-300'
+                : 'bg-[#212226] border-white/[0.06] text-[#C8CCD4] hover:text-white'
+            }`}
+          >
+            {isCachingOffline ? (
+              <Loader2 className="h-4.5 w-4.5 animate-spin text-blue-400" />
+            ) : allSavedOffline ? (
+              <CheckCircle2 className="h-4.5 w-4.5" />
+            ) : (
+              <Download className="h-4.5 w-4.5" />
+            )}
+          </button>
+        </div>
+
+        {/* Transport & Quick Modes Bar (with Blue Shadow on Previous, Play/Pause, Next) */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={toggleShuffle}
               aria-pressed={isShuffle}
               aria-label="Toggle shuffle"
-              className={`min-h-[44px] px-4 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 border transition whitespace-nowrap ${
+              className={`min-h-[40px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition cursor-pointer ${
                 isShuffle
-                  ? 'bg-accent-100 dark:bg-accent-900 border-accent-400 text-accent-700 dark:text-accent-300'
-                  : 'bg-[#F4F5F2] dark:bg-[#1E221D] border-transparent text-[#111311] dark:text-[#F4F6F3]'
+                  ? 'bg-blue-500/20 border-blue-400/50 text-blue-300'
+                  : 'bg-[#212227] border-white/[0.06] text-[#B8BCC6] hover:text-white'
               }`}
             >
-              <Shuffle className="h-4 w-4" />
+              <Shuffle className="h-3.5 w-3.5" />
               <span>Shuffle</span>
             </button>
 
@@ -148,92 +253,117 @@ export const MyMusicPage: React.FC = () => {
               type="button"
               onClick={cycleRepeat}
               aria-label={`Repeat mode: ${repeatMode}`}
-              className={`min-h-[44px] px-4 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 border transition whitespace-nowrap ${
+              className={`min-h-[40px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition cursor-pointer ${
                 repeatMode !== 'off'
-                  ? 'bg-accent-100 dark:bg-accent-900 border-accent-400 text-accent-700 dark:text-accent-300'
-                  : 'bg-[#F4F5F2] dark:bg-[#1E221D] border-transparent text-[#111311] dark:text-[#F4F6F3]'
+                  ? 'bg-blue-500/20 border-blue-400/50 text-blue-300'
+                  : 'bg-[#212227] border-white/[0.06] text-[#B8BCC6] hover:text-white'
               }`}
             >
               {repeatMode === 'one' ? (
-                <Repeat1 className="h-4 w-4" />
+                <Repeat1 className="h-3.5 w-3.5" />
               ) : (
-                <Repeat className="h-4 w-4" />
+                <Repeat className="h-3.5 w-3.5" />
               )}
-              <span>
-                {repeatMode === 'one'
-                  ? 'Repeat One'
-                  : repeatMode === 'all'
-                    ? 'Repeat All'
-                    : 'Repeat Off'}
+              <span className="capitalize">
+                {repeatMode === 'off' ? 'Repeat' : repeatMode}
               </span>
             </button>
+          </div>
 
-            {displayedTracks.length > 0 && (
+          {displayedTracks.length > 0 && (
+            <div className="flex items-center gap-2 ml-auto">
               <motion.button
                 type="button"
-                whileTap={{ scale: 0.96 }}
-                onClick={() => void playShuffleAll(activeQueueIds, true)}
-                className="min-h-[44px] px-5 rounded-full bg-accent-300 hover:bg-accent-400 text-[#111311] text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-sm whitespace-nowrap"
+                whileHover={{ scale: 1.08, x: -2 }}
+                whileTap={{ scale: 0.88, x: -5 }}
+                transition={TRANSPORT_SPRING}
+                onClick={() => void playPrevious()}
+                aria-label="Previous song"
+                className="h-10 w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_16px_rgba(59,130,246,0.58),0_4px_12px_rgba(37,99,235,0.45)] flex items-center justify-center transition-colors cursor-pointer"
               >
-                <Play className="h-4 w-4 fill-current" />
-                <span>Play All</span>
+                <SkipBack className="h-4 w-4 fill-current" />
               </motion.button>
-            )}
-          </div>
-        </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-[#646A63] dark:text-[#9BA399] inline-flex flex-wrap items-center gap-1.5">
-            {isLoadingLibrary ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-accent-600 dark:text-accent-300 shrink-0" />
-                <span>Loading offline music library...</span>
-              </>
-            ) : tracks.length > 0 && cachedTrackIds.size >= tracks.length ? (
-              <>
-                <CheckCircle2 className="h-3.5 w-3.5 text-accent-600 dark:text-accent-300 shrink-0" />
-                <span className="font-semibold text-accent-700 dark:text-accent-300">
-                  All {tracks.length} songs saved offline
-                </span>
-              </>
-            ) : isCachingOffline ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-accent-600 dark:text-accent-300 shrink-0" />
-                <span>
-                  Saving songs offline ({cachedTrackIds.size}/{tracks.length})...
-                </span>
-              </>
-            ) : (
-              <span>
-                Offline ready: {cachedTrackIds.size}/{tracks.length} songs
-              </span>
-            )}
-            <span aria-hidden="true">·</span>
-            <span>
-              {mediaSessionSupported
-                ? 'Background playback & lock screen controls active'
-                : 'Background playback active inside app'}
-            </span>
-          </p>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.9 }}
+                transition={TRANSPORT_SPRING}
+                onClick={() => {
+                  if (currentTrack) {
+                    void togglePlayPause();
+                  } else {
+                    void playShuffleAll(activeQueueIds, true);
+                  }
+                }}
+                className="min-h-[42px] px-4 rounded-full bg-[#1F2533] border border-blue-400/55 text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-[0_0_22px_rgba(59,130,246,0.72),0_6px_16px_rgba(37,99,235,0.5)] hover:bg-[#252D3F] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {currentTrack && isPlaying ? (
+                    <motion.span
+                      key="page-pause"
+                      initial={{ scale: 0.6, opacity: 0, rotate: -18 }}
+                      animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                      exit={{ scale: 0.6, opacity: 0, rotate: 18 }}
+                      transition={TRANSPORT_SPRING}
+                      className="inline-flex items-center gap-2"
+                    >
+                      <Pause className="h-3.5 w-3.5 fill-current" />
+                      <span>Pause</span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="page-play"
+                      initial={{ scale: 0.6, opacity: 0, rotate: 18 }}
+                      animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                      exit={{ scale: 0.6, opacity: 0, rotate: -18 }}
+                      transition={TRANSPORT_SPRING}
+                      className="inline-flex items-center gap-2"
+                    >
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      <span>{currentTrack ? 'Resume' : 'Play All'}</span>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
 
-          {tracks.length > 0 && cachedTrackIds.size < tracks.length && !isCachingOffline && (
-            <button
-              type="button"
-              onClick={() => void cacheAllTracksOffline()}
-              className="min-h-[36px] px-3 rounded-xl bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Save All Offline</span>
-            </button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.08, x: 2 }}
+                whileTap={{ scale: 0.88, x: 5 }}
+                transition={TRANSPORT_SPRING}
+                onClick={() => void playNext()}
+                aria-label="Next song"
+                className="h-10 w-10 rounded-full bg-[#1E2129] border border-blue-400/40 text-white shadow-[0_0_16px_rgba(59,130,246,0.58),0_4px_12px_rgba(37,99,235,0.45)] flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <SkipForward className="h-4 w-4 fill-current" />
+              </motion.button>
+            </div>
           )}
         </div>
+
+        <p className="text-[11px] text-[#8C9099] text-center">
+          {isLoadingLibrary ? (
+            'Loading offline music library...'
+          ) : allSavedOffline ? (
+            `All ${tracks.length} songs saved offline`
+          ) : isCachingOffline ? (
+            `Saving songs offline (${cachedTrackIds.size}/${tracks.length})...`
+          ) : (
+            `Offline ready: ${cachedTrackIds.size}/${tracks.length} songs`
+          )}
+          <span aria-hidden="true"> · </span>
+          {mediaSessionSupported
+            ? 'Background & lock screen controls active'
+            : 'Background playback active'}
+        </p>
       </section>
 
       {/* Error Alert */}
       {playbackError && (
         <div
           role="alert"
-          className="rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-3.5 flex items-start justify-between gap-3 text-sm text-red-700 dark:text-red-300"
+          className="rounded-2xl bg-red-950/80 border border-red-500/35 p-3.5 flex items-start justify-between gap-3 text-sm text-red-200"
         >
           <div className="flex items-start gap-2.5">
             <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
@@ -243,44 +373,44 @@ export const MyMusicPage: React.FC = () => {
             type="button"
             onClick={clearPlaybackError}
             aria-label="Dismiss playback error"
-            className="min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center hover:bg-red-100 dark:hover:bg-red-900/50"
+            className="min-h-[40px] min-w-[40px] rounded-xl flex items-center justify-center hover:bg-red-900/40 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
       )}
 
-      {/* Search Bar & Primary Tabs */}
-      <div className="space-y-3">
+      {/* Search Bar & Primary Tabs (Matte Dark Graphite Surface) */}
+      <div className="rounded-[28px] bg-gradient-to-b from-[#202125] to-[#141518] text-[#F3F4F6] p-4 sm:p-5 shadow-[0_14px_34px_rgba(0,0,0,0.22)] border border-white/[0.06] space-y-4">
         <div className="relative">
-          <Search className="h-4 w-4 text-[#8E948C] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="h-4 w-4 text-[#8C9099] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search songs, artists, albums, or categories..."
             aria-label="Search Music"
-            className="w-full min-h-[48px] rounded-2xl bg-white dark:bg-[#151815] pl-11 pr-10 text-sm font-medium text-[#111311] dark:text-[#F4F6F3] placeholder:text-[#8E948C] shadow-sm border border-black/[0.04] dark:border-white/[0.06] focus:border-accent-400 focus:outline-none transition"
+            className="w-full min-h-[46px] rounded-2xl bg-[#141518] border border-white/[0.06] shadow-[inset_3px_3px_8px_rgba(0,0,0,0.65)] pl-11 pr-10 text-sm font-medium text-white placeholder:text-[#7E828C] focus:border-blue-400/60 focus:outline-none transition"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch('')}
               aria-label="Clear search"
-              className="min-h-[40px] min-w-[40px] absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#646A63] dark:text-[#9BA399]"
+              className="min-h-[40px] min-w-[40px] absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center text-[#9A9FA8] hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#EFECE6] dark:bg-[#1E221D]">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-[#131417] border border-white/[0.05]">
           {(
             [
               { id: 'all', label: 'All Songs' },
               { id: 'categories', label: 'Categories' },
               { id: 'favorites', label: 'Favorites' },
-              { id: 'recent', label: 'Recently Played' },
+              { id: 'recent', label: 'Recent' },
             ] as { id: MyMusicTab; label: string }[]
           ).map((item) => {
             const active = tab === item.id;
@@ -289,10 +419,10 @@ export const MyMusicPage: React.FC = () => {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 flex-1 sm:flex-none ${
+                className={`min-h-[40px] px-3.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 flex-1 sm:flex-none cursor-pointer ${
                   active
-                    ? 'bg-white dark:bg-[#151815] text-[#111311] dark:text-[#F4F6F3] shadow-sm'
-                    : 'text-[#646A63] dark:text-[#9BA399] hover:text-[#111311] dark:hover:text-white'
+                    ? 'bg-[#282A30] text-white shadow-sm'
+                    : 'text-[#8C9099] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -311,10 +441,10 @@ export const MyMusicPage: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`min-h-[40px] px-4 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-4 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'bg-accent-300 text-[#111311] shadow-sm'
-                      : 'bg-white dark:bg-[#151815] text-[#646A63] dark:text-[#9BA399] border border-black/[0.05] dark:border-white/[0.08]'
+                      ? 'bg-blue-500/20 border border-blue-400/50 text-blue-300 shadow-[0_0_12px_rgba(59,130,246,0.35)]'
+                      : 'bg-[#17181C] text-[#9A9FA8] border border-white/[0.05] hover:text-white'
                   }`}
                 >
                   {cat}
@@ -323,220 +453,203 @@ export const MyMusicPage: React.FC = () => {
             })}
           </div>
         )}
-      </div>
 
-      {/* Loading State */}
-      {isLoadingLibrary ? (
-        <div className="rounded-3xl bg-white dark:bg-[#151815] p-10 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06]">
-          <Loader2 className="h-7 w-7 mx-auto animate-spin text-accent-600 dark:text-accent-300" />
-          <p className="mt-3 text-sm font-semibold text-[#646A63] dark:text-[#9BA399]">
-            Scanning bundled offline music library...
-          </p>
-        </div>
-      ) : tab === 'categories' ? (
-        /* Categories View */
-        categoryCounts.length === 0 ? (
-          <EmptyAssetStructureCard />
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {categoryCounts.map(({ name, count }) => (
-              <motion.button
-                key={name}
-                type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => {
-                  setSelectedCategory(name);
-                  setTab('all');
-                }}
-                className="rounded-3xl bg-white dark:bg-[#151815] p-5 text-left shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] hover:border-accent-400 transition flex items-center gap-4"
-              >
-                <div className="h-12 w-12 rounded-2xl bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 flex items-center justify-center shrink-0">
-                  <Layers className="h-6 w-6" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-extrabold text-[#111311] dark:text-[#F4F6F3] truncate">
-                    {name}
-                  </h2>
-                  <p className="mt-0.5 text-xs font-mono-tabular text-[#646A63] dark:text-[#9BA399]">
-                    {count} {count === 1 ? 'Song' : 'Songs'}
-                  </p>
-                </div>
-              </motion.button>
-            ))}
+        {/* Library Content */}
+        {isLoadingLibrary ? (
+          <div className="rounded-2xl bg-[#16171B] p-10 text-center border border-white/[0.05]">
+            <Loader2 className="h-7 w-7 mx-auto animate-spin text-blue-400" />
+            <p className="mt-3 text-sm font-semibold text-[#9A9FA8]">
+              Scanning bundled offline music library...
+            </p>
           </div>
-        )
-      ) : tracks.length === 0 ? (
-        <EmptyAssetStructureCard />
-      ) : displayedTracks.length === 0 ? (
-        <div className="rounded-3xl bg-white dark:bg-[#151815] p-8 text-center shadow-sm border border-black/[0.04] dark:border-white/[0.06] space-y-2">
-          {tab === 'favorites' ? (
-            <Heart className="h-7 w-7 mx-auto text-[#8E948C]" />
-          ) : tab === 'recent' ? (
-            <Clock className="h-7 w-7 mx-auto text-[#8E948C]" />
+        ) : tab === 'categories' ? (
+          categoryCounts.length === 0 ? (
+            <EmptyAssetStructureCard />
           ) : (
-            <Search className="h-7 w-7 mx-auto text-[#8E948C]" />
-          )}
-          <p className="text-sm font-bold text-[#111311] dark:text-[#F4F6F3]">
-            {tab === 'favorites'
-              ? 'No favorite songs saved yet'
-              : tab === 'recent'
-                ? 'No recently played songs yet'
-                : 'No matching songs found'}
-          </p>
-          <p className="text-xs text-[#646A63] dark:text-[#9BA399]">
-            {tab === 'favorites'
-              ? 'Tap the heart button on any song to save it to Favorites.'
-              : tab === 'recent'
-                ? 'Play any song from All Songs to view your listening history here.'
-                : 'Try searching with a different song title, artist, or category.'}
-          </p>
-        </div>
-      ) : (
-        /* Song List */
-        <div className="rounded-3xl bg-white dark:bg-[#151815] divide-y divide-black/[0.05] dark:divide-white/[0.06] shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] overflow-hidden">
-          {displayedTracks.map((track) => {
-            const isActive = currentTrack?.id === track.id;
-            const fav = isFavorite(track.id);
-            return (
-              <div
-                key={track.id}
-                className={`p-3.5 sm:px-5 flex items-center gap-3.5 transition ${
-                  isActive
-                    ? 'bg-accent-100/65 dark:bg-accent-900/55'
-                    : 'hover:bg-black/[0.02] dark:hover:bg-white/[0.02]'
-                }`}
-              >
-                <button
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {categoryCounts.map(({ name, count }) => (
+                <motion.button
+                  key={name}
                   type="button"
-                  onClick={() => handleOpenAndPlayTrack(track.id)}
-                  className="min-w-0 flex-1 flex items-center gap-3.5 text-left min-h-[52px]"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => {
+                    setSelectedCategory(name);
+                    setTab('all');
+                  }}
+                  className="rounded-2xl bg-[#1B1C21] p-4 text-left shadow-[6px_8px_18px_rgba(0,0,0,0.45)] border border-white/[0.06] hover:border-blue-400/40 transition flex items-center gap-3.5 cursor-pointer"
                 >
-                  <div className="relative shrink-0">
-                    {track.coverUrl ? (
-                      <img
-                        src={track.coverUrl}
-                        alt={`${track.title} album cover`}
-                        referrerPolicy="no-referrer"
-                        className="h-14 w-14 rounded-2xl object-cover bg-[#EFECE6] dark:bg-[#1E221D] shadow-sm"
-                      />
-                    ) : (
-                      <MyMusicIcon variant="badge" className="h-14 w-14 shadow-sm" />
-                    )}
-                    {isActive && isPlaying && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-2xl bg-[#111311]/45 flex items-end justify-center gap-1 pb-3"
-                      >
-                        <span className="w-1 h-3 rounded-full bg-accent-300 animate-pulse" />
-                        <span className="w-1 h-4.5 rounded-full bg-accent-300 animate-pulse [animation-delay:150ms]" />
-                        <span className="w-1 h-2.5 rounded-full bg-accent-300 animate-pulse [animation-delay:300ms]" />
-                      </span>
-                    )}
+                  <div className="h-11 w-11 rounded-xl bg-blue-500/15 border border-blue-400/30 text-blue-300 flex items-center justify-center shrink-0">
+                    <Layers className="h-5 w-5" />
                   </div>
-
                   <div className="min-w-0 flex-1">
-                    <p
-                      className={`text-sm sm:text-base font-bold truncate ${
-                        isActive
-                          ? 'text-accent-700 dark:text-accent-300'
-                          : 'text-[#111311] dark:text-[#F4F6F3]'
+                    <h2 className="text-sm font-extrabold text-white truncate">{name}</h2>
+                    <p className="mt-0.5 text-xs font-mono-tabular text-[#8C9099]">
+                      {count} {count === 1 ? 'Song' : 'Songs'}
+                    </p>
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+          )
+        ) : tracks.length === 0 ? (
+          <EmptyAssetStructureCard />
+        ) : displayedTracks.length === 0 ? (
+          <div className="rounded-2xl bg-[#16171B] p-8 text-center border border-white/[0.05] space-y-2">
+            {tab === 'favorites' ? (
+              <Heart className="h-7 w-7 mx-auto text-[#7E828C]" />
+            ) : tab === 'recent' ? (
+              <Clock className="h-7 w-7 mx-auto text-[#7E828C]" />
+            ) : (
+              <Search className="h-7 w-7 mx-auto text-[#7E828C]" />
+            )}
+            <p className="text-sm font-bold text-white">
+              {tab === 'favorites'
+                ? 'No favorite songs saved yet'
+                : tab === 'recent'
+                  ? 'No recently played songs yet'
+                  : 'No matching songs found'}
+            </p>
+            <p className="text-xs text-[#8C9099]">
+              {tab === 'favorites'
+                ? 'Tap the heart button on any song to save it to Favorites.'
+                : tab === 'recent'
+                  ? 'Play any song from All Songs to view your listening history here.'
+                  : 'Try searching with a different song title, artist, or category.'}
+            </p>
+          </div>
+        ) : (
+          /* Numbered Song List (matches Right Phone Screen in reference image) */
+          <div className="space-y-1.5">
+            {displayedTracks.map((track, idx) => {
+              const isActive = currentTrack?.id === track.id;
+              const fav = isFavorite(track.id);
+              return (
+                <div
+                  key={track.id}
+                  className={`px-3 py-2.5 rounded-2xl flex items-center gap-3 transition ${
+                    isActive
+                      ? 'bg-[#272930] shadow-[8px_10px_22px_rgba(0,0,0,0.55),-4px_-4px_12px_rgba(255,255,255,0.03)] border border-white/[0.08]'
+                      : 'hover:bg-white/[0.03]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleOpenAndPlayTrack(track.id)}
+                    className="min-w-0 flex-1 flex items-center gap-3 text-left min-h-[48px] cursor-pointer"
+                  >
+                    <span
+                      className={`w-6 text-center text-xs font-bold font-mono-tabular shrink-0 ${
+                        isActive ? 'text-blue-400' : 'text-[#737780]'
                       }`}
                     >
-                      {track.title}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#646A63] dark:text-[#9BA399] truncate">
-                      {track.artist}
-                      <span aria-hidden="true"> · </span>
-                      {track.category}
-                      {track.duration > 0 && (
-                        <>
-                          <span aria-hidden="true"> · </span>
-                          <span className="font-mono-tabular">{formatDuration(track.duration)}</span>
-                        </>
+                      {idx + 1}
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <p
+                        className={`text-sm font-bold truncate ${
+                          isActive ? 'text-white' : 'text-[#D6D8DE]'
+                        }`}
+                      >
+                        {track.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#8C9099] truncate">
+                        {track.artist}
+                        <span aria-hidden="true"> · </span>
+                        {track.category}
+                        {track.duration > 0 && (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            <span className="font-mono-tabular">{formatDuration(track.duration)}</span>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </button>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleFavorite(track.id)}
+                      aria-label={fav ? `Remove ${track.title} from favorites` : `Add ${track.title} to favorites`}
+                      className={`min-h-[40px] min-w-[40px] rounded-full flex items-center justify-center transition cursor-pointer ${
+                        fav
+                          ? 'text-rose-400 bg-rose-500/15'
+                          : 'text-[#8C9099] hover:text-white'
+                      }`}
+                    >
+                      <Heart className={`h-4 w-4 ${fav ? 'fill-current' : ''}`} />
+                    </button>
+
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.08 }}
+                      whileTap={{ scale: 0.88 }}
+                      transition={TRANSPORT_SPRING}
+                      onClick={() => {
+                        if (isActive && isPlaying) {
+                          void togglePlayPause();
+                        } else {
+                          handleOpenAndPlayTrack(track.id);
+                        }
+                      }}
+                      aria-label={isActive && isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
+                      className={`min-h-[42px] min-w-[42px] rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+                        isActive && isPlaying
+                          ? 'bg-[#1F2737] border-blue-400/60 text-white shadow-[0_0_20px_rgba(59,130,246,0.78)]'
+                          : 'bg-[#202228] border-blue-400/35 text-white shadow-[0_0_14px_rgba(59,130,246,0.48)] hover:shadow-[0_0_18px_rgba(59,130,246,0.7)]'
+                      }`}
+                    >
+                      {isActive && isPlaying ? (
+                        <Pause className="h-4 w-4 fill-current" />
+                      ) : (
+                        <Play className="h-4 w-4 fill-current ml-0.5" />
                       )}
-                    </p>
+                    </motion.button>
                   </div>
-                </button>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => toggleFavorite(track.id)}
-                    aria-label={fav ? `Remove ${track.title} from favorites` : `Add ${track.title} to favorites`}
-                    className={`min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center transition ${
-                      fav
-                        ? 'text-rose-500 bg-rose-50 dark:bg-rose-950/40'
-                        : 'text-[#646A63] dark:text-[#9BA399] hover:bg-black/5 dark:hover:bg-white/10'
-                    }`}
-                  >
-                    <Heart className={`h-4 w-4 ${fav ? 'fill-current' : ''}`} />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (isActive && isPlaying) {
-                        void togglePlayPause();
-                      } else {
-                        handleOpenAndPlayTrack(track.id);
-                      }
-                    }}
-                    aria-label={isActive && isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
-                    className={`min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center transition ${
-                      isActive && isPlaying
-                        ? 'bg-accent-300 text-[#111311] shadow-sm'
-                        : 'bg-[#F4F5F2] dark:bg-[#1E221D] text-[#111311] dark:text-[#F4F6F3] hover:bg-accent-300 hover:text-[#111311]'
-                    }`}
-                  >
-                    {isActive && isPlaying ? (
-                      <Pause className="h-4 w-4 fill-current" />
-                    ) : (
-                      <Play className="h-4 w-4 fill-current ml-0.5" />
-                    )}
-                  </button>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
+              );
+            })}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
 const EmptyAssetStructureCard: React.FC = () => (
-  <section className="rounded-3xl bg-white dark:bg-[#151815] p-6 sm:p-8 text-center shadow-[0_6px_24px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.06] space-y-5">
+  <section className="rounded-2xl bg-[#18191D] p-6 sm:p-8 text-center border border-white/[0.06] space-y-5">
     <div className="mx-auto flex justify-center">
       <MyMusicIcon variant="badge" className="h-16 w-16" />
     </div>
 
     <div className="max-w-md mx-auto space-y-1.5">
-      <h2 className="text-lg font-extrabold text-[#111311] dark:text-[#F4F6F3]">
+      <h2 className="text-lg font-extrabold text-white">
         Offline Music Asset Library Ready
       </h2>
-      <p className="text-xs sm:text-sm text-[#646A63] dark:text-[#9BA399] leading-relaxed">
+      <p className="text-xs sm:text-sm text-[#8C9099] leading-relaxed">
         No bundled MP3 files are added yet. Add your MP3 tracks directly into the app bundle so
         every user receives the exact same offline library with zero internet required.
       </p>
     </div>
 
-    <div className="max-w-lg mx-auto rounded-2xl bg-[#F4F5F2] dark:bg-[#1E221D] p-4 text-left space-y-3">
-      <div className="flex items-center gap-2 text-xs font-extrabold text-[#111311] dark:text-[#F4F6F3]">
-        <FolderOpen className="h-4 w-4 text-accent-600 dark:text-accent-300" />
+    <div className="max-w-lg mx-auto rounded-2xl bg-[#121316] border border-white/[0.05] p-4 text-left space-y-3">
+      <div className="flex items-center gap-2 text-xs font-extrabold text-white">
+        <FolderOpen className="h-4 w-4 text-blue-400" />
         <span>Bundled Asset Structure</span>
       </div>
 
-      <div className="space-y-2 text-xs font-mono-tabular text-[#4E544D] dark:text-[#B4BCB2]">
-        <p className="rounded-xl bg-white dark:bg-[#151815] px-3 py-2">
+      <div className="space-y-2 text-xs font-mono-tabular text-[#B8BCC6]">
+        <p className="rounded-xl bg-[#1C1D22] border border-white/[0.05] px-3 py-2">
           src/assets/music/&lt;Category&gt;/&lt;Artist - Song&gt;.mp3
         </p>
-        <p className="rounded-xl bg-white dark:bg-[#151815] px-3 py-2">
+        <p className="rounded-xl bg-[#1C1D22] border border-white/[0.05] px-3 py-2">
           public/music/library.json + public/music/tracks/*.mp3
         </p>
       </div>
 
-      <p className="text-xs text-[#646A63] dark:text-[#9BA399] leading-relaxed">
+      <p className="text-xs text-[#8C9099] leading-relaxed">
         Embedded ID3 Song Name, Artist Name, Album Cover, Categories, Favorites, Shuffle, Repeat,
         Mini Player, and Lock Screen Controls activate automatically as soon as MP3 files are
         bundled.
