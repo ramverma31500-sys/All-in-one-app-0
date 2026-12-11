@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@capacitor/android": "7",
-    "@capacitor/app": "^9.0.2",
+    "@capacitor/app": "7",
     "@capacitor/cli": "7",
     "@capacitor/core": "7",
     "@google/genai": "^2.4.0",

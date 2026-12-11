@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { FlashlightMode } from '../../hooks/useFlashlight';
+import { useRegisterBackHandler } from '../../contexts/BackNavigationContext';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { AppRoute } from '../../types/app';
 import { PWAInstallButton } from '../common/PWAInstallButton';
@@ -117,6 +118,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onNavigate,
 }) => {
   const [flashPanelOpen, setFlashPanelOpen] = useState(false);
+  useRegisterBackHandler(flashPanelOpen, () => setFlashPanelOpen(false));
   const [isScrolled, setIsScrolled] = useState(() =>
     typeof window !== 'undefined' ? window.scrollY > 12 : false
   );

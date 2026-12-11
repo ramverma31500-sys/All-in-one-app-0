@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Maximize2, Minimize2, Moon, Sun } from 'lucide-react';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { ClockFormat, ThemeMode } from '../types/app';
 
 interface LiveClockPageProps {
@@ -128,6 +129,10 @@ export const LiveClockPage: React.FC<LiveClockPageProps> = ({
       // Immersive fixed overlay still provides full-screen mode cleanly
     }
   };
+
+  useRegisterBackHandler(isFullscreen, () => {
+    void toggleFullscreen();
+  });
 
   useEffect(() => {
     const onFsChange = () => {
@@ -310,8 +315,11 @@ export const LiveClockPage: React.FC<LiveClockPageProps> = ({
         </p>
       </motion.div>
 
-      <div className="text-center text-xs text-[#646A63] dark:text-[#9BA399]">
-        Synchronized with device local time · Works 100% offline
+      <div className="text-center text-xs text-[#646A63] dark:text-[#9BA399] space-y-1">
+        <p>Synchronized with device local time · Works 100% offline</p>
+        {isFullscreen && (
+          <p className="font-extrabold tracking-wide">ALL IN ONE APP · MADE BY ❤️ DIPANSHU</p>
+        )}
       </div>
     </div>
   );

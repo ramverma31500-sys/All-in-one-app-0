@@ -20,6 +20,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { CurrencyConverterTool } from '../components/calculator/CurrencyConverterTool';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { AngleUnit, evaluateMathExpression } from '../utils/mathEval';
 
 type CalcToolId =
@@ -236,6 +237,8 @@ function formatDisplayNumber(val: number): string {
 
 export const AllCalculatorPage: React.FC = () => {
   const [activeTool, setActiveTool] = useState<CalcToolId>('hub');
+
+  useRegisterBackHandler(activeTool !== 'hub', () => setActiveTool('hub'));
 
   // ---- 1. SCIENTIFIC CALCULATOR STATE ----
   const [expr, setExpr] = useState('0');

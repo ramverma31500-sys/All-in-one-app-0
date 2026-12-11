@@ -248,9 +248,13 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const setMixEnabled = useCallback(
     (enabled: boolean) => {
       setMixEnabledState(enabled);
+      mixEnabledRef.current = enabled;
       saveMixStorage(enabled, bassLevelRef.current, trebleLevelRef.current);
-      ensureAudioGraph();
-      applyMixToGraph(enabled, bassLevelRef.current, trebleLevelRef.current);
+      if (enabled) {
+        ensureAudioGraph();
+      } else {
+        applyMixToGraph(false, bassLevelRef.current, trebleLevelRef.current);
+      }
     },
     [ensureAudioGraph, applyMixToGraph]
   );
@@ -263,9 +267,13 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     (db: number) => {
       const clamped = Math.min(12, Math.max(-12, Math.round(db)));
       setBassLevelState(clamped);
+      bassLevelRef.current = clamped;
       saveMixStorage(mixEnabledRef.current, clamped, trebleLevelRef.current);
-      ensureAudioGraph();
-      applyMixToGraph(mixEnabledRef.current, clamped, trebleLevelRef.current);
+      if (mixEnabledRef.current) {
+        ensureAudioGraph();
+      } else {
+        applyMixToGraph(false, clamped, trebleLevelRef.current);
+      }
     },
     [ensureAudioGraph, applyMixToGraph]
   );
@@ -274,9 +282,13 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     (db: number) => {
       const clamped = Math.min(12, Math.max(-12, Math.round(db)));
       setTrebleLevelState(clamped);
+      trebleLevelRef.current = clamped;
       saveMixStorage(mixEnabledRef.current, bassLevelRef.current, clamped);
-      ensureAudioGraph();
-      applyMixToGraph(mixEnabledRef.current, bassLevelRef.current, clamped);
+      if (mixEnabledRef.current) {
+        ensureAudioGraph();
+      } else {
+        applyMixToGraph(false, bassLevelRef.current, clamped);
+      }
     },
     [ensureAudioGraph, applyMixToGraph]
   );
@@ -285,6 +297,9 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     setMixEnabledState(false);
     setBassLevelState(0);
     setTrebleLevelState(0);
+    mixEnabledRef.current = false;
+    bassLevelRef.current = 0;
+    trebleLevelRef.current = 0;
     saveMixStorage(false, 0, 0);
     applyMixToGraph(false, 0, 0);
   }, [applyMixToGraph]);
@@ -418,7 +433,9 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
         audio.src = url;
         audio.load();
-        ensureAudioGraph();
+        if (mixEnabledRef.current || audioCtxRef.current) {
+          ensureAudioGraph();
+        }
 
         currentSongIdRef.current = songId;
         setCurrentSongId(songId);
@@ -467,7 +484,7 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         setAudioError(message);
       }
     },
-    [claimMediaControls]
+    [claimMediaControls, ensureAudioGraph]
   );
 
   playSongRef.current = playSong;
@@ -555,6 +572,9 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         if (activeSong) {
           claimMediaControls(activeSong, 'playing');
         }
+        if (mixEnabledRef.current || audioCtxRef.current) {
+          ensureAudioGraph();
+        }
         await audio.play();
         setIsPlaying(true);
         updateMediaSessionPlaybackState('user-music', 'playing');
@@ -568,7 +588,7 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       updateMediaSessionPlaybackState('user-music', 'paused');
       updateMediaSessionPosition('user-music', audio);
     }
-  }, [claimMediaControls, playSong]);
+  }, [claimMediaControls, ensureAudioGraph, playSong]);
 
   togglePlayPauseRef.current = togglePlayPause;
 
@@ -579,7 +599,6 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     audio.volume = volume;
     audio.setAttribute('playsinline', 'true');
     audioRef.current = audio;
-    ensureAudioGraph();
 
     const handleTimeUpdate = () => {
       const nowTime = audio.currentTime || 0;
@@ -653,6 +672,10 @@ export const AudioPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       audio.pause();
       revokeActiveUrl();
       releaseMediaSessionOwner('user-music');
+      if (audioCtxRef.current) {
+        void audioCtxRef.current.close().catch(() => {});
+        audioCtxRef.current = null;
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

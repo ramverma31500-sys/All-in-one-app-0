@@ -14,6 +14,7 @@ import {
   Target,
   Trash2,
 } from 'lucide-react';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 
 type TypingScreenMode = 'home' | 'start' | 'loading' | 'test' | 'summary' | 'results';
 
@@ -94,6 +95,8 @@ function formatResultDate(timestamp: number): string {
 export const TypingPage: React.FC = () => {
   const [screen, setScreen] = useState<TypingScreenMode>('home');
   const [history, setHistory] = useState<TypingResultRecord[]>(() => loadTypingHistory());
+
+  useRegisterBackHandler(screen !== 'home', () => setScreen('home'));
 
   // 3-second pre-test loader countdown
   const [prepCountdown, setPrepCountdown] = useState(3);

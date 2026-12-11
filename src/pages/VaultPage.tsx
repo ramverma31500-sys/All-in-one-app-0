@@ -34,6 +34,7 @@ import { VaultMediaGridView } from '../components/vault/VaultMediaGridView';
 import { VaultSettingsView } from '../components/vault/VaultSettingsView';
 import { VaultSetupView } from '../components/vault/VaultSetupView';
 import { VAULT_THEME_STYLES } from '../components/vault/vaultTheme';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { useVault } from '../hooks/useVault';
 import {
   areAllVaultPermissionsGranted,
@@ -106,6 +107,12 @@ export const VaultPage: React.FC<VaultPageProps> = ({ userName, onExitVault }) =
     setViewerBlobUrl(null);
     setViewerLoading(false);
   }, []);
+
+  useRegisterBackHandler(!vault.isLocked && subView !== 'photos', () => setSubView('photos'));
+  useRegisterBackHandler(Boolean(activeViewerFile), closeActiveViewer);
+  useRegisterBackHandler(Boolean(importOutcome), () => setImportOutcome(null));
+  useRegisterBackHandler(Boolean(singleDeleteTarget), () => setSingleDeleteTarget(null));
+  useRegisterBackHandler(confirmPhotoBulkDelete, () => setConfirmPhotoBulkDelete(false));
 
   // Automatically close & revoke any open viewer if vault locks
   useEffect(() => {

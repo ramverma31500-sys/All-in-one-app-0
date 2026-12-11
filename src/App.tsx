@@ -21,6 +21,11 @@ import { NameSetupScreen } from './components/onboarding/NameSetupScreen';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow';
 import { PermissionsSetupScreen } from './components/onboarding/PermissionsSetupScreen';
 import { AudioPlayerProvider, useAudioPlayer } from './contexts/AudioPlayerContext';
+import {
+  BackNavigationProvider,
+  useBackNavigation,
+  useRegisterBackHandler,
+} from './contexts/BackNavigationContext';
 import { clearMyMusicLocalState, MyMusicProvider, useMyMusic } from './contexts/MyMusicContext';
 import { TimeToolsProvider, useTimeTools } from './contexts/TimeToolsContext';
 import { TimeAlertOverlay } from './components/time/TimeAlertOverlay';
@@ -144,87 +149,144 @@ const AppContent: React.FC = () => {
 
   const resolvedTheme = useTheme(prefs.themeMode, prefs.themeAccent, prefs.themeSoftness);
   const flashlight = useFlashlight();
-  const { currentSong, isNowPlayingOpen, setIsNowPlayingOpen, stopAndReset } = useAudioPlayer();
+  const { currentSong, stopAndReset } = useAudioPlayer();
   const {
     currentTrack: myMusicTrack,
     isActiveMiniPlayer: isMyMusicMiniActive,
     stopMyMusic,
   } = useMyMusic();
   const { clearAllTimeToolsData } = useTimeTools();
+  const { handlerCount, invokeTopHandler } = useBackNavigation();
+
+  useRegisterBackHandler(quickSheetOpen, () => setQuickSheetOpen(false));
+  useRegisterBackHandler(entryNotifPromptOpen, () => {
+    markEntryNotifPromptSeen();
+    setEntryNotifPromptOpen(false);
+  });
+
+  const activeRouteRef = React.useRef<AppRoute>(activeRoute);
+  activeRouteRef.current = activeRoute;
+  const routeStackRef = React.useRef<AppRoute[]>(routeStack);
+  routeStackRef.current = routeStack;
 
   const handleNavigate = useCallback((route: AppRoute) => {
-    setActiveRoute((curr) => {
-      if (curr === route) return curr;
-      setRouteStack((prev) => {
-        const existingIdx = prev.lastIndexOf(route);
-        if (existingIdx !== -1) {
-          return prev.slice(0, existingIdx + 1);
-        }
-        return [...prev, route];
-      });
-      return route;
+    if (activeRouteRef.current === route) return;
+    activeRouteRef.current = route;
+    setActiveRoute(route);
+    setRouteStack((prev) => {
+      if (route === 'home') {
+        const next: AppRoute[] = ['home'];
+        routeStackRef.current = next;
+        return next;
+      }
+      if (prev.length >= 2 && prev[prev.length - 2] === route) {
+        const next = prev.slice(0, -1);
+        routeStackRef.current = next;
+        return next;
+      }
+      const combined = [...prev, route];
+      const next = combined.length > 30 ? combined.slice(combined.length - 30) : combined;
+      routeStackRef.current = next;
+      return next;
     });
   }, []);
 
   const handleBackNavigation = useCallback((): boolean => {
-    if (isNowPlayingOpen) {
-      setIsNowPlayingOpen(false);
+    if (invokeTopHandler()) {
       return true;
     }
-    if (quickSheetOpen) {
-      setQuickSheetOpen(false);
-      return true;
-    }
-    if (routeStack.length > 1) {
-      const nextStack = routeStack.slice(0, -1);
+    const stack = routeStackRef.current;
+    if (stack.length > 1) {
+      const nextStack = stack.slice(0, -1);
       const target = nextStack[nextStack.length - 1];
+      activeRouteRef.current = target;
+      routeStackRef.current = nextStack;
       setRouteStack(nextStack);
       setActiveRoute(target);
       return true;
     }
     return false;
-  }, [isNowPlayingOpen, quickSheetOpen, routeStack, setIsNowPlayingOpen]);
+  }, [invokeTopHandler]);
+
+  const handleBackNavigationRef = React.useRef(handleBackNavigation);
+  handleBackNavigationRef.current = handleBackNavigation;
+
+  const totalNavDepth = Math.max(0, routeStack.length - 1) + handlerCount;
+  const browserDepthRef = React.useRef(0);
+  const ignorePopstateCountRef = React.useRef(0);
 
   useEffect(() => {
-    const handlePopState = (e: PopStateEvent) => {
-      e.preventDefault();
-      handleBackNavigation();
+    if (typeof window === 'undefined') return;
+    const isNative = Boolean(
+      (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean }; AndroidNative?: unknown })
+        .Capacitor?.isNativePlatform?.() ||
+        (window as unknown as { AndroidNative?: unknown }).AndroidNative
+    );
+    if (isNative) return;
+
+    const currentBrowserDepth = browserDepthRef.current;
+    if (totalNavDepth > currentBrowserDepth) {
+      const diff = totalNavDepth - currentBrowserDepth;
+      for (let i = 0; i < diff; i += 1) {
+        window.history.pushState({ aioDepth: currentBrowserDepth + i + 1 }, '');
+      }
+      browserDepthRef.current = totalNavDepth;
+    } else if (totalNavDepth < currentBrowserDepth) {
+      const diff = currentBrowserDepth - totalNavDepth;
+      browserDepthRef.current = totalNavDepth;
+      ignorePopstateCountRef.current += diff;
+      window.history.go(-diff);
+    }
+  }, [totalNavDepth]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const isNative = Boolean(
+        (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean }; AndroidNative?: unknown })
+          .Capacitor?.isNativePlatform?.() ||
+          (window as unknown as { AndroidNative?: unknown }).AndroidNative
+      );
+      if (isNative) return;
+      if (ignorePopstateCountRef.current > 0) {
+        ignorePopstateCountRef.current -= 1;
+        return;
+      }
+      browserDepthRef.current = Math.max(0, browserDepthRef.current - 1);
+      handleBackNavigationRef.current();
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [handleBackNavigation]);
+  }, []);
 
   useEffect(() => {
     let active = true;
-    let handle: { remove: () => void } | null = null;
+    let handle: { remove: () => Promise<void> | void } | null = null;
 
-    import('@capacitor/app').then(({ App: CapApp }) => {
-      if (!active) return;
-      CapApp.addListener('backButton', ({ canGoBack }) => {
-        const handled = handleBackNavigation();
-        if (!handled) {
-          if (canGoBack && window.history.length > 1) {
-            window.history.back();
-          } else {
-            CapApp.exitApp();
+    import('@capacitor/app')
+      .then(({ App: CapApp }) => {
+        if (!active) return;
+        return CapApp.addListener('backButton', () => {
+          const handled = handleBackNavigationRef.current();
+          if (!handled) {
+            void CapApp.exitApp();
           }
-        }
-      }).then((res) => {
-        if (active) {
-          handle = res;
-        } else {
-          res.remove();
-        }
-      });
-    }).catch(() => {});
+        }).then((res) => {
+          if (active) {
+            handle = res;
+          } else if (res && typeof res.remove === 'function') {
+            void res.remove();
+          }
+        });
+      })
+      .catch(() => {});
 
     return () => {
       active = false;
       if (handle && typeof handle.remove === 'function') {
-        handle.remove();
+        void handle.remove();
       }
     };
-  }, [handleBackNavigation]);
+  }, []);
 
   const runOnlineUpdateCheck = useCallback(
     async (force = false) => {
@@ -822,13 +884,15 @@ const AppContent: React.FC = () => {
 export default function App() {
   return (
     <ErrorBoundary>
-      <AudioPlayerProvider>
-        <MyMusicProvider>
-          <TimeToolsProvider>
-            <AppContent />
-          </TimeToolsProvider>
-        </MyMusicProvider>
-      </AudioPlayerProvider>
+      <BackNavigationProvider>
+        <AudioPlayerProvider>
+          <MyMusicProvider>
+            <TimeToolsProvider>
+              <AppContent />
+            </TimeToolsProvider>
+          </MyMusicProvider>
+        </AudioPlayerProvider>
+      </BackNavigationProvider>
     </ErrorBoundary>
   );
 }

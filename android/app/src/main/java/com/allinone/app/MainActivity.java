@@ -149,6 +149,29 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        if (this.bridge != null && this.bridge.getWebView() != null) {
+            this.bridge.getWebView().onResume();
+            this.bridge.getWebView().resumeTimers();
+        }
+        // Automatically clear paused song notification when the user opens/maximizes the app
+        if (!currentIsPlaying && notificationManager != null) {
+            notificationManager.cancel(MUSIC_NOTIFICATION_ID);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        // Keep music playing smoothly in background without WebView auto-pausing
+        if (currentIsPlaying && this.bridge != null && this.bridge.getWebView() != null) {
+            this.bridge.getWebView().onResume();
+            this.bridge.getWebView().resumeTimers();
+        }
+    }
+
+    @Override
     public void onDestroy() {
         if (mediaReceiverRegistered) {
             try {

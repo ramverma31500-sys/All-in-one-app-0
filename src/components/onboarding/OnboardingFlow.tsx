@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { useRegisterBackHandler } from '../../contexts/BackNavigationContext';
 import {
   DashboardUtilitiesIllustration,
   MusicNotesIllustration,
@@ -54,6 +55,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete }) =>
     setDirection(-1);
     setStep((s) => Math.max(0, s - 1));
   };
+
+  useRegisterBackHandler(step > 0, goBack);
 
   return (
     <div className="min-h-screen w-full bg-[#F4F5F2] dark:bg-[#0C0E0C] flex flex-col justify-between p-5 sm:p-8">
@@ -128,27 +131,32 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete }) =>
       </div>
 
       {/* Bottom Controls */}
-      <div className="mx-auto w-full max-w-lg pb-safe flex items-center gap-3">
-        {step > 0 ? (
-          <button
-            type="button"
-            onClick={goBack}
-            className="min-h-[50px] px-5 rounded-2xl bg-white dark:bg-[#151815] text-[#111311] dark:text-[#F4F6F3] font-semibold text-sm flex items-center justify-center gap-2 shadow-sm border border-black/5 dark:border-white/10 active:scale-[0.98] transition"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back</span>
-          </button>
-        ) : null}
+      <div className="mx-auto w-full max-w-lg pb-safe space-y-3">
+        <div className="flex items-center gap-3">
+          {step > 0 ? (
+            <button
+              type="button"
+              onClick={goBack}
+              className="min-h-[50px] px-5 rounded-2xl bg-white dark:bg-[#151815] text-[#111311] dark:text-[#F4F6F3] font-semibold text-sm flex items-center justify-center gap-2 shadow-sm border border-black/5 dark:border-white/10 active:scale-[0.98] transition"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Back</span>
+            </button>
+          ) : null}
 
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.98 }}
-          onClick={goNext}
-          className="flex-1 min-h-[50px] px-6 rounded-2xl bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311] font-bold text-base flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition"
-        >
-          <span>{isLast ? 'Get Started' : 'Next'}</span>
-          {isLast ? <Check className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-        </motion.button>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.98 }}
+            onClick={goNext}
+            className="flex-1 min-h-[50px] px-6 rounded-2xl bg-[#111311] dark:bg-accent-300 text-white dark:text-[#111311] font-bold text-base flex items-center justify-center gap-2 shadow-md hover:opacity-95 transition"
+          >
+            <span>{isLast ? 'Get Started' : 'Next'}</span>
+            {isLast ? <Check className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+          </motion.button>
+        </div>
+        <p className="text-center text-xs font-extrabold tracking-wide text-[#646A63] dark:text-[#9BA399]">
+          ALL IN ONE APP · MADE BY ❤️ DIPANSHU
+        </p>
       </div>
     </div>
   );

@@ -586,9 +586,12 @@ export const PermissionsSetupScreen: React.FC<PermissionsSetupScreenProps> = ({
       </div>
 
       {/* Bottom indicator */}
-      <div className="mx-auto w-full max-w-lg pb-safe text-center">
+      <div className="mx-auto w-full max-w-lg pb-safe text-center space-y-1">
         <p className="text-[11px] font-medium text-[#646A63] dark:text-[#9BA399]">
           100% private &amp; offline · Permissions stay on your device
+        </p>
+        <p className="text-xs font-extrabold tracking-wide text-[#646A63] dark:text-[#9BA399]">
+          ALL IN ONE APP · MADE BY ❤️ DIPANSHU
         </p>
       </div>
     </div>

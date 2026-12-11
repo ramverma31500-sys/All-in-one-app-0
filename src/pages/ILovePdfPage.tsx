@@ -22,6 +22,7 @@ import {
   Type,
   X,
 } from 'lucide-react';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { dbService } from '../services/db';
 import {
   deletePdfRecordFromStorage,
@@ -99,6 +100,9 @@ export const ILovePdfPage: React.FC = () => {
   const [mode, setMode] = useState<PdfWorkspaceMode>('hub');
   const [savedPdfs, setSavedPdfs] = useState<SavedPdfRecord[]>(() => getSavedPdfRecords());
   const [previewModalRecord, setPreviewModalRecord] = useState<SavedPdfRecord | null>(null);
+
+  useRegisterBackHandler(mode !== 'hub', () => setMode('hub'));
+  useRegisterBackHandler(Boolean(previewModalRecord), () => setPreviewModalRecord(null));
 
   // ---- IMG TO PDF STATE ----
   const [images, setImages] = useState<PdfImageInput[]>([]);

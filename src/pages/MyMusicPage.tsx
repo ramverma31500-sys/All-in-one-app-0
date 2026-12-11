@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { MyMusicIcon } from '../components/music/MyMusicIcon';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { useMyMusic } from '../contexts/MyMusicContext';
 import { BundledTrack } from '../data/myMusicLibrary';
 import { formatDuration } from '../utils/formatters';
@@ -54,6 +55,9 @@ export const MyMusicPage: React.FC = () => {
   const [tab, setTab] = useState<MyMusicTab>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [search, setSearch] = useState('');
+
+  useRegisterBackHandler(tab !== 'all', () => setTab('all'));
+  useRegisterBackHandler(selectedCategory !== 'All', () => setSelectedCategory('All'));
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();

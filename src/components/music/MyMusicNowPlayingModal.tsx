@@ -19,6 +19,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
+import { useRegisterBackHandler } from '../../contexts/BackNavigationContext';
 import { useMyMusic, useMyMusicProgress } from '../../contexts/MyMusicContext';
 import { formatDuration } from '../../utils/formatters';
 import { MyMusicIcon } from './MyMusicIcon';
@@ -67,6 +68,9 @@ export const MyMusicNowPlayingModal: React.FC = () => {
 
   const [queueTab, setQueueTab] = useState<PlayerLibraryTab>('all');
   const [isMixTabOpen, setIsMixTabOpen] = useState(false);
+
+  useRegisterBackHandler(Boolean(isPlayerOpen && currentTrack), () => setIsPlayerOpen(false));
+  useRegisterBackHandler(Boolean(isPlayerOpen && currentTrack && isMixTabOpen), () => setIsMixTabOpen(false));
 
   useEffect(() => {
     if (!isPlayerOpen) {

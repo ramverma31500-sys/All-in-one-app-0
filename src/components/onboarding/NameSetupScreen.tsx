@@ -104,6 +104,9 @@ export const NameSetupScreen: React.FC<NameSetupScreenProps> = ({ onNameSaved })
             </p>
           </div>
         </motion.div>
+        <p className="mt-6 text-center text-xs font-extrabold tracking-wide text-[#646A63] dark:text-[#9BA399]">
+          ALL IN ONE APP · MADE BY ❤️ DIPANSHU
+        </p>
       </div>
     );
   }
@@ -165,6 +168,9 @@ export const NameSetupScreen: React.FC<NameSetupScreenProps> = ({ onNameSaved })
           </motion.button>
         </form>
       </motion.div>
+      <p className="mt-6 text-center text-xs font-extrabold tracking-wide text-[#646A63] dark:text-[#9BA399]">
+        ALL IN ONE APP · MADE BY ❤️ DIPANSHU
+      </p>
     </div>
   );
 };

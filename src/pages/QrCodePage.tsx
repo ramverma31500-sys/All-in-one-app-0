@@ -3,11 +3,14 @@ import { motion } from 'motion/react';
 import { ArrowLeft, ArrowUpRight, QrCode, ScanLine } from 'lucide-react';
 import { QrCodeGeneratorTool } from '../components/calculator/QrCodeGeneratorTool';
 import { QrCodeScannerTool } from '../components/calculator/QrCodeScannerTool';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 
 type QrWorkspaceMode = 'hub' | 'generator' | 'scanner';
 
 export const QrCodePage: React.FC = () => {
   const [mode, setMode] = useState<QrWorkspaceMode>('hub');
+
+  useRegisterBackHandler(mode !== 'hub', () => setMode('hub'));
 
   const activeTitle =
     mode === 'generator' ? 'QR Code Generator' : mode === 'scanner' ? 'QR Code Scanner' : 'QR Code';

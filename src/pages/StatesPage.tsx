@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ChevronRight, Compass, Globe, MapPin, Search } from 'lucide-react';
 import { INDIAN_STATES } from '../data/indianStates';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { IndianState } from '../types/app';
 
 const REGIONS = ['All', 'North', 'South', 'East', 'West', 'Central', 'Northeast'] as const;
@@ -10,6 +11,8 @@ export const StatesPage: React.FC = () => {
   const [search, setSearch] = useState('');
   const [region, setRegion] = useState<(typeof REGIONS)[number]>('All');
   const [selectedState, setSelectedState] = useState<IndianState | null>(null);
+
+  useRegisterBackHandler(Boolean(selectedState), () => setSelectedState(null));
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

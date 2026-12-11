@@ -12,6 +12,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { NoteColor, NoteRecord } from '../types/app';
 import { formatNoteDateTime } from '../utils/formatters';
 
@@ -151,6 +152,11 @@ export const NotesPage: React.FC<NotesPageProps> = ({
     setEditingNote(null);
     setSaveState('idle');
   };
+
+  useRegisterBackHandler(Boolean(editingNote), () => {
+    void handleCloseEditor();
+  });
+  useRegisterBackHandler(Boolean(confirmDeleteId), () => setConfirmDeleteId(null));
 
   const filteredNotes = useMemo(() => {
     let list = [...notes];

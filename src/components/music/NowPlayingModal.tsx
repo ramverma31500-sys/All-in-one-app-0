@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronDown,
@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAudioPlayer, useAudioProgress } from '../../contexts/AudioPlayerContext';
+import { useRegisterBackHandler } from '../../contexts/BackNavigationContext';
 import { formatDuration } from '../../utils/formatters';
 
 function formatDb(value: number): string {
@@ -53,6 +54,15 @@ export const NowPlayingModal: React.FC = () => {
   } = useAudioPlayer();
   const { currentTime, duration } = useAudioProgress();
   const [isMixTabOpen, setIsMixTabOpen] = useState(false);
+
+  useRegisterBackHandler(Boolean(isNowPlayingOpen && currentSong), () => setIsNowPlayingOpen(false));
+  useRegisterBackHandler(Boolean(isNowPlayingOpen && currentSong && isMixTabOpen), () => setIsMixTabOpen(false));
+
+  useEffect(() => {
+    if (!isNowPlayingOpen) {
+      setIsMixTabOpen(false);
+    }
+  }, [isNowPlayingOpen]);
 
   if (!currentSong) return null;
 
@@ -289,11 +299,16 @@ export const NowPlayingModal: React.FC = () => {
           </div>
 
           {/* Mix Equalizer Bottom Drawer Modal */}
-          {isMixTabOpen && (
-            <div
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
-              onClick={() => setIsMixTabOpen(false)}
-            >
+          <AnimatePresence>
+            {isMixTabOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+                onClick={() => setIsMixTabOpen(false)}
+              >
               <motion.div
                 initial={{ y: '100%', opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -445,8 +460,9 @@ export const NowPlayingModal: React.FC = () => {
                   </button>
                 </div>
               </motion.div>
-            </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>

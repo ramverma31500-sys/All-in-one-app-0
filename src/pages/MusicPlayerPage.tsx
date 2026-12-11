@@ -17,6 +17,7 @@ import {
 import { ArtworkThumb } from '../components/common/ArtworkThumb';
 import { ConfirmDialog } from '../components/common/ConfirmDialog';
 import { useAudioPlayer } from '../contexts/AudioPlayerContext';
+import { useRegisterBackHandler } from '../contexts/BackNavigationContext';
 import { SongMetadata } from '../types/app';
 import { isAndroidNativeBridgeAvailable } from '../utils/androidBridge';
 import { formatBytes, formatDuration } from '../utils/formatters';
@@ -46,6 +47,7 @@ export const MusicPlayerPage: React.FC<MusicPlayerPageProps> = () => {
   const [tab, setTab] = useState<MusicTab>('library');
   const [search, setSearch] = useState('');
   const [pendingDelete, setPendingDelete] = useState<SongMetadata | null>(null);
+  useRegisterBackHandler(Boolean(pendingDelete), () => setPendingDelete(null));
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const feedbackTimerRef = useRef<number | null>(null);

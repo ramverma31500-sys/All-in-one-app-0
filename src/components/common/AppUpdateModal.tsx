@@ -109,6 +109,10 @@ export const AppUpdateModal: React.FC<AppUpdateModalProps> = ({
             <span>{checking ? 'Checking Update...' : 'Check Again'}</span>
           </button>
         </div>
+
+        <p className="pt-2 text-center text-xs font-extrabold tracking-wide text-[#646A63] dark:text-[#9BA399]">
+          ALL IN ONE APP · MADE BY ❤️ DIPANSHU
+        </p>
       </motion.div>
     </div>
   );
